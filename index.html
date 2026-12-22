@@ -1441,6 +1441,10 @@ Kasir,3781,EVAWATI,STORE - CASHIER,NURLINAWATI,Kasir,-,Belum,Belum,Belum,Belum,S
           <span>📈</span>
           <span>Monitoring UPT</span>
         </button>
+          <button onclick="switchTab('profile')" id="nav-profile" class="cui-nav-link">
+            <span>🪪</span>
+            <span>Profil Karyawan</span>
+          </button>
 
         <div class="cui-nav-title">Evaluasi &amp; Strategi</div>
         <button onclick="switchTab('gap')" id="nav-gap" class="cui-nav-link">
@@ -1899,47 +1903,12 @@ Kasir,3781,EVAWATI,STORE - CASHIER,NURLINAWATI,Kasir,-,Belum,Belum,Belum,Belum,S
       </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+            
+
+
+            <!-- Ranking Revenue -->
+            <div class="grid grid-cols-1 gap-4 sm:gap-5">
               <div class="cui-card flex flex-col">
-                <div class="cui-card-header">
-                  <div>
-                    <h3 class="text-sm font-bold text-slate-900">Komposisi Kategori Tier</h3>
-                    <p class="text-xs text-slate-500">Proporsi Sales Person per tier</p>
-                  </div>
-                </div>
-                <div class="cui-card-body relative flex-1 min-h-[220px]">
-                  <canvas id="tierDonutChart" style="display: block; width: 100%; height: 100%;"></canvas>
-                </div>
-              </div>
-
-              <div class="lg:col-span-2 cui-card flex flex-col">
-                <div class="cui-card-header">
-                  <div>
-                    <h3 class="text-sm font-bold text-slate-900">Top 8 Sales Person (Actual vs Target)</h3>
-                    <p class="text-xs text-slate-500">Perbandingan realisasi penjualan terhadap target</p>
-                  </div>
-                </div>
-                <div class="cui-card-body relative flex-1 min-h-[220px]">
-                  <canvas id="topSalesBarChart" style="display: block; width: 100%; height: 100%;"></canvas>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tren 7 Hari + Ranking Revenue -->
-            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-5">
-              <div class="cui-card lg:col-span-3 flex flex-col">
-                <div class="cui-card-header">
-                  <div>
-                    <h3 class="text-sm font-bold">📅 Tren Penjualan 7 Hari Terakhir</h3>
-                    <p class="text-xs text-slate-500">Total realisasi harian seluruh sales person pada data terpilih</p>
-                  </div>
-                  <span class="text-[11px] font-bold text-indigo-600 uppercase tracking-wider whitespace-nowrap" id="weekRangeLabel">Tgl 12 – 18</span>
-                </div>
-                <div class="cui-card-body relative flex-1 min-h-[240px]">
-                  <canvas id="weeklyTrendChart" style="display: block; width: 100%; height: 100%;"></canvas>
-                </div>
-              </div>
-              <div class="cui-card lg:col-span-2 flex flex-col">
                 <div class="cui-card-header">
                   <div>
                     <h3 class="text-sm font-bold">🏆 Ranking Sales Berdasarkan Revenue</h3>
@@ -2071,69 +2040,8 @@ Kasir,3781,EVAWATI,STORE - CASHIER,NURLINAWATI,Kasir,-,Belum,Belum,Belum,Belum,S
               </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
-              <div class="cui-card flex flex-col justify-between">
-                <div class="cui-card-header">
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Profil Karyawan</span>
-                  <span id="profTierBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold badge-diamond">Diamond</span>
-                </div>
-                <div class="cui-card-body flex-1 flex flex-col justify-between">
-                  <div>
-                    <select id="employeeSelect" onchange="renderSelectedEmployee()" class="w-full text-sm font-semibold border border-slate-200 rounded-md px-3 py-2 mb-3 bg-slate-50"><option value="1484879">1. ICHA (LOIS)</option><option value="1404185">2. HASRI WULANDARI (COOL BABY)</option><option value="1410189">3. SURI YANTI (PITO DITO)</option><option value="1368695">4. DHEA ANNIKE PUTRI (EXIT)</option><option value="1293980">5. DEWI INDRIYANI (YONGKIDS)</option><option value="223493">6. EUNIKE JUVENIA (STORE - SALES ASSOCIATE)</option><option value="1466349">7. UTI TIARA MEILISA (YONGKI KOMALADI)</option><option value="1434739">8. ICE KURNIA SARI (YONGKI KOMALADI)</option><option value="1488073">9. ZAHWA RIFSYA (EX-MDS OUTSOURCING)</option><option value="182895">10. GUSMARINA (STORE - CASHIER)</option><option value="1405759">11. RESTI WULANDARI (EMBA JEANS)</option><option value="1455217">12. SHERLY AGUSTINA (COOL)</option><option value="1322978">13. WINDA GUSTIARANI (TWIST CLUB)</option><option value="1454872">14. NURAINI (CARDINAL)</option><option value="1435166">15. IRA MIGELLINA (JACKSON KIDS)</option><option value="223648">16. ABD WAHID (STORE - CASHIER)</option><option value="1486000">17. HABIBA (RILEY)</option><option value="1360660">18. HARIA NOVITA (KRISNA WAHYU)</option><option value="192405">19. KHODIJAH (STORE - CASHIER)</option><option value="1488071">20. ANISA (EX-MDS OUTSOURCING)</option><option value="1482959">21. ANANDA FITRI FEBRIANI (EX-MDS OUTSOURCING)</option><option value="1342074">22. MELLY ANGGRAINI (GEELA)</option><option value="1342088">23. RISKI DAYANTI BAZAAR (ANDRE LAURENT)</option><option value="1354386">24. DHEA ALVIANI (EPRISE)</option><option value="1405431">25. RENITA SORAYA (PITO DITO)</option><option value="1467883">26. LEO WALDI (LEVIS)</option><option value="1428422">27. ARIF WIJAKSONO (CROCODILE)</option><option value="183412">28. SAHABATRIA HALOHO (STORE - SALES ASSOCIATE)</option><option value="1478576">29. BERDA CENTRING MANIK (ROHDE)</option><option value="1489481">30. SAPITRIA (BOMB BOGIE)</option><option value="1473986">31. SHERLY AULIA KUSUMA BAZAAR (GIANI GRACIO)</option><option value="1422506">32. JAMIATI NURUL PUTRI (GENNY)</option><option value="1482313">33. INDRIRAHMATUN NI'MAH (ST MORITZ)</option><option value="171385">34. RAYVAL NOVALIANO (STORE - SALES ASSOCIATE)</option><option value="1296548">35. RODIAH (CARDINAL)</option><option value="221521">36. M DENI (STORE - CASHIER)</option><option value="1434730">37. FITRI DWIANDAYANI (ST MORITZ)</option><option value="1488991">38. MARCELLA (BALI ASRI)</option><option value="1410134">39. FERA PUSPITASARI (LAWRENSIA)</option><option value="1434738">40. M. IDRIS (TRAVEL TIME)</option><option value="1441779">41. SUSI SULASTRI (ANDRE LAURENT)</option><option value="1466448">42. ANI SAFITRI (MOC)</option><option value="1441027">43. MARLIS NOVITA DEWI (LAVIOLA)</option><option value="1468477">44. CAHYANI WULAN DARI (RICARDO)</option><option value="1319656">45. INDRY LUSI OCTAVIANTI (KRISNA WAHYU)</option><option value="1485498">46. HANI AL FILLA (OSELLA)</option><option value="1224840">47. TRIGANI RIAHTA SARAGIH (JSP BABY)</option><option value="1489182">48. HELEN (PITO DITO)</option><option value="1460163">49. NABILLA ANA KARDA BZ (LAWEL)</option><option value="1344760">50. WENY NOFRIYANTI (ANDRE LAURENT)</option><option value="1467946">51. NANIA FIRA FERNANDA (GTMAN SPORT)</option><option value="1487564">52. ESTER RATNA SARI (TRIPLE)</option><option value="1375208">53. ALDO YUDA PRATAMA (DR KEVIN)</option><option value="1487565">54. NADIA PUTRI AMANDA (WRANGLER JEANS)</option><option value="1461397">55. ARIFAH (TRISET)</option><option value="1432545">56. FITRIYANI PUA RAGA (GENNY)</option><option value="1479500">57. PITRIANI GEA (CARDINAL FEMME)</option><option value="200506">58. DWI FITRIAH WULANDARI (STORE - SALES ASSOCIATE)</option><option value="1411293">59. SHAKIRA OLIVIA PUTRI (LEVIS)</option><option value="1430809">60. ALIYA PUTRI DANIS (JAGUAR)</option><option value="1480962">61. HARIYATI (BOMBOGIE)</option><option value="200507">62. LILI ANJARLIKA (STORE - SALES ASSOCIATE)</option><option value="1401885">63. VERA ALFATEHA (ROHDE)</option><option value="1458193">64. QUIZA SHAWALTY (GEELA)</option><option value="1485635">65. DEVIE MAUDY SAFITRI (TRIPLE)</option><option value="1458741">66. SUCY MAYSAROH BAZAAR (PITO DITO)</option><option value="1460079">67. PUJI MAHARANI (CARDINAL JUNIOR)</option><option value="1356384">68. MARSANDA RAHMADANI (OSELLA KID)</option><option value="1369867">69. WULANSARI RAHMADANI (LGS)</option><option value="1478747">70. APRIDA YANTI (RODEO)</option><option value="1461940">71. RIZA ROSITA BAZAAR (GENNY)</option><option value="1069981">72. SOPIAN BAZAAR (JIM JOKER)</option><option value="1404927">73. SEPTIA MARGARETHA (CROCODILE KIDS)</option><option value="1479781">74. ANGGI CANDRA (LOIS)</option><option value="1418234">75. KARMILA (C2)</option><option value="1324085">76. ROSALINDA (MADONNA ACC)</option><option value="1459001">77. PUTRI NISA ANIKA SARI (JIM JOKER)</option><option value="1464748">78. NURSAIBA BAZAAR (GRAPHIS)</option><option value="1489480">79. PUTRI NAYSHA (CARDINAL)</option><option value="1454386">80. ESTER HUTABARAT (PETER KEIZA)</option><option value="1406861">81. SILFI (ALISAN)</option><option value="1478039">82. LINDA PURNAMA (ROYAL SPORTING HOUSE)</option><option value="1276092">83. ARDHIA FRAMESTI TANJUNG (EXIT)</option><option value="1354385">84. ISTIQOMAH (EMBA CLASSIC)</option><option value="1481525">85. ANAYA UMMI KHOFIFAH (WRANGLER JEANS)</option><option value="1463952">86. M. NUR MA'RIFATUL FATMI (ROYAL SPORTING HOUSE)</option><option value="1452821">87. NUR ANNISA SIREGAR (GRAPHIS)</option><option value="1441061">88. NOVITA SARI BAZAAR (CARDINAL)</option><option value="1328410">89. SITI MADINA (DUST)</option><option value="1466246">90. REZA KURNIAWAN (LAVIOLA)</option><option value="1172678">91. NINIK WULANSARI (DONITA)</option><option value="1458324">92. GITA YUNITA SARI (LOGO)</option><option value="1376450">93. INDRI FEBIANTI (GIANI GRACIO)</option><option value="1469646">94. ROBIATUL ADAWIYAH (ANDREW SMITH)</option><option value="223048">95. ADINDA NOVITA (STORE - SALES ASSOCIATE)</option><option value="1484781">96. HILDA FEBRIYANTI (WATCHOUT)</option><option value="221023">97. RHISKI SUARSI (STORE - SALES ASSOCIATE)</option><option value="1158719">98. PUJI AYU LARASATI (COOL)</option><option value="1482957">99. RENAL PERNANDA (EX-MDS OUTSOURCING)</option><option value="224318">100. RENALDI (STORE - SALES ASSOCIATE)</option><option value="1481172">101. YULIA NINGSIH (THE GABS)</option><option value="223564">102. PUTRI SALSABILA SIREGAR (STORE - SALES ASSOCIATE)</option><option value="1488080">103. NOVIITA (EX-MDS OUTSOURCING)</option><option value="1465517">104. AISYAH FIRLI (SCOTCH N CO)</option><option value="1414960">105. DHEA ANANDA (SORELLA)</option><option value="1480917">106. RIKA SELAMITA (WATCHOUT)</option><option value="223099">107. SYASI (STORE - SALES ASSOCIATE)</option><option value="1483415">108. NANDA AFRISTIANI (BRUNO PREMI)</option><option value="222259">109. NATASYA ANGGRAINI (STORE - SALES ASSOCIATE)</option><option value="1467988">110. FEBI MANDALIA (TRISET LADIES)</option><option value="1486172">111. KHAIRA TALITA (JSP KIDS)</option><option value="1460307">112. ANISA RIZKI WULAN DHARI (CARDINAL)</option><option value="213552">113. BAITI NURJANNATI DAELI (STORE - SALES ASSOCIATE)</option><option value="1478767">114. M. WAHID SABILLAH BAZAAR (ST MORITZ)</option><option value="1064085">115. DINATI (LGS)</option><option value="1319037">116. JULPITA SARI (BELLEZZA)</option><option value="1436464">117. CINDI VERONIKA VALENTINA. S (CROCODILE JUNIOR)</option><option value="1456887">118. SEPTIA ANGGRAINI (AKO)</option><option value="1460328">119. AMELIA AGUSTINA.S (ROYAL SPORTING HOUSE)</option><option value="1466436">120. DIVA NAILA (OSELLA KID)</option><option value="1478371">121. SITI FATIMAH (N &amp; M)</option><option value="1485637">122. AAT KANDIRA PUTRI (SCOTCH &amp; CO)</option><option value="1488074">123. FEBRI (EX-MDS OUTSOURCING)</option><option value="1488076">124. SADDRINA (EX-MDS OUTSOURCING)</option><option value="1489482">125. HENI NUR (TRIPLE)</option><option value="180643">126. SAYFI JANNATI ALLIYAH (STORE - SALES ASSOCIATE)</option><option value="222154">127. BASTIANSYAH (STORE - SALES ASSOCIATE)</option><option value="3766">128. SUPRIYADI (STORE - CASHIER)</option><option value="3777">129. KUMALA HARTI (STORE - CASHIER)</option><option value="3781">130. EVAWATI (STORE - CASHIER)</option><option value="NO Sales Person">131. NO SALES PERSON (NO SALES PERSON)</option><option value="TOTAL">132. TOTAL (-)</option></select>
-                    <div class="space-y-1.5 text-xs sm:text-sm">
-                      <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500">Barcode / ID</span>
-                        <span class="font-semibold text-slate-900 font-mono text-xs" id="profBarcode">1484879</span>
-                      </div>
-                      <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500">Brand / Posisi</span>
-                        <span class="font-semibold text-slate-900" id="profBrand">LOIS</span>
-                      </div>
-                      <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500">Divisi / SPV</span>
-                        <span class="font-semibold text-slate-900" id="profDivSpv">Div 3 • EKO PUTRA SETIAWAN</span>
-                      </div>
-                      <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500">Masa Kerja</span>
-                        <span class="font-semibold text-slate-900" id="profWork">16 Hari</span>
-                      </div>
-                      <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500">Shift / Jam Masuk</span>
-                        <span class="font-semibold text-slate-900" id="profShift">-</span>
-                      </div>
-                      <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500">Target vs Actual</span>
-                        <span class="font-semibold text-slate-900 text-right text-xs" id="profSales">Rp 3.967.201 / Rp 35.858.868</span>
-                      </div>
-                      <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500">Achievement</span>
-                        <span class="font-extrabold text-indigo-600" id="profAch">11.1%</span>
-                      </div>
-                      <div class="flex justify-between py-1.5">
-                        <span class="text-slate-500">UPT (QTY / TRX)</span>
-                        <span class="font-extrabold text-emerald-600" id="profUpt">1.86 (13 / 7)</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-                    <span class="text-xs font-medium text-slate-500">Peringkat Cabang</span>
-                    <span class="text-base font-extrabold text-slate-900" id="profRank">-</span>
-                  </div>
-                </div>
-              </div>
+            
 
-              <div class="lg:col-span-2 cui-card flex flex-col">
-                <div class="cui-card-header">
-                  <div>
-                    <h3 class="text-sm font-bold text-slate-900">Tren Penjualan Harian (Tanggal 1 – 31)</h3>
-                    <p class="text-xs text-slate-500" id="chartEmpSubtitle">ICHA (LOIS) — Total: Rp 3.967.201</p>
-                  </div>
-                </div>
-                <div class="cui-card-body relative flex-1 min-h-[250px]">
-                  <canvas id="dailyChart" style="display: block; width: 100%; height: 100%;"></canvas>
-                </div>
-              </div>
-            </div>
 
             <div class="cui-card overflow-hidden">
               <div class="cui-card-header">
@@ -7561,6 +7469,88 @@ Kasir,3781,EVAWATI,STORE - CASHIER,NURLINAWATI,Kasir,-,Belum,Belum,Belum,Belum,S
             </div>
           </section>
 
+          <!-- 5B. PROFIL KARYAWAN & SCAN BARCODE -->
+          <section id="view-profile" class="space-y-4 sm:space-y-5 hidden">
+            <div class="cui-card p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Profil Karyawan &amp; Scan Barcode</h2>
+                <p class="text-xs text-slate-500">Scan barcode karyawan untuk menampilkan detail profil dan tren penjualan harian di bawahnya</p>
+              </div>
+              <button type="button" onclick="focusBarcodeScan()" class="px-3 py-1.5 rounded-md bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Fokus Scan Barcode</button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+              <div class="cui-card flex flex-col justify-between">
+                <div class="cui-card-header">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Profil Karyawan</span>
+                  <span id="profTierBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold badge-diamond">Diamond</span>
+                </div>
+                <div class="cui-card-body flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="mb-3">
+                      <label for="barcodeScanInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Scan Barcode / ID Karyawan</label>
+                      <div class="flex items-center gap-2">
+                        <input id="barcodeScanInput" type="text" autocomplete="off" placeholder="Scan barcode lalu tekan Enter..." onkeydown="handleBarcodeKey(event)" oninput="handleBarcodeInput()" class="flex-1 text-sm border border-indigo-200 rounded-md px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                        <button type="button" onclick="clearBarcodeScan()" class="px-2.5 py-2 text-xs font-bold rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50">Reset</button>
+                      </div>
+                      <p id="barcodeScanStatus" class="text-[11px] text-slate-500 mt-1">Arahkan scanner barcode ke kolom ini. Data karyawan otomatis tampil di bawah.</p>
+                    </div>
+                    <select id="employeeSelect" onchange="renderSelectedEmployee()" class="w-full text-sm font-semibold border border-slate-200 rounded-md px-3 py-2 mb-3 bg-slate-50"><option value="1484879">1. ICHA (LOIS)</option><option value="1404185">2. HASRI WULANDARI (COOL BABY)</option><option value="1410189">3. SURI YANTI (PITO DITO)</option><option value="1368695">4. DHEA ANNIKE PUTRI (EXIT)</option><option value="1293980">5. DEWI INDRIYANI (YONGKIDS)</option><option value="223493">6. EUNIKE JUVENIA (STORE - SALES ASSOCIATE)</option><option value="1466349">7. UTI TIARA MEILISA (YONGKI KOMALADI)</option><option value="1434739">8. ICE KURNIA SARI (YONGKI KOMALADI)</option><option value="1488073">9. ZAHWA RIFSYA (EX-MDS OUTSOURCING)</option><option value="182895">10. GUSMARINA (STORE - CASHIER)</option><option value="1405759">11. RESTI WULANDARI (EMBA JEANS)</option><option value="1455217">12. SHERLY AGUSTINA (COOL)</option><option value="1322978">13. WINDA GUSTIARANI (TWIST CLUB)</option><option value="1454872">14. NURAINI (CARDINAL)</option><option value="1435166">15. IRA MIGELLINA (JACKSON KIDS)</option><option value="223648">16. ABD WAHID (STORE - CASHIER)</option><option value="1486000">17. HABIBA (RILEY)</option><option value="1360660">18. HARIA NOVITA (KRISNA WAHYU)</option><option value="192405">19. KHODIJAH (STORE - CASHIER)</option><option value="1488071">20. ANISA (EX-MDS OUTSOURCING)</option><option value="1482959">21. ANANDA FITRI FEBRIANI (EX-MDS OUTSOURCING)</option><option value="1342074">22. MELLY ANGGRAINI (GEELA)</option><option value="1342088">23. RISKI DAYANTI BAZAAR (ANDRE LAURENT)</option><option value="1354386">24. DHEA ALVIANI (EPRISE)</option><option value="1405431">25. RENITA SORAYA (PITO DITO)</option><option value="1467883">26. LEO WALDI (LEVIS)</option><option value="1428422">27. ARIF WIJAKSONO (CROCODILE)</option><option value="183412">28. SAHABATRIA HALOHO (STORE - SALES ASSOCIATE)</option><option value="1478576">29. BERDA CENTRING MANIK (ROHDE)</option><option value="1489481">30. SAPITRIA (BOMB BOGIE)</option><option value="1473986">31. SHERLY AULIA KUSUMA BAZAAR (GIANI GRACIO)</option><option value="1422506">32. JAMIATI NURUL PUTRI (GENNY)</option><option value="1482313">33. INDRIRAHMATUN NI'MAH (ST MORITZ)</option><option value="171385">34. RAYVAL NOVALIANO (STORE - SALES ASSOCIATE)</option><option value="1296548">35. RODIAH (CARDINAL)</option><option value="221521">36. M DENI (STORE - CASHIER)</option><option value="1434730">37. FITRI DWIANDAYANI (ST MORITZ)</option><option value="1488991">38. MARCELLA (BALI ASRI)</option><option value="1410134">39. FERA PUSPITASARI (LAWRENSIA)</option><option value="1434738">40. M. IDRIS (TRAVEL TIME)</option><option value="1441779">41. SUSI SULASTRI (ANDRE LAURENT)</option><option value="1466448">42. ANI SAFITRI (MOC)</option><option value="1441027">43. MARLIS NOVITA DEWI (LAVIOLA)</option><option value="1468477">44. CAHYANI WULAN DARI (RICARDO)</option><option value="1319656">45. INDRY LUSI OCTAVIANTI (KRISNA WAHYU)</option><option value="1485498">46. HANI AL FILLA (OSELLA)</option><option value="1224840">47. TRIGANI RIAHTA SARAGIH (JSP BABY)</option><option value="1489182">48. HELEN (PITO DITO)</option><option value="1460163">49. NABILLA ANA KARDA BZ (LAWEL)</option><option value="1344760">50. WENY NOFRIYANTI (ANDRE LAURENT)</option><option value="1467946">51. NANIA FIRA FERNANDA (GTMAN SPORT)</option><option value="1487564">52. ESTER RATNA SARI (TRIPLE)</option><option value="1375208">53. ALDO YUDA PRATAMA (DR KEVIN)</option><option value="1487565">54. NADIA PUTRI AMANDA (WRANGLER JEANS)</option><option value="1461397">55. ARIFAH (TRISET)</option><option value="1432545">56. FITRIYANI PUA RAGA (GENNY)</option><option value="1479500">57. PITRIANI GEA (CARDINAL FEMME)</option><option value="200506">58. DWI FITRIAH WULANDARI (STORE - SALES ASSOCIATE)</option><option value="1411293">59. SHAKIRA OLIVIA PUTRI (LEVIS)</option><option value="1430809">60. ALIYA PUTRI DANIS (JAGUAR)</option><option value="1480962">61. HARIYATI (BOMBOGIE)</option><option value="200507">62. LILI ANJARLIKA (STORE - SALES ASSOCIATE)</option><option value="1401885">63. VERA ALFATEHA (ROHDE)</option><option value="1458193">64. QUIZA SHAWALTY (GEELA)</option><option value="1485635">65. DEVIE MAUDY SAFITRI (TRIPLE)</option><option value="1458741">66. SUCY MAYSAROH BAZAAR (PITO DITO)</option><option value="1460079">67. PUJI MAHARANI (CARDINAL JUNIOR)</option><option value="1356384">68. MARSANDA RAHMADANI (OSELLA KID)</option><option value="1369867">69. WULANSARI RAHMADANI (LGS)</option><option value="1478747">70. APRIDA YANTI (RODEO)</option><option value="1461940">71. RIZA ROSITA BAZAAR (GENNY)</option><option value="1069981">72. SOPIAN BAZAAR (JIM JOKER)</option><option value="1404927">73. SEPTIA MARGARETHA (CROCODILE KIDS)</option><option value="1479781">74. ANGGI CANDRA (LOIS)</option><option value="1418234">75. KARMILA (C2)</option><option value="1324085">76. ROSALINDA (MADONNA ACC)</option><option value="1459001">77. PUTRI NISA ANIKA SARI (JIM JOKER)</option><option value="1464748">78. NURSAIBA BAZAAR (GRAPHIS)</option><option value="1489480">79. PUTRI NAYSHA (CARDINAL)</option><option value="1454386">80. ESTER HUTABARAT (PETER KEIZA)</option><option value="1406861">81. SILFI (ALISAN)</option><option value="1478039">82. LINDA PURNAMA (ROYAL SPORTING HOUSE)</option><option value="1276092">83. ARDHIA FRAMESTI TANJUNG (EXIT)</option><option value="1354385">84. ISTIQOMAH (EMBA CLASSIC)</option><option value="1481525">85. ANAYA UMMI KHOFIFAH (WRANGLER JEANS)</option><option value="1463952">86. M. NUR MA'RIFATUL FATMI (ROYAL SPORTING HOUSE)</option><option value="1452821">87. NUR ANNISA SIREGAR (GRAPHIS)</option><option value="1441061">88. NOVITA SARI BAZAAR (CARDINAL)</option><option value="1328410">89. SITI MADINA (DUST)</option><option value="1466246">90. REZA KURNIAWAN (LAVIOLA)</option><option value="1172678">91. NINIK WULANSARI (DONITA)</option><option value="1458324">92. GITA YUNITA SARI (LOGO)</option><option value="1376450">93. INDRI FEBIANTI (GIANI GRACIO)</option><option value="1469646">94. ROBIATUL ADAWIYAH (ANDREW SMITH)</option><option value="223048">95. ADINDA NOVITA (STORE - SALES ASSOCIATE)</option><option value="1484781">96. HILDA FEBRIYANTI (WATCHOUT)</option><option value="221023">97. RHISKI SUARSI (STORE - SALES ASSOCIATE)</option><option value="1158719">98. PUJI AYU LARASATI (COOL)</option><option value="1482957">99. RENAL PERNANDA (EX-MDS OUTSOURCING)</option><option value="224318">100. RENALDI (STORE - SALES ASSOCIATE)</option><option value="1481172">101. YULIA NINGSIH (THE GABS)</option><option value="223564">102. PUTRI SALSABILA SIREGAR (STORE - SALES ASSOCIATE)</option><option value="1488080">103. NOVIITA (EX-MDS OUTSOURCING)</option><option value="1465517">104. AISYAH FIRLI (SCOTCH N CO)</option><option value="1414960">105. DHEA ANANDA (SORELLA)</option><option value="1480917">106. RIKA SELAMITA (WATCHOUT)</option><option value="223099">107. SYASI (STORE - SALES ASSOCIATE)</option><option value="1483415">108. NANDA AFRISTIANI (BRUNO PREMI)</option><option value="222259">109. NATASYA ANGGRAINI (STORE - SALES ASSOCIATE)</option><option value="1467988">110. FEBI MANDALIA (TRISET LADIES)</option><option value="1486172">111. KHAIRA TALITA (JSP KIDS)</option><option value="1460307">112. ANISA RIZKI WULAN DHARI (CARDINAL)</option><option value="213552">113. BAITI NURJANNATI DAELI (STORE - SALES ASSOCIATE)</option><option value="1478767">114. M. WAHID SABILLAH BAZAAR (ST MORITZ)</option><option value="1064085">115. DINATI (LGS)</option><option value="1319037">116. JULPITA SARI (BELLEZZA)</option><option value="1436464">117. CINDI VERONIKA VALENTINA. S (CROCODILE JUNIOR)</option><option value="1456887">118. SEPTIA ANGGRAINI (AKO)</option><option value="1460328">119. AMELIA AGUSTINA.S (ROYAL SPORTING HOUSE)</option><option value="1466436">120. DIVA NAILA (OSELLA KID)</option><option value="1478371">121. SITI FATIMAH (N &amp; M)</option><option value="1485637">122. AAT KANDIRA PUTRI (SCOTCH &amp; CO)</option><option value="1488074">123. FEBRI (EX-MDS OUTSOURCING)</option><option value="1488076">124. SADDRINA (EX-MDS OUTSOURCING)</option><option value="1489482">125. HENI NUR (TRIPLE)</option><option value="180643">126. SAYFI JANNATI ALLIYAH (STORE - SALES ASSOCIATE)</option><option value="222154">127. BASTIANSYAH (STORE - SALES ASSOCIATE)</option><option value="3766">128. SUPRIYADI (STORE - CASHIER)</option><option value="3777">129. KUMALA HARTI (STORE - CASHIER)</option><option value="3781">130. EVAWATI (STORE - CASHIER)</option><option value="NO Sales Person">131. NO SALES PERSON (NO SALES PERSON)</option><option value="TOTAL">132. TOTAL (-)</option></select>
+                    <div class="space-y-1.5 text-xs sm:text-sm">
+                      <div class="flex justify-between py-1.5 border-b border-slate-100">
+                        <span class="text-slate-500">Barcode / ID</span>
+                        <span class="font-semibold text-slate-900 font-mono text-xs" id="profBarcode">1484879</span>
+                      </div>
+                      <div class="flex justify-between py-1.5 border-b border-slate-100">
+                        <span class="text-slate-500">Brand / Posisi</span>
+                        <span class="font-semibold text-slate-900" id="profBrand">LOIS</span>
+                      </div>
+                      <div class="flex justify-between py-1.5 border-b border-slate-100">
+                        <span class="text-slate-500">Divisi / SPV</span>
+                        <span class="font-semibold text-slate-900" id="profDivSpv">Div 3 • EKO PUTRA SETIAWAN</span>
+                      </div>
+                      <div class="flex justify-between py-1.5 border-b border-slate-100">
+                        <span class="text-slate-500">Masa Kerja</span>
+                        <span class="font-semibold text-slate-900" id="profWork">16 Hari</span>
+                      </div>
+                      <div class="flex justify-between py-1.5 border-b border-slate-100">
+                        <span class="text-slate-500">Shift / Jam Masuk</span>
+                        <span class="font-semibold text-slate-900" id="profShift">-</span>
+                      </div>
+                      <div class="flex justify-between py-1.5 border-b border-slate-100">
+                        <span class="text-slate-500">Target vs Actual</span>
+                        <span class="font-semibold text-slate-900 text-right text-xs" id="profSales">Rp 3.967.201 / Rp 35.858.868</span>
+                      </div>
+                      <div class="flex justify-between py-1.5 border-b border-slate-100">
+                        <span class="text-slate-500">Achievement</span>
+                        <span class="font-extrabold text-indigo-600" id="profAch">11.1%</span>
+                      </div>
+                      <div class="flex justify-between py-1.5">
+                        <span class="text-slate-500">UPT (QTY / TRX)</span>
+                        <span class="font-extrabold text-emerald-600" id="profUpt">1.86 (13 / 7)</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-medium text-slate-500">Peringkat Cabang</span>
+                    <span class="text-base font-extrabold text-slate-900" id="profRank">-</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-2 cui-card flex flex-col">
+                <div class="cui-card-header">
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">Tren Penjualan Harian (Tanggal 1 – 31)</h3>
+                    <p class="text-xs text-slate-500" id="chartEmpSubtitle">ICHA (LOIS) — Total: Rp 3.967.201</p>
+                  </div>
+                </div>
+                <div class="cui-card-body relative flex-1 min-h-[250px]">
+                  <canvas id="dailyChart" style="display: block; width: 100%; height: 100%;"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <!-- 6. TARGET VS GAP EVALUASI -->
           <section id="view-gap" class="space-y-4 sm:space-y-5 hidden">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -10337,6 +10327,7 @@ lalu baris karyawan di bawahnya (boleh dipisahkan Tab atau koma)." class="w-full
       brands: 'Performa Brand',
       spv: 'Performa SPV & Divisi',
       upt: 'Monitoring UPT',
+      profile: 'Profil Karyawan',
       gap: 'Target vs Gap Evaluasi',
       target: 'Target Harian Sheet',
       simulator: 'Simulasi Kejar Target',
@@ -12615,7 +12606,7 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
     function renderTierDonutChart() {
       const counts = { Diamond: 0, Gold: 0, Silver: 0, Stone: 0 };
       filteredEmployees.forEach(e => counts[e.tier] = (counts[e.tier] || 0) + 1);
-      const ctx = document.getElementById('tierDonutChart').getContext('2d');
+      const ctx = document.getElementById().getContext('2d');
       if (tierDonutInstance) tierDonutInstance.destroy();
       tierDonutInstance = mdsChart(ctx, {
         type: 'doughnut',
@@ -12639,7 +12630,7 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
 
     function renderTopSalesBarChart() {
       const top8 = [...filteredEmployees].sort((a, b) => b.actual - a.actual).slice(0, 8);
-      const ctx = document.getElementById('topSalesBarChart').getContext('2d');
+      const ctx = document.getElementById().getContext('2d');
       if (topSalesBarInstance) topSalesBarInstance.destroy();
       topSalesBarInstance = mdsChart(ctx, {
         type: 'bar',
@@ -12667,6 +12658,54 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
       const sorted = [...filteredEmployees].sort((a, b) => b.achPct - a.achPct);
       sel.innerHTML = sorted.map((e, idx) => `<option value="${e.barcode}">${idx + 1}. ${esc(e.name)} (${esc(e.brand)})</option>`).join('');
       renderSelectedEmployee();
+    }
+
+    
+    function focusBarcodeScan() {
+      const inp = document.getElementById('barcodeScanInput');
+      if (inp) { inp.focus(); inp.select(); }
+    }
+    function clearBarcodeScan() {
+      const inp = document.getElementById('barcodeScanInput');
+      const st = document.getElementById('barcodeScanStatus');
+      if (inp) { inp.value = ''; inp.focus(); }
+      if (st) { st.textContent = 'Arahkan scanner barcode ke kolom ini. Data karyawan otomatis tampil di bawah.'; st.className = 'text-[11px] text-slate-500 mt-1'; }
+    }
+    function handleBarcodeInput() {
+      const inp = document.getElementById('barcodeScanInput');
+      if (!inp) return;
+      const code = String(inp.value || '').trim();
+      if (!code) return;
+      const pool = (filteredEmployees && filteredEmployees.length) ? filteredEmployees : (rawEmployees || []);
+      const exact = pool.find(e => String(e.barcode || '').trim().toLowerCase() === code.toLowerCase());
+      if (exact) {
+        const sel = document.getElementById('employeeSelect');
+        if (sel) sel.value = exact.barcode;
+        renderSelectedEmployee();
+        const st = document.getElementById('barcodeScanStatus');
+        if (st) { st.textContent = 'Ditemukan: ' + exact.name + ' (' + exact.barcode + ')'; st.className = 'text-[11px] font-semibold text-emerald-600 mt-1'; }
+      }
+    }
+    function handleBarcodeKey(ev) {
+      if (ev.key !== 'Enter') return;
+      ev.preventDefault();
+      const inp = document.getElementById('barcodeScanInput');
+      const st = document.getElementById('barcodeScanStatus');
+      const code = String((inp && inp.value) || '').trim();
+      if (!code) return;
+      const pool = (filteredEmployees && filteredEmployees.length) ? filteredEmployees : (rawEmployees || []);
+      const match = pool.find(e => String(e.barcode || '').trim().toLowerCase() === code.toLowerCase())
+                 || pool.find(e => String(e.barcode || '').toLowerCase().includes(code.toLowerCase()));
+      if (match) {
+        const sel = document.getElementById('employeeSelect');
+        if (sel) sel.value = match.barcode;
+        renderSelectedEmployee();
+        if (st) { st.textContent = 'Barcode cocok: ' + match.name + ' (' + match.barcode + ')'; st.className = 'text-[11px] font-semibold text-emerald-600 mt-1'; }
+        if (inp) inp.select();
+      } else if (st) {
+        st.textContent = 'Barcode "' + code + '" tidak ditemukan pada data aktif.';
+        st.className = 'text-[11px] font-semibold text-rose-600 mt-1';
+      }
     }
 
     function renderSelectedEmployee() {
@@ -13017,8 +13056,8 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
         pct >= 100 ? 'Mencapai / melampaui target harian 🎉' : 'Masih di bawah target harian';
     }
 
-    function renderWeeklyTrend() {
-      const ctx = document.getElementById('weeklyTrendChart').getContext('2d');
+    function renderWeeklyTrend() { const __el = document.getElementById(\'weeklyTrendChart\'); if (!__el) return;
+      const ctx = document.getElementById().getContext('2d');
       if (weeklyTrendInstance) weeklyTrendInstance.destroy();
       const idx = selectedDayIndex >= 0 ? selectedDayIndex : getTodayIndex();
       const labels = [], values = [];
@@ -13585,7 +13624,7 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
       const bcEl = document.getElementById('breadcrumbCurrent');
       if (bcEl) bcEl.textContent = TAB_LABELS[tab] || 'Ringkasan Eksekutif';
 
-      ['overview', 'allrank', 'brands', 'spv', 'upt', 'gap', 'target', 'simulator', 'input', 'notes', 'shift', 'divmtd'].forEach(t => {
+      ['overview', 'allrank', 'brands', 'spv', 'upt', 'profile', 'gap', 'target', 'simulator', 'input', 'notes', 'shift', 'divmtd'].forEach(t => {
         const btn = document.getElementById('nav-' + t);
         if (btn) btn.classList.toggle('active', t === tab);
         const view = document.getElementById('view-' + t);
@@ -13602,6 +13641,7 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
       }
 
       if (window.innerWidth < 1024) toggleSidebar(false);
+      if (tab === 'profile') { setTimeout(focusBarcodeScan, 80); }
       requestAnimationFrame(() => {
         renderTargetSheet();
         if (rawEmployees.length) applyFilters();
@@ -13620,7 +13660,7 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
   
     // Auto-resize & re-render Chart.js canvases when tabs/containers become visible
     (function () {
-      const canvasIds = ['tierDonutChart','topSalesBarChart','weeklyTrendChart','dailyChart','brandChart','divChart','spvChart','uptChart','gapAreaChart'];
+      const canvasIds = ['dailyChart','brandChart','divChart','spvChart','uptChart','gapAreaChart'];
       function resizeAllCharts() {
         if (!window.Chart) return;
         canvasIds.forEach(id => {
