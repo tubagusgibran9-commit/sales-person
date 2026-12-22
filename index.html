@@ -7478,7 +7478,7 @@ Kasir,3781,EVAWATI,STORE - CASHIER,NURLINAWATI,Kasir,-,Belum,Belum,Belum,Belum,S
               </div>
               <button type="button" onclick="focusBarcodeScan()" class="px-3 py-1.5 rounded-md bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Fokus Scan Barcode</button>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 items-start">
               <div class="cui-card flex flex-col justify-between">
                 <div class="cui-card-header">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Profil Karyawan</span>
@@ -7537,14 +7537,14 @@ Kasir,3781,EVAWATI,STORE - CASHIER,NURLINAWATI,Kasir,-,Belum,Belum,Belum,Belum,S
                 </div>
               </div>
 
-              <div class="lg:col-span-2 cui-card flex flex-col">
+              <div class="lg:col-span-2 cui-card flex flex-col self-start w-full overflow-hidden">
                 <div class="cui-card-header">
                   <div>
                     <h3 class="text-sm font-bold text-slate-900">Tren Penjualan Harian (Tanggal 1 – 31)</h3>
                     <p class="text-xs text-slate-500" id="chartEmpSubtitle">ICHA (LOIS) — Total: Rp 3.967.201</p>
                   </div>
                 </div>
-                <div class="cui-card-body relative flex-1 min-h-[250px]">
+                <div class="cui-card-body relative h-[260px] max-h-[260px] overflow-hidden">
                   <canvas id="dailyChart" style="display: block; width: 100%; height: 100%;"></canvas>
                 </div>
               </div>
