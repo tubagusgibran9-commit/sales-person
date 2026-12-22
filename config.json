@@ -1,0 +1,23 @@
+{
+  "app": "MDS312 Sales Person & UPT Dashboard",
+  "storeCode": "312",
+  "period": "2027",
+  "api": {
+    "execUrl": "https://script.google.com/macros/s/AKfycbz5X-AX9FoUAftZqw-entsrNqPeNard03Y_iEcl4lBRYnANK0w/exec",
+    "transport": "jsonp",
+    "readAction": "getMonth",
+    "writeAction": "saveKpi",
+    "timeoutMs": 15000
+  },
+  "auth": {
+    "token": "23f91fb35e9c494a94ff",
+    "storeTokenInConfig": true,
+    "adminTokenStorage": "localStorage",
+    "adminTokenKey": "mds312_admin_token"
+  },
+  "defaults": {
+    "sheetName": "KPI_SALES",
+    "month": "2026-12",
+    "allowManualOverride": true
+  }
+}
