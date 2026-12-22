@@ -3,7 +3,7 @@
   "storeCode": "312",
   "period": "2027",
   "api": {
-    "execUrl": "https://script.google.com/macros/s/AKfycbz5X-AX9FoUAftZqw-entsrNqPeNard03Y_iEcl4lBRYnANK0w/exec",
+    "execUrl": "https://script.google.com/macros/s/AKfycbwnUAzyUSDdxEiH-75A1HaeQov7y28lRYqFZ9s0yNHvBoo0MGqUlSP-dpXc3XGU9UZp/exec",
     "transport": "jsonp",
     "readAction": "getMonth",
     "writeAction": "saveKpi",
