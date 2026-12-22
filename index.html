@@ -11405,6 +11405,7 @@ lalu baris karyawan di bawahnya (boleh dipisahkan Tab atau koma)." class="w-full
       loadTierCfg();
       loadPlanLocal();
       loadDbCfg();
+      applyConfigJsonSyncFallback();
       loadNotes();
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -12289,6 +12290,28 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
     const parseYmd = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
     function dbEnabled() { return !!dbCfg.url; }
     function loadDbCfg() { try { const o = JSON.parse(localStorage.getItem(DB_CFG_KEY) || 'null'); if (o && o.url) dbCfg = { url: o.url, token: o.token || '' }; } catch (e) {} }
+    let configJsonPromise = null;
+    function applyConfigJsonSyncFallback() {
+      if (dbCfg.url) return;
+      try {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', './config.json?t=' + Date.now(), false);
+        xhr.send(null);
+        if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText) {
+          const cfg = JSON.parse(xhr.responseText);
+          const url = String((cfg && cfg.api && cfg.api.execUrl) || cfg.execUrl || '').trim();
+          const token = String((cfg && cfg.auth && cfg.auth.token) || cfg.token || '').trim();
+          if (url) {
+            dbCfg = { url, token };
+            try { localStorage.setItem(DB_CFG_KEY, JSON.stringify(dbCfg)); } catch (e) {}
+            const uEl = document.getElementById('dbUrlInput');
+            const tEl = document.getElementById('dbTokenInput');
+            if (uEl && !uEl.value) uEl.value = url;
+            if (tEl && !tEl.value) tEl.value = token;
+          }
+        }
+      } catch (e) {}
+    }
     function setDbStatus(msg, kind) {
       const el = document.getElementById('dbStatus'); if (!el) return;
       el.textContent = msg;
