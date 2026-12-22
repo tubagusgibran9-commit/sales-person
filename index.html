@@ -12010,7 +12010,7 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
       const id = connectedSheetId || LIVE_STORE_SHEET_ID;
       if (!quiet) setShiftStatus('Memuat jadwal shift…', 'info');
       try {
-        const p = parseShiftRows(await fetchGvizRows(id, '', SHIFT_SHEET_NAME));
+        const p = parseShiftRows(await fetchGvizRows(id, SHIFT_SHEET_NAME));
         if (!p) throw new Error('format');
         commitShiftRoster(p, new Date().toLocaleString('id-ID'));
       } catch (e) {
@@ -12606,7 +12606,7 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
     function renderTierDonutChart() {
       const counts = { Diamond: 0, Gold: 0, Silver: 0, Stone: 0 };
       filteredEmployees.forEach(e => counts[e.tier] = (counts[e.tier] || 0) + 1);
-      const ctx = document.getElementById().getContext('2d');
+      const ctx = __el.getContext('2d');
       if (tierDonutInstance) tierDonutInstance.destroy();
       tierDonutInstance = mdsChart(ctx, {
         type: 'doughnut',
@@ -12630,7 +12630,7 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
 
     function renderTopSalesBarChart() {
       const top8 = [...filteredEmployees].sort((a, b) => b.actual - a.actual).slice(0, 8);
-      const ctx = document.getElementById().getContext('2d');
+      const ctx = __el.getContext('2d');
       if (topSalesBarInstance) topSalesBarInstance.destroy();
       topSalesBarInstance = mdsChart(ctx, {
         type: 'bar',
@@ -13056,8 +13056,8 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
         pct >= 100 ? 'Mencapai / melampaui target harian 🎉' : 'Masih di bawah target harian';
     }
 
-    function renderWeeklyTrend() { const __el = document.getElementById(\'weeklyTrendChart\'); if (!__el) return;
-      const ctx = document.getElementById().getContext('2d');
+    function renderWeeklyTrend() { const __el = document.getElementById('weeklyTrendChart'); if (!__el) return;
+      const ctx = __el.getContext('2d');
       if (weeklyTrendInstance) weeklyTrendInstance.destroy();
       const idx = selectedDayIndex >= 0 ? selectedDayIndex : getTodayIndex();
       const labels = [], values = [];
