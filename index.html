@@ -12603,55 +12603,9 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
       `;
     }
 
-    function renderTierDonutChart() {
-      const counts = { Diamond: 0, Gold: 0, Silver: 0, Stone: 0 };
-      filteredEmployees.forEach(e => counts[e.tier] = (counts[e.tier] || 0) + 1);
-      const ctx = __el.getContext('2d');
-      if (tierDonutInstance) tierDonutInstance.destroy();
-      tierDonutInstance = mdsChart(ctx, {
-        type: 'doughnut',
-        data: {
-          labels: ['Diamond', 'Gold', 'Silver', 'Stone'],
-          datasets: [{
-            data: [counts.Diamond, counts.Gold, counts.Silver, counts.Stone],
-            backgroundColor: ['#0ea5e9', '#f59e0b', '#94a3b8', '#ef4444'],
-            borderWidth: 2,
-            borderColor: document.body.classList.contains('cui-theme-dark') ? '#151a24' : '#ffffff'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '64%',
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, color: getChartTextColor() } } }
-        }
-      });
-    }
+    function renderTierDonutChart() { return; }
 
-    function renderTopSalesBarChart() {
-      const top8 = [...filteredEmployees].sort((a, b) => b.actual - a.actual).slice(0, 8);
-      const ctx = __el.getContext('2d');
-      if (topSalesBarInstance) topSalesBarInstance.destroy();
-      topSalesBarInstance = mdsChart(ctx, {
-        type: 'bar',
-        data: {
-          labels: top8.map(e => e.name.split(' ')[0]),
-          datasets: [
-            { label: 'Target (Rp)', data: top8.map(e => e.target), backgroundColor: document.body.classList.contains('cui-theme-dark') ? '#475569' : '#cbd5e1', borderRadius: 4 },
-            { label: 'Actual (Rp)', data: top8.map(e => e.actual), backgroundColor: '#321fdb', borderRadius: 4 }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 }, color: getChartTextColor() } } },
-          scales: {
-            x: { ticks: { color: getChartTextColor() }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: getChartTextColor(), callback: v => 'Rp ' + (v / 1000000).toFixed(0) + 'jt' }, grid: { color: getChartGridColor() } }
-          }
-        }
-      });
-    }
+    function renderTopSalesBarChart() { return; }
 
     function populateEmployeeSelector() {
       const sel = document.getElementById('employeeSelect');
@@ -12680,7 +12634,24 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
       const exact = pool.find(e => String(e.barcode || '').trim().toLowerCase() === code.toLowerCase());
       if (exact) {
         const sel = document.getElementById('employeeSelect');
-        if (sel) sel.value = exact.barcode;
+        if (sel) {
+          const targetVal = String(exact.barcode || '').trim();
+          let foundOpt = false;
+          for (let i = 0; i < sel.options.length; i++) {
+            if (String(sel.options[i].value || '').trim() === targetVal) {
+              sel.selectedIndex = i;
+              foundOpt = true;
+              break;
+            }
+          }
+          if (!foundOpt) {
+            const opt = document.createElement('option');
+            opt.value = targetVal;
+            opt.textContent = exact.name + ' (' + (exact.brand || '-') + ')';
+            sel.appendChild(opt);
+            sel.value = targetVal;
+          }
+        }
         renderSelectedEmployee();
         const st = document.getElementById('barcodeScanStatus');
         if (st) { st.textContent = 'Ditemukan: ' + exact.name + ' (' + exact.barcode + ')'; st.className = 'text-[11px] font-semibold text-emerald-600 mt-1'; }
@@ -12710,7 +12681,9 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
 
     function renderSelectedEmployee() {
       const barcode = document.getElementById('employeeSelect').value;
-      const emp = filteredEmployees.find(e => e.barcode === barcode) || filteredEmployees[0];
+      const pool = (filteredEmployees && filteredEmployees.length) ? filteredEmployees : (rawEmployees || []);
+      const bNorm = String(barcode || '').trim().toLowerCase();
+      const emp = pool.find(e => String(e.barcode || '').trim().toLowerCase() === bNorm) || pool[0];
       if (!emp) return;
 
       document.getElementById('profBarcode').textContent = emp.barcode;
@@ -13056,49 +13029,7 @@ const headers = rows[headerIdx].map(c => String(c || '').trim());
         pct >= 100 ? 'Mencapai / melampaui target harian 🎉' : 'Masih di bawah target harian';
     }
 
-    function renderWeeklyTrend() { const __el = document.getElementById('weeklyTrendChart'); if (!__el) return;
-      const ctx = __el.getContext('2d');
-      if (weeklyTrendInstance) weeklyTrendInstance.destroy();
-      const idx = selectedDayIndex >= 0 ? selectedDayIndex : getTodayIndex();
-      const labels = [], values = [];
-      for (let d = idx - 6; d <= idx; d++) {
-        labels.push(d >= 0 ? 'Tgl ' + (d + 1) : '—');
-        let sum = 0;
-        filteredEmployees.forEach(e => { sum += Number((e.daily && e.daily[d]) || 0); });
-        values.push(d >= 0 ? sum : 0);
-      }
-      const rangeLabel = document.getElementById('weekRangeLabel');
-      if (rangeLabel) rangeLabel.textContent = idx >= 6 ? `Tgl ${idx - 5} – ${idx + 1}` : `Tgl 1 – ${idx + 1}`;
-      const grad = ctx.createLinearGradient(0, 0, 0, 240);
-      grad.addColorStop(0, 'rgba(79, 70, 229, 0.30)');
-      grad.addColorStop(1, 'rgba(79, 70, 229, 0)');
-      weeklyTrendInstance = mdsChart(ctx, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [{
-            label: 'Realisasi Harian (Rp)',
-            data: values,
-            borderColor: '#4f46e5',
-            backgroundColor: grad,
-            borderWidth: 2.5,
-            pointRadius: 3,
-            pointBackgroundColor: '#4f46e5',
-            fill: true,
-            tension: 0.35
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: getChartTextColor() } } },
-          scales: {
-            x: { ticks: { color: getChartTextColor() }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: getChartTextColor(), callback: v => 'Rp ' + (v / 1000000).toFixed(1) + 'jt' }, grid: { color: getChartGridColor() } }
-          }
-        }
-      });
-    }
+    function renderWeeklyTrend() { return; }
 
     function renderRevenueRanking() {
       const list = [...filteredEmployees].sort((a, b) => b.actual - a.actual).slice(0, 10);
