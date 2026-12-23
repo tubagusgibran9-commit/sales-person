@@ -872,14 +872,6 @@
       const dateKey = state.activeDate;
       state.recordsByDate[dateKey] = (state.recordsByDate[dateKey] || []).filter(r => r.id !== id);
       saveCache();
-      window.addEventListener("error", (ev) => {
-      console.error("Runtime error:", ev.error || ev.message);
-      setSyncStatus("JS Error: " + (ev.message || "cek console"), "err");
-    });
-    window.addEventListener("unhandledrejection", (ev) => {
-      console.error("Promise rejection:", ev.reason);
-    });
-
     renderAll();
       try {
         await deleteDoc(doc(recordsColRef, id));
@@ -1177,6 +1169,25 @@
       const s = String(v ?? "").trim();
       const stripped = s.replace(/^0+/, "");
       return stripped || "0";
+    }
+
+    function getMtdFactor(dateStr) {
+      const d = new Date((dateStr || "2026-12-23") + "T00:00:00");
+      if (isNaN(d.getTime())) return 1;
+      const day = d.getDate();
+      const daysInMonth = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      return Math.min(1, Math.max(1 / daysInMonth, day / daysInMonth));
+    }
+
+    function classifyGroup(r) {
+      const brand = String(r.brand || "").toUpperCase();
+      const name = String(r.name || "").toUpperCase();
+      if (brand.includes("CASHIER") || brand.includes("KASIR") || name.includes("CASHIER")) return "KASIR";
+      if (brand.includes("SALES ASSOCIATE") || brand.includes("SA ")) return "SA";
+      if (name.includes("MAGANG") || brand.includes("MAGANG")) return "MAGANG";
+      const div = Number(r.div);
+      if ([1, 2, 3, 4].includes(div)) return String(div);
+      return "LAINNYA";
     }
 
     function getMtdRecords() {
@@ -2016,6 +2027,13 @@
       toast(`Target ${list.length} SP diperbarui ke ${formatIDR(newTarget)}`, "success");
     });
 
+    window.addEventListener("error", (ev) => {
+      console.error("Runtime error:", ev.error || ev.message);
+      setSyncStatus("JS Error: " + (ev.message || "cek console"), "err");
+    });
+    window.addEventListener("unhandledrejection", (ev) => {
+      console.error("Promise rejection:", ev.reason);
+    });
     renderAll();
     try { subscribeFirestore(); } catch (e) { console.warn("Firestore init warning:", e); }
   </script>
