@@ -265,7 +265,7 @@
               <option value="1">DIV 1</option><option value="2">DIV 2</option><option value="3">DIV 3</option><option value="4">DIV 4</option><option value="5">DIV 5</option>
             </select>
             <select id="typeFilter" class="px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-700 font-medium">
-              <option value="ALL">Semua SP</option><option value="BAZAAR">Bazaar Only</option><option value="REGULAR">Reguler Only</option>
+              <option value="ALL">Semua SP</option><option value="MALL">Mall Only</option><option value="BAZAAR">Bazaar Only</option><option value="REGULAR">Reguler Only</option>
             </select>
             <select id="sortSelect" class="px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-700 font-medium">
               <option value="rank_asc">Urut: Rank (Tertinggi)</option>
@@ -713,7 +713,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <label class="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 font-semibold cursor-pointer hover:bg-blue-100 transition">
             Upload File (.xls / .xlsx / .csv)
-            <input id="importFileInput" type="file" accept=".xls,.xlsx,.csv,.tsv,.txt" class="hidden" />
+            <input id="importFileInput" type="file" multiple accept=".xls,.xlsx,.csv,.tsv,.txt" class="hidden" />
           </label>
           <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
             <span class="text-slate-500">Tanggal Target:</span>
@@ -722,6 +722,12 @@
           <select id="importModeSelect" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-medium">
             <option value="replace_date">Replace jika tanggal sama (disarankan)</option>
             <option value="merge">Gabung / Update by Employee ID</option>
+            <option value="sum_merge">Gabung &amp; Jumlahkan jika Employee ID sama</option>
+          </select>
+          <select id="importChannelSelect" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-medium">
+            <option value="AUTO">Channel: Auto (Nama File/SP)</option>
+            <option value="MALL">Channel: Mall</option>
+            <option value="BAZAAR">Channel: Bazaar</option>
           </select>
           <select id="importTaxModeSelect" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-medium">
             <option value="gross">Sales Gross (÷ PPN)</option>
@@ -994,6 +1000,8 @@
           total: Number(record.total) || 0,
           qty: Number(record.qty) || 0,
           struk: Number(record.struk) || 0,
+          channel: String(record.channel || "MALL").toUpperCase(),
+          sourceFile: String(record.sourceFile || ""),
           sample: Boolean(record.sample),
           updatedAt: serverTimestamp()
         }, { merge: true });
@@ -1285,7 +1293,11 @@
       const rows = ranked.filter(r =>
         (tierFilter === "ALL" || r.category === tierFilter) &&
         (divF === "ALL" || String(r.div) === divF) &&
-        (typeF === "ALL" || (typeF === "BAZAAR" ? r.name.toUpperCase().includes("BAZAAR") : !r.name.toUpperCase().includes("BAZAAR"))) &&
+        (typeF === "ALL" || (
+          typeF === "BAZAAR" ? (String(r.channel || "").toUpperCase() === "BAZAAR" || r.name.toUpperCase().includes("BAZAAR")) :
+          typeF === "MALL" ? (String(r.channel || "MALL").toUpperCase() === "MALL" && !r.name.toUpperCase().includes("BAZAAR")) :
+          !r.name.toUpperCase().includes("BAZAAR")
+        )) &&
         (!q || `${r.empId} ${r.name} ${r.brand}`.toLowerCase().includes(q))
       ).sort((a, b) => {
         if (sortBy === "total_asc") return a.total - b.total;
@@ -1316,7 +1328,12 @@
             <td class="py-2.5 px-3 text-center">${rankPill}</td>
             <td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 tabular-nums">${r.div}</span></td>
             <td class="py-2.5 px-3 font-mono text-slate-500 tabular-nums">${escapeHtml(r.empId)}</td>
-            <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(r.name)}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900">
+              <span>${escapeHtml(r.name)}</span>
+              ${String(r.channel || "").toUpperCase() === "BAZAAR"
+                ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">BAZAAR</span>'
+                : '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">MALL</span>'}
+            </td>
             <td class="py-2.5 px-3 text-slate-600">${escapeHtml(r.brand)}</td>
             <td class="py-2.5 px-3 text-right tabular-nums text-slate-500">${formatNum(r.target)}</td>
             <td class="py-2.5 px-3">
@@ -2170,6 +2187,15 @@
       return Number(cleaned) || 0;
     }
 
+    function detectChannel(fileName, empName, selected) {
+      const s = String(selected || "AUTO").toUpperCase();
+      if (s === "MALL" || s === "BAZAAR") return s;
+      const fn = String(fileName || "").toUpperCase();
+      const nm = String(empName || "").toUpperCase();
+      if (fn.includes("BAZAAR") || fn.includes("BZR") || nm.includes("BAZAAR")) return "BAZAAR";
+      return "MALL";
+    }
+
     function parseKpiMatrix(rows, fallbackDate, taxMode = "gross") {
       let detectedDate = fallbackDate;
       for (let r = 0; r < Math.min(rows.length, 5); r++) {
@@ -2226,7 +2252,9 @@
       const mode = document.getElementById("importModeSelect").value;
       const modeNote = mode === "replace_date"
         ? (existsCount ? `Tanggal ${targetDate} sudah ada (${existsCount} SP) → AKAN DI-REPLACE.` : `Tanggal ${targetDate} belum ada → akan dibuat baru.`)
-        : `Mode Gabung/Update by Employee ID pada ${targetDate}.`;
+        : (mode === "sum_merge"
+            ? `Mode Gabung & Jumlahkan Sales/Qty/Struk jika Employee ID sama pada ${targetDate}.`
+            : `Mode Gabung/Update by Employee ID pada ${targetDate}.`);
       document.getElementById("importPreviewHeader").textContent = `Siap import ${pendingImportRows.length} baris • ${modeNote}`;
       document.getElementById("btnConfirmImport").disabled = pendingImportRows.length === 0;
       document.getElementById("importPreviewBody").innerHTML = pendingImportRows.slice(0, 20).map(r => {
@@ -2276,18 +2304,54 @@
     });
 
     document.getElementById("importFileInput").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      document.getElementById("importFileNameBadge").textContent = file.name;
-      const buf = await file.arrayBuffer();
-      const wb = XLSX.read(buf, { type: "array" });
-      const sheetName = wb.SheetNames[0];
-      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, raw: true, defval: "" });
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      document.getElementById("importFileNameBadge").textContent = files.map(f => f.name).join(", ");
       const taxMode = document.getElementById("importTaxModeSelect").value || "gross";
-      const { detectedDate, rows: parsed } = parseKpiMatrix(rows, document.getElementById("importDateInput").value || state.activeDate, taxMode);
+      let detectedDate = document.getElementById("importDateInput").value || state.activeDate;
+      const combined = [];
+      const previewLines = [];
+
+      for (const file of files) {
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: "array" });
+        const sheetName = wb.SheetNames[0];
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, raw: true, defval: "" });
+        const res = parseKpiMatrix(rows, detectedDate, taxMode);
+        if (res.detectedDate) detectedDate = res.detectedDate;
+        const selCh = document.getElementById("importChannelSelect")?.value || "AUTO";
+        const tagged = res.rows.map(r => ({
+          ...r,
+          channel: detectChannel(file.name, r.name, selCh),
+          sourceFile: file.name
+        }));
+        combined.push(...tagged);
+        previewLines.push(`--- ${file.name} ---`);
+        rows.forEach(r => previewLines.push(r.join("\t")));
+      }
+
+      const mode = document.getElementById("importModeSelect").value;
+      if (mode === "sum_merge") {
+        const map = new Map();
+        combined.forEach((r, i) => {
+          const key = normEmpId(r.empId) !== "0" ? normEmpId(r.empId) : `${r.name}_${i}`;
+          const prev = map.get(key);
+          if (!prev) map.set(key, { ...r });
+          else {
+            prev.total = (Number(prev.total) || 0) + (Number(r.total) || 0);
+            prev.discount = (Number(prev.discount) || 0) + (Number(r.discount) || 0);
+            prev.qty = (Number(prev.qty) || 0) + (Number(r.qty) || 0);
+            prev.struk = (Number(prev.struk) || 0) + (Number(r.struk) || 0);
+            if (!prev.target && r.target) prev.target = r.target;
+          }
+        });
+        pendingImportRows = [...map.values()];
+      } else {
+        pendingImportRows = combined;
+      }
+
       document.getElementById("importDateInput").value = detectedDate;
-      pendingImportRows = parsed;
-      document.getElementById("importTextarea").value = rows.map(r => r.join("\t")).join("\n");
+      document.getElementById("importTextarea").value = previewLines.join("\n");
       renderImportPreview();
     });
 
@@ -2337,14 +2401,45 @@
       const ops = [];
 
       if (mode === "replace_date") {
-        current.forEach(r => ops.push({ type: "delete", id: r.id }));
-        const nextList = pendingImportRows.map((r, i) => ({
-          ...r,
-          id: `kpi_${dateKey}_${r.empId || i}`,
-          date: dateKey
-        }));
-        nextList.forEach(r => ops.push({ type: "set", id: r.id, data: r }));
-        state.recordsByDate[dateKey] = nextList;
+        const importedChannels = new Set(pendingImportRows.map(r => String(r.channel || "MALL").toUpperCase()));
+        const keepExisting = importedChannels.size === 1
+          ? current.filter(r => String(r.channel || "MALL").toUpperCase() !== [...importedChannels][0])
+          : [];
+        const removedExisting = current.filter(r => !keepExisting.includes(r));
+        removedExisting.forEach(r => ops.push({ type: "delete", id: r.id }));
+        const nextImported = pendingImportRows.map((r, i) => {
+          const ch = String(r.channel || "MALL").toUpperCase();
+          return {
+            ...r,
+            channel: ch,
+            id: `kpi_${dateKey}_${ch}_${r.empId || i}`,
+            date: dateKey
+          };
+        });
+        nextImported.forEach(r => ops.push({ type: "set", id: r.id, data: r }));
+        state.recordsByDate[dateKey] = [...keepExisting, ...nextImported];
+      } else if (mode === "sum_merge") {
+        const map = new Map(current.map(r => [normEmpId(r.empId) !== "0" ? normEmpId(r.empId) : r.id, { ...r }]));
+        pendingImportRows.forEach((row, i) => {
+          const key = normEmpId(row.empId) !== "0" ? normEmpId(row.empId) : (row.id || `kpi_${dateKey}_${i}`);
+          const prev = map.get(key);
+          const merged = prev
+            ? {
+                ...prev,
+                ...row,
+                id: prev.id,
+                date: dateKey,
+                total: (Number(prev.total) || 0) + (Number(row.total) || 0),
+                discount: (Number(prev.discount) || 0) + (Number(row.discount) || 0),
+                qty: (Number(prev.qty) || 0) + (Number(row.qty) || 0),
+                struk: (Number(prev.struk) || 0) + (Number(row.struk) || 0),
+                target: Number(prev.target) > 0 ? prev.target : row.target
+              }
+            : { ...row, id: `kpi_${dateKey}_${row.empId || i}`, date: dateKey };
+          map.set(key, merged);
+          ops.push({ type: "set", id: merged.id, data: merged });
+        });
+        state.recordsByDate[dateKey] = [...map.values()];
       } else {
         const map = new Map(current.map(r => [r.empId, r]));
         pendingImportRows.forEach((row, i) => {
