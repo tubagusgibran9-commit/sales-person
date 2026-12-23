@@ -872,7 +872,15 @@
       const dateKey = state.activeDate;
       state.recordsByDate[dateKey] = (state.recordsByDate[dateKey] || []).filter(r => r.id !== id);
       saveCache();
-      renderAll();
+      window.addEventListener("error", (ev) => {
+      console.error("Runtime error:", ev.error || ev.message);
+      setSyncStatus("JS Error: " + (ev.message || "cek console"), "err");
+    });
+    window.addEventListener("unhandledrejection", (ev) => {
+      console.error("Promise rejection:", ev.reason);
+    });
+
+    renderAll();
       try {
         await deleteDoc(doc(recordsColRef, id));
         setSyncStatus("Firestore tersinkron", "ok");
@@ -1165,42 +1173,10 @@
     }
 
 
-    function getMtdFactor(dateStr) {
-      const parts = String(dateStr || "").split("-");
-      const day = Math.max(1, Math.min(31, Number(parts[2]) || 23));
-      return day / 31;
-    }
-
-    function classifyGroup(rec) {
-      const brand = String(rec.brand || "").toUpperCase();
-      const name = String(rec.name || "").toUpperCase();
-      if (brand.includes("CASHIER") || name.includes("KASIR")) return "KASIR";
-      if (brand.includes("OUTSOURCING") || name.includes("MAGANG")) return "MAGANG";
-      if (brand.includes("SALES ASSOCIATE")) return "SA";
-      const d = Number(rec.div);
-      return [1, 2, 3, 4].includes(d) ? String(d) : "LAINNYA";
-    }
-
     function normEmpId(v) {
       const s = String(v ?? "").trim();
       const stripped = s.replace(/^0+/, "");
       return stripped || "0";
-    }
-
-    function getMtdFactor(dateStr) {
-      const parts = String(dateStr || "").split("-");
-      const day = Math.max(1, Math.min(31, Number(parts[2]) || 23));
-      return day / 31;
-    }
-
-    function classifyGroup(rec) {
-      const brand = String(rec.brand || "").toUpperCase();
-      const name = String(rec.name || "").toUpperCase();
-      if (brand.includes("CASHIER") || name.includes("KASIR")) return "KASIR";
-      if (brand.includes("OUTSOURCING") || name.includes("MAGANG")) return "MAGANG";
-      if (brand.includes("SALES ASSOCIATE")) return "SA";
-      const d = Number(rec.div);
-      return [1, 2, 3, 4].includes(d) ? String(d) : "LAINNYA";
     }
 
     function getMtdRecords() {
