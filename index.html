@@ -585,13 +585,18 @@
               </label>
             </div>
           </div>
-          <div class="pt-2 border-t border-slate-100">
+          <div class="pt-2 border-t border-slate-100 space-y-2.5">
             <label class="block"><span class="text-slate-500 block mb-1">Mode Target Harian SP</span>
               <select id="setDailyTargetMode" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                <option value="daytype">Sama per Hari (Weekday 1jt / Weekend 1,5jt)</option>
                 <option value="weighted">Bobot Harian per Orang (Master × Weight %)</option>
                 <option value="record">Target Record / Flat Manual</option>
               </select>
             </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="block"><span class="text-slate-500 block mb-1">Target Weekday (Sen–Jum)</span><input id="setWeekdayTarget" type="number" min="0" step="50000" value="1000000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
+              <label class="block"><span class="text-slate-500 block mb-1">Target Weekend (Sab–Min)</span><input id="setWeekendTarget" type="number" min="0" step="50000" value="1500000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
+            </div>
           </div>
           <button id="btnSaveSettings" type="button" class="px-4 py-2 rounded-xl font-bold bg-[#b91c1c] text-white cursor-pointer">Simpan ke Firestore</button>
         </section>
@@ -872,10 +877,12 @@
       storeCode: "MDS 312",
       period: "December 2026",
       defaultTarget: 1000000,
+      weekdayTarget: 1000000,
+      weekendTarget: 1500000,
       ppnEnabled: true,
       ppnDivisor: 1.11,
       ppnDefaultMode: "gross",
-      dailyTargetMode: "weighted",
+      dailyTargetMode: "daytype",
       thresholds: { diamond: 100, gold: 80, silver: 50 }
     };
 
@@ -1170,14 +1177,26 @@
       return Number(record.target) || Number(state.settings.defaultTarget) || 0;
     }
 
+    function getDayTypeTarget(dateStr) {
+      const d = new Date((dateStr || state.activeDate || "2026-12-23") + "T00:00:00");
+      const dow = isNaN(d.getTime()) ? 3 : d.getDay();
+      const isWeekend = dow === 0 || dow === 6;
+      const wknd = Number(state?.settings?.weekendTarget) || 1500000;
+      const wkdy = Number(state?.settings?.weekdayTarget) || Number(state?.settings?.defaultTarget) || 1000000;
+      return isWeekend ? wknd : wkdy;
+    }
+
     function getEffectiveDailyTarget(record, dateStr) {
-      const mode = state.settings.dailyTargetMode || "weighted";
+      const mode = state.settings.dailyTargetMode || "daytype";
+      if (mode === "daytype") {
+        return getDayTypeTarget(dateStr);
+      }
       const recTarget = Number(record.target) || 0;
       if (mode === "weighted") {
         const weighted = getWeightedDailyTarget(record, dateStr);
         return weighted > 0 ? weighted : recTarget;
       }
-      return recTarget > 0 ? recTarget : getWeightedDailyTarget(record, dateStr);
+      return recTarget > 0 ? recTarget : getDayTypeTarget(dateStr);
     }
 
     function getStorePlanForDate(dateStr) {
@@ -2042,7 +2061,9 @@
         document.getElementById("setPpnEnabled").checked = state.settings.ppnEnabled !== false;
         document.getElementById("setPpnDivisor").value = state.settings.ppnDivisor || 1.11;
         document.getElementById("setPpnDefaultMode").value = state.settings.ppnDefaultMode || "gross";
-        document.getElementById("setDailyTargetMode").value = state.settings.dailyTargetMode || "weighted";
+        document.getElementById("setDailyTargetMode").value = state.settings.dailyTargetMode || "daytype";
+        document.getElementById("setWeekdayTarget").value = state.settings.weekdayTarget ?? state.settings.defaultTarget ?? 1000000;
+        document.getElementById("setWeekendTarget").value = state.settings.weekendTarget ?? 1500000;
       }
       renderAll();
     }));
@@ -2139,7 +2160,9 @@
         ppnEnabled: document.getElementById("setPpnEnabled").checked,
         ppnDivisor: Math.max(1, Number(document.getElementById("setPpnDivisor").value) || 1.11),
         ppnDefaultMode: document.getElementById("setPpnDefaultMode").value || "gross",
-        dailyTargetMode: document.getElementById("setDailyTargetMode").value || "weighted",
+        weekdayTarget: Number(document.getElementById("setWeekdayTarget")?.value) || 1000000,
+        weekendTarget: Number(document.getElementById("setWeekendTarget")?.value) || 1500000,
+        dailyTargetMode: document.getElementById("setDailyTargetMode").value || "daytype",
         thresholds: {
           diamond: Number(document.getElementById("setTierDiamond").value) || 100,
           gold: Number(document.getElementById("setTierGold").value) || 80,
@@ -2484,7 +2507,8 @@
       const rows = getPlanByDayRows(state.activeDate);
       const storePlan = getStorePlanForDate(state.activeDate);
       const modeBadge = document.getElementById("planModeBadge");
-      if (modeBadge) modeBadge.textContent = (state.settings.dailyTargetMode || "weighted") === "weighted" ? "Bobot Harian per Orang (Master × Weight %)" : "Target Record / Flat Manual";
+      const m = state.settings.dailyTargetMode || "daytype";
+      if (modeBadge) modeBadge.textContent = m === "daytype" ? "Sama per Hari (Weekday 1jt / Weekend 1,5jt)" : (m === "weighted" ? "Bobot Harian per Orang (Master × Weight %)" : "Target Record / Flat Manual");
       const summaryEl = document.getElementById("planStoreSummary");
       if (summaryEl) {
         const activeRanked = getRankedRecords(state.activeDate);
