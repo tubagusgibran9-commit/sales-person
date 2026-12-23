@@ -180,6 +180,16 @@
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
               Input Sales
             </button>
+            <button id="btnOpenImportJson" type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-600 text-white hover:bg-amber-700 transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Import JSON Master
+            </button>
+            <button id="btnOpenNewEmployee" type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+              Input Karyawan
+            </button>
             <button id="btnOpenImport" type="button"
               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
               <svg class="w-4 h-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -212,6 +222,7 @@
           <button type="button" data-tab="rank" class="tab-btn active px-2 py-1 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Performance By Rank By Day</button>
           <button type="button" data-tab="divisi" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Performance By Divisi</button>
           <button type="button" data-tab="divmtd" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Performance By Div MTD</button>
+          <button type="button" data-tab="plan" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Plan By Day</button>
           <button type="button" data-tab="summary" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Summary &amp; Sales UPT</button>
           <button type="button" data-tab="database" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Database &amp; Target</button>
           <button type="button" data-tab="settings" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Pengaturan</button>
@@ -333,11 +344,11 @@
 
     <!-- TAB 2B: Performance By Div MTD -->
     <main id="tab-divmtd" class="hidden space-y-4">
-      <section class="clean-card p-4">
+      <section class="clean-card p-4 space-y-3">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Performance By Divisi MTD (Sales Person MDS 312 Lippo)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Rekap bulanan (MTD) per Divisi / Kelompok (1, 2, 3, 4, KASIR, SA, MAGANG), rekap SPV &amp; distribusi tier Diamond/Gold/Silver/Stones.</p>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Performance By Divisi MTD (Sheet Style)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Pilih divisi/kelompok di atas untuk menampilkan tabel MTD &amp; rekap SPV sesuai tampilan sheet.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 no-print">
             <select id="divMtdGroupFilter" class="px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-700 font-semibold">
@@ -351,87 +362,120 @@
               <option value="MAGANG">MAGANG</option>
             </select>
             <input id="divMtdSearchInput" type="text" placeholder="Cari nama, ID, brand, atau SPV..." class="px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-800" />
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-700 font-medium cursor-pointer">
+              <input id="divMtdOnlySalesToggle" type="checkbox" class="rounded border-slate-300 text-blue-600" />
+              <span>Hanya ada sales</span>
+            </label>
             <button id="btnExportDivMtdCsv" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 cursor-pointer">Export MTD CSV</button>
           </div>
         </div>
-        <div id="divMtdSummaryCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4"></div>
+
+        <!-- Bar pilihan Divisi di paling atas -->
+        <div id="divMtdPillBar" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 no-print">
+          <button type="button" data-divmtd-pill="ALL" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">Semua</button>
+          <button type="button" data-divmtd-pill="1" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">DIV 1</button>
+          <button type="button" data-divmtd-pill="2" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">DIV 2</button>
+          <button type="button" data-divmtd-pill="3" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">DIV 3</option>
+          <button type="button" data-divmtd-pill="4" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">DIV 4</button>
+          <button type="button" data-divmtd-pill="KASIR" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">KASIR</button>
+          <button type="button" data-divmtd-pill="SA" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">SA</button>
+          <button type="button" data-divmtd-pill="MAGANG" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">MAGANG</button>
+        </div>
+
+        <!-- Sheet info & legend strip -->
+        <div id="divMtdSummaryCards" class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-1"></div>
       </section>
 
-      <section class="clean-card overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="text-sm font-bold text-slate-900">Ringkasan Performa Divisi MTD</h3>
-          <span id="divMtdGroupCount" class="text-xs font-semibold text-slate-500 tabular-nums">0 grup</span>
+      <!-- Sheet-style split: Leaderboard MTD (kiri) + Rekap SPV & Kategori % (kanan) -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+        <div class="xl:col-span-8 clean-card overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900">Leaderboard Sales Person MTD</h3>
+            <span id="divMtdDetailCount" class="text-xs font-semibold text-slate-500 tabular-nums">0 SP</span>
+          </div>
+          <div id="divMtdGroupCount" class="hidden">0 grup</div>
+          <div class="overflow-x-auto scrollbar-thin">
+            <table class="w-full text-left border-collapse min-w-[920px] text-[11px]">
+              <thead>
+                <tr class="bg-slate-700 text-white font-bold">
+                  <th class="py-2 px-2 w-12 text-center border-r border-slate-600">Rank</th>
+                  <th class="py-2 px-2 w-14 text-center border-r border-slate-600">DIV</th>
+                  <th class="py-2 px-2 w-24 border-r border-slate-600">Employee ID</th>
+                  <th class="py-2 px-2 border-r border-slate-600">Employee Name</th>
+                  <th class="py-2 px-2 border-r border-slate-600">Job Title Name</th>
+                  <th class="py-2 px-2 text-right border-r border-slate-600">Target</th>
+                  <th class="py-2 px-2 text-right border-r border-slate-600">Ach Full month</th>
+                  <th class="py-2 px-2 text-center border-r border-slate-600">Category</th>
+                  <th class="py-2 px-2 text-right border-r border-slate-600">Ach MTD</th>
+                  <th class="py-2 px-2 text-right border-r border-slate-600">Total</th>
+                  <th class="py-2 px-2">SPV</th>
+                </tr>
+              </thead>
+              <tbody id="divMtdDetailBody" class="divide-y divide-slate-200"></tbody>
+              <tfoot id="divMtdGroupBody" class="bg-slate-100 font-bold text-slate-900 border-t-2 border-slate-300"></tfoot>
+            </table>
+          </div>
         </div>
-        <div class="overflow-x-auto scrollbar-thin">
-          <table class="w-full text-left border-collapse min-w-[880px]">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 text-[11px] font-bold uppercase">
-                <th class="py-2.5 px-3">Divisi / Grup</th>
-                <th class="py-2.5 px-3 text-center">SP</th>
-                <th class="py-2.5 px-3 text-right">Target MTD</th>
-                <th class="py-2.5 px-3 text-right">Total Sales MTD</th>
-                <th class="py-2.5 px-3 text-right">Ach Full Month</th>
-                <th class="py-2.5 px-3 text-right">Ach MTD</th>
-                <th class="py-2.5 px-3 text-center">Diamond</th>
-                <th class="py-2.5 px-3 text-center">Gold</th>
-                <th class="py-2.5 px-3 text-center">Silver</th>
-                <th class="py-2.5 px-3 text-center">Stones</th>
-              </tr>
-            </thead>
-            <tbody id="divMtdGroupBody" class="divide-y divide-slate-100 text-xs"></tbody>
-          </table>
+
+        <div class="xl:col-span-4 clean-card overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Rekap SPV &amp; Kategori (%)</h3>
+            <span id="divMtdSpvCount" class="text-xs font-semibold text-slate-500 tabular-nums">0 SPV</span>
+          </div>
+          <div class="overflow-x-auto scrollbar-thin">
+            <table class="w-full text-left border-collapse min-w-[540px] text-[11px]">
+              <thead>
+                <tr class="bg-slate-600 text-white font-bold">
+                  <th class="py-2 px-2 border-r border-slate-500">SPV</th>
+                  <th class="py-2 px-1.5 text-center border-r border-slate-500">D</th>
+                  <th class="py-2 px-1.5 text-center border-r border-slate-500">G</th>
+                  <th class="py-2 px-1.5 text-center border-r border-slate-500">S</th>
+                  <th class="py-2 px-1.5 text-center border-r border-slate-500">St</th>
+                  <th class="py-2 px-2 text-right border-r border-slate-500">Total</th>
+                  <th class="py-2 px-1.5 text-right border-r border-slate-500">D%</th>
+                  <th class="py-2 px-1.5 text-right border-r border-slate-500">G%</th>
+                  <th class="py-2 px-1.5 text-right border-r border-slate-500">S%</th>
+                  <th class="py-2 px-1.5 text-right">St%</th>
+                </tr>
+              </thead>
+              <tbody id="divMtdSpvBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
         </div>
       </section>
+    </main>
 
-      <section class="clean-card overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="text-sm font-bold text-slate-900">Rekap SPV MTD &amp; Distribusi Kategori (%)</h3>
-          <span id="divMtdSpvCount" class="text-xs font-semibold text-slate-500 tabular-nums">0 SPV</span>
+    <!-- TAB 2C: Plan By Day -->
+    <main id="tab-plan" class="hidden space-y-4">
+      <section class="clean-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Plan Target By Day (Sheet Style)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Plan Toko terpisah dari target per orang. Mode aktif: <strong id="planModeBadge" class="text-slate-800">Bobot Harian per Orang</strong>.</p>
+          <div id="planStoreSummary" class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs"></div>
         </div>
-        <div class="overflow-x-auto scrollbar-thin">
-          <table class="w-full text-left border-collapse min-w-[860px]">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 text-[11px] font-bold uppercase">
-                <th class="py-2.5 px-3">SPV</th>
-                <th class="py-2.5 px-3 text-center">Diamond</th>
-                <th class="py-2.5 px-3 text-center">Gold</th>
-                <th class="py-2.5 px-3 text-center">Silver</th>
-                <th class="py-2.5 px-3 text-center">Stones</th>
-                <th class="py-2.5 px-3 text-right">Total Sales MTD</th>
-                <th class="py-2.5 px-3 text-right">Diamond (%)</th>
-                <th class="py-2.5 px-3 text-right">Gold (%)</th>
-                <th class="py-2.5 px-3 text-right">Silver (%)</th>
-                <th class="py-2.5 px-3 text-right">Stones (%)</th>
-              </tr>
-            </thead>
-            <tbody id="divMtdSpvBody" class="divide-y divide-slate-100 text-xs"></tbody>
-          </table>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button id="btnApplyPlanToDate" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#2563eb] text-white hover:bg-[#1d4ed8] cursor-pointer">Terapkan Plan ke Tanggal Aktif</button>
+          <button id="btnExportPlanCsv" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 cursor-pointer">Export Plan CSV</button>
+          <button id="btnSavePlanFirestore" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">Simpan Plan Bulan ke Firestore</button>
+          <button id="btnEditPlanJson" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 cursor-pointer">Edit JSON Plan</button>
         </div>
       </section>
-
       <section class="clean-card overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-slate-900">Leaderboard Detail Sales Person MTD</h3>
-          <span id="divMtdDetailCount" class="text-xs font-semibold text-slate-500 tabular-nums">0 SP</span>
-        </div>
         <div class="overflow-x-auto scrollbar-thin">
-          <table class="w-full text-left border-collapse min-w-[960px]">
+          <table class="w-full text-left border-collapse min-w-[680px] text-xs">
             <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 text-[11px] font-bold uppercase">
-                <th class="py-2.5 px-3 w-14 text-center">Rank</th>
-                <th class="py-2.5 px-2 w-20 text-center">DIV</th>
-                <th class="py-2.5 px-3 w-28">Employee ID</th>
-                <th class="py-2.5 px-3">Employee Name</th>
-                <th class="py-2.5 px-3">Job Title Name</th>
-                <th class="py-2.5 px-3 text-right">Target</th>
-                <th class="py-2.5 px-3 text-right">Ach Full Month</th>
-                <th class="py-2.5 px-3 text-center">Kategori</th>
-                <th class="py-2.5 px-3 text-right">Ach MTD</th>
-                <th class="py-2.5 px-3 text-right">Total MTD</th>
-                <th class="py-2.5 px-3">SPV</th>
+              <tr class="bg-slate-700 text-white font-bold">
+                <th class="py-2 px-3 border-r border-slate-600">Date</th>
+                <th class="py-2 px-3 text-right border-r border-slate-600">Weight %</th>
+                <th class="py-2 px-3 text-right border-r border-slate-600">Cumulative %</th>
+                <th class="py-2 px-3 text-right border-r border-slate-600">Plan Target</th>
+                <th class="py-2 px-3 border-r border-slate-600">Day</th>
+                <th class="py-2 px-3 text-right border-r border-slate-600">Actual Sales</th>
+                <th class="py-2 px-3 text-right">Ach vs Plan</th>
               </tr>
             </thead>
-            <tbody id="divMtdDetailBody" class="divide-y divide-slate-100 text-xs"></tbody>
+            <tbody id="planTableBody" class="divide-y divide-slate-200"></tbody>
+            <tfoot id="planTableFoot" class="bg-slate-100 font-bold text-slate-900 border-t-2 border-slate-300"></tfoot>
           </table>
         </div>
       </section>
@@ -541,6 +585,14 @@
               </label>
             </div>
           </div>
+          <div class="pt-2 border-t border-slate-100">
+            <label class="block"><span class="text-slate-500 block mb-1">Mode Target Harian SP</span>
+              <select id="setDailyTargetMode" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                <option value="weighted">Bobot Harian per Orang (Master × Weight %)</option>
+                <option value="record">Target Record / Flat Manual</option>
+              </select>
+            </label>
+          </div>
           <button id="btnSaveSettings" type="button" class="px-4 py-2 rounded-xl font-bold bg-[#b91c1c] text-white cursor-pointer">Simpan ke Firestore</button>
         </section>
       </div>
@@ -603,6 +655,41 @@
     </div>
   </div>
 
+  <div id="employeeModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Input Karyawan Baru (Master)</h3>
+          <p class="text-[11px] text-slate-500">Tersimpan ke Firestore &amp; otomatis dipakai di MTD, Bobot Harian, dan Database.</p>
+        </div>
+        <button type="button" data-close="employeeModal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+      </div>
+      <form id="employeeForm" class="p-4 space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="block"><span class="text-slate-500 block mb-1">Employee ID (NIK)</span><input id="empNewId" required placeholder="1490001" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-mono" /></label>
+          <label class="block"><span class="text-slate-500 block mb-1">Divisi</span>
+            <select id="empNewDiv" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+              <option value="1">DIV 1</option><option value="2">DIV 2</option><option value="3">DIV 3</option><option value="4">DIV 4</option><option value="5">DIV 5</option>
+            </select>
+          </label>
+          <label class="block"><span class="text-slate-500 block mb-1">Target Bulanan (Rp)</span><input id="empNewTarget" type="number" min="0" step="50000" required value="58270661" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block"><span class="text-slate-500 block mb-1">Nama Karyawan</span><input id="empNewName" required placeholder="NAMA LENGKAP" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 uppercase" /></label>
+          <label class="block"><span class="text-slate-500 block mb-1">Brand / Job Title</span><input id="empNewBrand" required placeholder="CARDINAL / STORE - CASHIER" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 uppercase" /></label>
+        </div>
+        <label class="block"><span class="text-slate-500 block mb-1">SPV</span><input id="empNewSpv" placeholder="NAMA SPV" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 uppercase" /></label>
+        <label class="inline-flex items-center gap-2 cursor-pointer text-slate-700 font-medium">
+          <input id="empAlsoCreateRecord" type="checkbox" checked class="rounded border-slate-300 text-emerald-600" />
+          <span>Sekalian buat record awal di tanggal aktif (<span id="empActiveDateLabel" class="font-mono"></span>)</span>
+        </label>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close="employeeModal" class="px-3.5 py-2 rounded-xl border border-slate-200 cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">Simpan Karyawan</button>
+        </div>
+      </form>
+    </div>
+  </div>
   <div id="detailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3">
     <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
@@ -689,7 +776,53 @@
     </div>
   </div>
 
-  <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none no-print"></div>
+    <div id="importJsonModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Import JSON Master Karyawan</h3>
+          <p class="text-[11px] text-slate-500">Upload file <code>master_employees.json</code> atau paste array JSON untuk bulk upsert ke Firestore.</p>
+        </div>
+        <button type="button" data-close="importJsonModal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="px-3.5 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-semibold cursor-pointer hover:bg-amber-100 transition">
+            Pilih File .json
+            <input id="importJsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <span id="importJsonStatus" class="text-slate-500 font-medium">Menunggu data JSON...</span>
+        </div>
+        <textarea id="importJsonTextarea" rows="8" placeholder='[{"div":1,"empId":"1490001","name":"NAMA","brand":"CARDINAL","spv":"SPV","target":58270661}]' class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close="importJsonModal" class="px-3.5 py-2 rounded-xl border border-slate-200 cursor-pointer">Batal</button>
+          <button id="btnPreviewImportJson" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 font-semibold cursor-pointer">Validasi</button>
+          <button id="btnConfirmImportJson" type="button" disabled class="px-4 py-2 rounded-xl font-bold bg-amber-600 text-white disabled:opacity-40 cursor-pointer">Upload ke Firestore</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="planJsonModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Edit Plan By Day (JSON per Bulan)</h3>
+          <p class="text-[11px] text-slate-500">Format: <code>[["YYYY-MM-DD", weightPct, planTarget], ...]</code></p>
+        </div>
+        <button type="button" data-close="planJsonModal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <textarea id="planJsonTextarea" rows="10" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close="planJsonModal" class="px-3.5 py-2 rounded-xl border border-slate-200 cursor-pointer">Batal</button>
+          <button id="btnApplyPlanJson" type="button" class="px-4 py-2 rounded-xl font-bold bg-emerald-600 text-white cursor-pointer">Terapkan &amp; Simpan Firestore</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none no-print"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -724,6 +857,8 @@
     const STORE_ID = "MDS_312";
     const storeDocRef = doc(db, "stores", STORE_ID);
     const recordsColRef = collection(db, "stores", STORE_ID, "records");
+    const masterEmpColRef = collection(db, "stores", STORE_ID, "masterEmployees");
+    const plansColRef = collection(db, "stores", STORE_ID, "plans");
 
     const CACHE_KEY = "mds312_firestore_cache_v1";
     const DEFAULT_SETTINGS = {
@@ -734,6 +869,7 @@
       ppnEnabled: true,
       ppnDivisor: 1.11,
       ppnDefaultMode: "gross",
+      dailyTargetMode: "weighted",
       thresholds: { diamond: 100, gold: 80, silver: 50 }
     };
 
@@ -768,7 +904,7 @@
     }
 
 
-    const MASTER_DATABASE = [{"div": 1, "empId": "1479500", "name": "PITRIANI GEA", "brand": "CARDINAL FEMME", "spv": "TRI ENDANG N", "target": 58270661}, {"div": 1, "empId": "1478747", "name": "APRIDA YANTI", "brand": "RODEO", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "223564", "name": "PUTRI SALSABILA SIREGAR", "brand": "STORE - SALES ASSOCIATE", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1478371", "name": "SITI FATIMAH", "brand": "N & M", "spv": "SALMA", "target": 33617689}, {"div": 1, "empId": "1467988", "name": "FEBI MANDALIA", "brand": "TRISET LADIES", "spv": "TRI ENDANG N", "target": 58270661}, {"div": 1, "empId": "1464748", "name": "NURSAIBA BAZAAR", "brand": "GRAPHIS", "spv": "SALMA", "target": 33617689}, {"div": 1, "empId": "1458324", "name": "GITA YUNITA SARI", "brand": "LOGO", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1458193", "name": "QUIZA SHAWALTY", "brand": "GEELA", "spv": "TRI ENDANG N", "target": 49305944}, {"div": 1, "empId": "1456887", "name": "SEPTIA ANGGRAINI", "brand": "AKO", "spv": "SALMA", "target": 35858868}, {"div": 1, "empId": "1452821", "name": "NUR ANNISA SIREGAR", "brand": "GRAPHIS", "spv": "SALMA", "target": 44823585}, {"div": 1, "empId": "1430809", "name": "ALIYA PUTRI DANIS", "brand": "JAGUAR", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1418234", "name": "KARMILA", "brand": "C2", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1414960", "name": "DHEA ANANDA", "brand": "SORELLA", "spv": "TRI ENDANG N", "target": 58270661}, {"div": 1, "empId": "1354386", "name": "DHEA ALVIANI", "brand": "EPRISE", "spv": "TRI ENDANG N", "target": 35858868}, {"div": 1, "empId": "1342074", "name": "MELLY ANGGRAINI", "brand": "GEELA", "spv": "TRI ENDANG N", "target": 49305944}, {"div": 1, "empId": "1328410", "name": "SITI MADINA", "brand": "DUST", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1324085", "name": "ROSALINDA", "brand": "MADONNA ACC", "spv": "SALMA", "target": 53788302}, {"div": 1, "empId": "1319037", "name": "JULPITA SARI", "brand": "BELLEZZA", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1276092", "name": "ARDHIA FRAMESTI TANJUNG", "brand": "EXIT", "spv": "SALMA", "target": 58270661}, {"div": 2, "empId": "1483415", "name": "NANDA AFRISTIANI", "brand": "BRUNO PREMI", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1482313", "name": "INDRIRAHMATUN NI'MAH", "brand": "ST MORITZ", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1480917", "name": "RIKA SELAMITA", "brand": "WATCHOUT", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1478767", "name": "M. WAHID SABILLAH BAZAAR", "brand": "ST MORITZ", "spv": "YUSRIAH", "target": 35858868}, {"div": 2, "empId": "1478576", "name": "BERDA CENTRING MANIK", "brand": "ROHDE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1478039", "name": "LINDA PURNAMA", "brand": "ROYAL SPORTING HOUSE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1466349", "name": "UTI TIARA MEILISA", "brand": "YONGKI KOMALADI", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1466246", "name": "REZA KURNIAWAN", "brand": "LAVIOLA", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1463952", "name": "M. NUR MA'RIFATUL FATMI", "brand": "ROYAL SPORTING HOUSE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1461940", "name": "RIZA ROSITA BAZAAR", "brand": "GENNY", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1461397", "name": "ARIFAH", "brand": "TRISET", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1460328", "name": "AMELIA AGUSTINA.S", "brand": "ROYAL SPORTING HOUSE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1454386", "name": "ESTER HUTABARAT", "brand": "PETER KEIZA", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1441027", "name": "MARLIS NOVITA DEWI", "brand": "LAVIOLA", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1435166", "name": "IRA MIGELLINA", "brand": "JACKSON KIDS", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1434739", "name": "ICE KURNIA SARI", "brand": "YONGKI KOMALADI", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1434730", "name": "FITRI DWIANDAYANI", "brand": "ST MORITZ", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1432545", "name": "FITRIYANI PUA RAGA", "brand": "GENNY", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1428422", "name": "ARIF WIJAKSONO", "brand": "CROCODILE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1422506", "name": "JAMIATI NURUL PUTRI", "brand": "GENNY", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1410134", "name": "FERA PUSPITASARI", "brand": "LAWRENSIA", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1404927", "name": "SEPTIA MARGARETHA", "brand": "CROCODILE KIDS", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1401885", "name": "VERA ALFATEHA", "brand": "ROHDE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1375208", "name": "ALDO YUDA PRATAMA", "brand": "DR KEVIN", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1293980", "name": "DEWI INDRIYANI", "brand": "YONGKIDS", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1069981", "name": "SOPIAN BAZAAR", "brand": "JIM JOKER", "spv": "YUSRIAH", "target": 35858868}, {"div": 3, "empId": "1481525", "name": "ANAYA UMMI KHOFIFAH", "brand": "WRANGLER JEANS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1481172", "name": "YULIA NINGSIH", "brand": "THE GABS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1480962", "name": "HARIYATI", "brand": "BOMBOGIE", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1479781", "name": "ANGGI CANDRA", "brand": "LOIS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1473986", "name": "SHERLY AULIA KUSUMA BAZAAR", "brand": "GIANI GRACIO", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1469646", "name": "ROBIATUL ADAWIYAH", "brand": "ANDREW SMITH", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1468477", "name": "CAHYANI WULAN DARI", "brand": "RICARDO", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1467946", "name": "NANIA FIRA FERNANDA", "brand": "GTMAN SPORT", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1467883", "name": "LEO WALDI", "brand": "LEVIS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1466448", "name": "ANI SAFITRI", "brand": "MOC", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1460307", "name": "ANISA RIZKI WULAN DHARI", "brand": "CARDINAL", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 2, "empId": "1459001", "name": "PUTRI NISA ANIKA SARI", "brand": "JIM JOKER", "spv": "YUSRIAH", "target": 44823585}, {"div": 3, "empId": "1454872", "name": "NURAINI", "brand": "CARDINAL", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1441779", "name": "SUSI SULASTRI", "brand": "ANDRE LAURENT", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1441061", "name": "NOVITA SARI BAZAAR", "brand": "CARDINAL", "spv": "EKO PUTRA SETIAWAN", "target": 44823585}, {"div": 3, "empId": "1434738", "name": "M. IDRIS", "brand": "TRAVEL TIME", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1411293", "name": "SHAKIRA OLIVIA PUTRI", "brand": "LEVIS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1406861", "name": "SILFI", "brand": "ALISAN", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1405759", "name": "RESTI WULANDARI", "brand": "EMBA JEANS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1376450", "name": "INDRI FEBIANTI", "brand": "GIANI GRACIO", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1369867", "name": "WULANSARI RAHMADANI", "brand": "LGS", "spv": "JERNI SANARIA", "target": 44823585}, {"div": 3, "empId": "1360660", "name": "HARIA NOVITA", "brand": "KRISNA WAHYU", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1354385", "name": "ISTIQOMAH", "brand": "EMBA CLASSIC", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1344760", "name": "WENY NOFRIYANTI", "brand": "ANDRE LAURENT", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1342088", "name": "RISKI DAYANTI BAZAAR", "brand": "ANDRE LAURENT", "spv": "JERNI SANARIA", "target": 44823585}, {"div": 3, "empId": "1319656", "name": "INDRY LUSI OCTAVIANTI", "brand": "KRISNA WAHYU", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1296548", "name": "RODIAH", "brand": "CARDINAL", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1064085", "name": "DINATI", "brand": "LGS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 4, "empId": "1466436", "name": "DIVA NAILA", "brand": "OSELLA KID", "spv": "SRI WULANDARI", "target": 40341227}, {"div": 4, "empId": "1460079", "name": "PUJI MAHARANI", "brand": "CARDINAL JUNIOR", "spv": "SRI WULANDARI", "target": 49305944}, {"div": 4, "empId": "1458741", "name": "SUCY MAYSAROH BAZAAR", "brand": "PITO DITO", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1455217", "name": "SHERLY AGUSTINA", "brand": "COOL", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1436464", "name": "CINDI VERONIKA VALENTINA. S", "brand": "CROCODILE JUNIOR", "spv": "SRI WULANDARI", "target": 44823585}, {"div": 4, "empId": "1410189", "name": "SURI YANTI", "brand": "PITO DITO", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1405431", "name": "RENITA SORAYA", "brand": "PITO DITO", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1404185", "name": "HASRI WULANDARI", "brand": "COOL BABY", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1368695", "name": "DHEA ANNIKE PUTRI", "brand": "EXIT", "spv": "SRI WULANDARI", "target": 49305944}, {"div": 4, "empId": "1356384", "name": "MARSANDA RAHMADANI", "brand": "OSELLA KID", "spv": "SRI WULANDARI", "target": 51547123}, {"div": 4, "empId": "1322978", "name": "WINDA GUSTIARANI", "brand": "TWIST CLUB", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1224840", "name": "TRIGANI RIAHTA SARAGIH", "brand": "JSP BABY", "spv": "SRI WULANDARI", "target": 49305944}, {"div": 4, "empId": "1172678", "name": "NINIK WULANSARI", "brand": "DONITA", "spv": "SRI WULANDARI", "target": 49305944}, {"div": 4, "empId": "1158719", "name": "PUJI AYU LARASATI", "brand": "COOL", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 1, "empId": "1482959", "name": "ANANDA FITRI FEBRIANI", "brand": "EX-MDS OUTSOURCING", "spv": "NURLINAWATI", "target": 5000000}, {"div": 1, "empId": "1482957", "name": "RENAL PERNANDA", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "1488073", "name": "ZAHWA RIFSYA", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "1488071", "name": "ANISA", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "1488076", "name": "SADDRINA", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "1488074", "name": "FEBRI", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "1488080", "name": "NOVIITA", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "223048", "name": "ADINDA NOVITA", "brand": "STORE - SALES ASSOCIATE", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 1, "empId": "213552", "name": "BAITI NURJANNATI DAELI", "brand": "STORE - SALES ASSOCIATE", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 1, "empId": "222154", "name": "BASTIANSYAH", "brand": "STORE - SALES ASSOCIATE", "spv": "YUSRIAH", "target": 58270661}, {"div": 1, "empId": "200506", "name": "DWI FITRIAH WULANDARI", "brand": "STORE - SALES ASSOCIATE", "spv": "YUSRIAH", "target": 58270661}, {"div": 1, "empId": "200507", "name": "LILI ANJARLIKA", "brand": "STORE - SALES ASSOCIATE", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 1, "empId": "224318", "name": "RENALDI", "brand": "STORE - SALES ASSOCIATE", "spv": "", "target": 58270661}, {"div": 1, "empId": "222259", "name": "NATASYA ANGGRAINI", "brand": "STORE - SALES ASSOCIATE", "spv": "YUSRIAH", "target": 58270661}, {"div": 1, "empId": "171385", "name": "RAYVAL NOVALIANO", "brand": "STORE - SALES ASSOCIATE", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 1, "empId": "221023", "name": "RHISKI SUARSI", "brand": "STORE - SALES ASSOCIATE", "spv": "TRI ENDANG N", "target": 58270661}, {"div": 1, "empId": "183412", "name": "SAHABATRIA HALOHO", "brand": "STORE - SALES ASSOCIATE", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 1, "empId": "180643", "name": "SAYFI JANNATI ALLIYAH", "brand": "STORE - SALES ASSOCIATE", "spv": "YUSRIAH", "target": 58270661}, {"div": 1, "empId": "3766", "name": "SUPRIYADI", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "3777", "name": "KUMALA HARTI", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "3781", "name": "EVAWATI", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "182895", "name": "GUSMARINA", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "192405", "name": "KHODIJAH", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "221521", "name": "M DENI", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "223099", "name": "SYASI", "brand": "STORE - SALES ASSOCIATE", "spv": "YUSRIAH", "target": 58270661}, {"div": 3, "empId": "1484781", "name": "HILDA FEBRIYANTI", "brand": "WATCHOUT", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1484879", "name": "ICHA", "brand": "LOIS", "spv": "EKO PUTRA SETIAWAN", "target": 35858868}, {"div": 1, "empId": "223493", "name": "EUNIKE JUVENIA", "brand": "STORE - SALES ASSOCIATE", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 3, "empId": "1485498", "name": "HANI AL FILLA", "brand": "OSELLA", "spv": "EKO PUTRA SETIAWAN", "target": 44823585}, {"div": 3, "empId": "1485637", "name": "AAT KANDIRA PUTRI", "brand": "SCOTCH & CO", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1485635", "name": "DEVIE MAUDY SAFITRI", "brand": "TRIPLE", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 1, "empId": "223648", "name": "ABD WAHID", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 3, "empId": "1460163", "name": "NABILLA ANA KARDA BZ", "brand": "LAWEL", "spv": "JERNI SANARIA", "target": 40341227}, {"div": 1, "empId": "1486000", "name": "HABIBA", "brand": "RILEY", "spv": "SALMA", "target": 33617689}, {"div": 4, "empId": "1486172", "name": "KHAIRA TALITA", "brand": "JSP KIDS", "spv": "SRI WULANDARI", "target": 44823585}, {"div": 3, "empId": "1488991", "name": "MARCELLA", "brand": "BALI ASRI", "spv": "JERNI SANARIA", "target": 33617689}, {"div": 4, "empId": "1489182", "name": "HELEN", "brand": "PITO DITO", "spv": "SRI WULANDARI", "target": 33617689}, {"div": 3, "empId": "1489480", "name": "PUTRI NAYSHA", "brand": "CARDINAL", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1489481", "name": "SAPITRIA", "brand": "BOMB BOGIE", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1489482", "name": "HENI NUR", "brand": "TRIPLE", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1487565", "name": "NADIA PUTRI AMANDA", "brand": "WRANGLER JEANS", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1487564", "name": "ESTER RATNA SARI", "brand": "TRIPLE", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1465517", "name": "AISYAH FIRLI", "brand": "SCOTCH N CO", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}];
+    const MASTER_DATABASE = [{"div": 1, "empId": "1479500", "name": "PITRIANI GEA", "brand": "CARDINAL FEMME", "spv": "TRI ENDANG N", "target": 58270661}, {"div": 1, "empId": "1478747", "name": "APRIDA YANTI", "brand": "RODEO", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "223564", "name": "PUTRI SALSABILA SIREGAR", "brand": "STORE - SALES ASSOCIATE", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1478371", "name": "SITI FATIMAH", "brand": "N & M", "spv": "SALMA", "target": 33617689}, {"div": 1, "empId": "1467988", "name": "FEBI MANDALIA", "brand": "TRISET LADIES", "spv": "TRI ENDANG N", "target": 58270661}, {"div": 1, "empId": "1464748", "name": "NURSAIBA BAZAAR", "brand": "GRAPHIS", "spv": "SALMA", "target": 33617689}, {"div": 1, "empId": "1458324", "name": "GITA YUNITA SARI", "brand": "LOGO", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1458193", "name": "QUIZA SHAWALTY", "brand": "GEELA", "spv": "TRI ENDANG N", "target": 49305944}, {"div": 1, "empId": "1456887", "name": "SEPTIA ANGGRAINI", "brand": "AKO", "spv": "SALMA", "target": 35858868}, {"div": 1, "empId": "1452821", "name": "NUR ANNISA SIREGAR", "brand": "GRAPHIS", "spv": "SALMA", "target": 44823585}, {"div": 1, "empId": "1430809", "name": "ALIYA PUTRI DANIS", "brand": "JAGUAR", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1418234", "name": "KARMILA", "brand": "C2", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1414960", "name": "DHEA ANANDA", "brand": "SORELLA", "spv": "TRI ENDANG N", "target": 58270661}, {"div": 1, "empId": "1354386", "name": "DHEA ALVIANI", "brand": "EPRISE", "spv": "TRI ENDANG N", "target": 35858868}, {"div": 1, "empId": "1342074", "name": "MELLY ANGGRAINI", "brand": "GEELA", "spv": "TRI ENDANG N", "target": 49305944}, {"div": 1, "empId": "1328410", "name": "SITI MADINA", "brand": "DUST", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1324085", "name": "ROSALINDA", "brand": "MADONNA ACC", "spv": "SALMA", "target": 53788302}, {"div": 1, "empId": "1319037", "name": "JULPITA SARI", "brand": "BELLEZA", "spv": "SALMA", "target": 58270661}, {"div": 1, "empId": "1276092", "name": "ARDHIA FRAMESTI TANJUNG", "brand": "EXIT", "spv": "SALMA", "target": 58270661}, {"div": 2, "empId": "1483415", "name": "NANDA AFRISTIANI", "brand": "BRUNO PREMI", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1482313", "name": "INDRIRAHMATUN NI'MAH", "brand": "ST MORITZ", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1480917", "name": "RIKA SELAMITA", "brand": "WATCHOUT", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1478767", "name": "M. WAHID SABILLAH BAZAAR", "brand": "ST MORITZ", "spv": "YUSRIAH", "target": 35858868}, {"div": 2, "empId": "1478576", "name": "BERDA CENTRING MANIK", "brand": "ROHDE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1478039", "name": "LINDA PURNAMA", "brand": "ROYAL SPORTING HOUSE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1466349", "name": "UTI TIARA MEILISA", "brand": "YONGKI KOMALADI", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1466246", "name": "REZA KURNIAWAN", "brand": "LAVIOLA", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1463952", "name": "M. NUR MA'RIFATUL FATMI", "brand": "ROYAL SPORTING HOUSE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1461940", "name": "RIZA ROSITA BAZAAR", "brand": "GENNY", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1461397", "name": "ARIFAH", "brand": "TRISET", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1460328", "name": "AMELIA AGUSTINA.S", "brand": "ROYAL SPORTING HOUSE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1454386", "name": "ESTER HUTABARAT", "brand": "PETER KEIZA", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1441027", "name": "MARLIS NOVITA DEWI", "brand": "LAVIOLA", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1435166", "name": "IRA MIGELLINA", "brand": "JACKSON KIDS", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1434739", "name": "ICE KURNIA SARI", "brand": "YONGKI KOMALADI", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1434730", "name": "FITRI DWIANDAYANI", "brand": "ST MORITZ", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1432545", "name": "FITRIYANI PUA RAGA", "brand": "GENNY", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1428422", "name": "ARIF WIJAKSONO", "brand": "CROCODILE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1422506", "name": "JAMIATI NURUL PUTRI", "brand": "GENNY", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1410134", "name": "FERA PUSPITASARI", "brand": "LAWRENSIA", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1404927", "name": "SEPTIA MARGARETHA", "brand": "CROCODILE KIDS", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1401885", "name": "VERA ALFATEHA", "brand": "ROHDE", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1375208", "name": "ALDO YUDA PRATAMA", "brand": "DR KEVIN", "spv": "YUSRIAH", "target": 58270661}, {"div": 2, "empId": "1293980", "name": "DEWI INDRIYANI", "brand": "YONGKIDS", "spv": "YUSRIAH", "target": 44823585}, {"div": 2, "empId": "1069981", "name": "SOPIAN BAZAAR", "brand": "JIM JOKER", "spv": "YUSRIAH", "target": 35858868}, {"div": 3, "empId": "1481525", "name": "ANAYA UMMI KHOFIFAH", "brand": "WRANGLER JEANS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1481172", "name": "YULIA NINGSIH", "brand": "THE GABS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1480962", "name": "HARIYATI", "brand": "BOMBOGIE", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1479781", "name": "ANGGI CANDRA", "brand": "LOIS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1473986", "name": "SHERLY AULIA KUSUMA BAZAAR", "brand": "GIANI GRACIO", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1469646", "name": "ROBIATUL ADAWIYAH", "brand": "ANDREW SMITH", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1468477", "name": "CAHYANI WULAN DARI", "brand": "RICARDO", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1467946", "name": "NANIA FIRA FERNANDA", "brand": "GTMAN SPORT", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1467883", "name": "LEO WALDI", "brand": "LEVIS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1466448", "name": "ANI SAFITRI", "brand": "MOC", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1460307", "name": "ANISA RIZKI WULAN DHARI", "brand": "CARDINAL", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 2, "empId": "1459001", "name": "PUTRI NISA ANIKA SARI", "brand": "JIM JOKER", "spv": "YUSRIAH", "target": 44823585}, {"div": 3, "empId": "1454872", "name": "NURAINI", "brand": "CARDINAL", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1441779", "name": "SUSI SULASTRI", "brand": "ANDRE LAURENT", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1441061", "name": "NOVITA SARI BAZAAR", "brand": "CARDINAL", "spv": "EKO PUTRA SETIAWAN", "target": 44823585}, {"div": 3, "empId": "1434738", "name": "M. IDRIS", "brand": "TRAVEL TIME", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1411293", "name": "SHAKIRA OLIVIA PUTRI", "brand": "LEVIS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1406861", "name": "SILFI", "brand": "ALISAN", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1405759", "name": "RESTI WULANDARI", "brand": "EMBA JEANS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1376450", "name": "INDRI FEBIANTI", "brand": "GIANI GRACIO", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1369867", "name": "WULANSARI RAHMADANI", "brand": "LGS", "spv": "JERNI SANARIA", "target": 44823585}, {"div": 3, "empId": "1360660", "name": "HARIA NOVITA", "brand": "KRISNA WAHYU", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1354385", "name": "ISTIQOMAH", "brand": "EMBA CLASSIC", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1344760", "name": "WENY NOFRIYANTI", "brand": "ANDRE LAURENT", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1342088", "name": "RISKI DAYANTI BAZAAR", "brand": "ANDRE LAURENT", "spv": "JERNI SANARIA", "target": 44823585}, {"div": 3, "empId": "1319656", "name": "INDRY LUSI OCTAVIANTI", "brand": "KRISNA WAHYU", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1296548", "name": "RODIAH", "brand": "CARDINAL", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 3, "empId": "1064085", "name": "DINATI", "brand": "LGS", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 4, "empId": "1466436", "name": "DIVA NAILA", "brand": "OSELLA KID", "spv": "SRI WULANDARI", "target": 40341227}, {"div": 4, "empId": "1460079", "name": "PUJI MAHARANI", "brand": "CARDINAL JUNIOR", "spv": "SRI WULANDARI", "target": 49305944}, {"div": 4, "empId": "1458741", "name": "SUCY MAYSAROH BAZAAR", "brand": "PITO DITO", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1455217", "name": "SHERLY AGUSTINA", "brand": "COOL", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1436464", "name": "CINDI VERONIKA VALENTINA. S", "brand": "CROCODILE JUNIOR", "spv": "SRI WULANDARI", "target": 44823585}, {"div": 4, "empId": "1410189", "name": "SURI YANTI", "brand": "PITO DITO", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1405431", "name": "RENITA SORAYA", "brand": "PITO DITO", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1404185", "name": "HASRI WULANDARI", "brand": "COOL BABY", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1368695", "name": "DHEA ANNIKE PUTRI", "brand": "EXIT", "spv": "SRI WULANDARI", "target": 49305944}, {"div": 4, "empId": "1356384", "name": "MARSANDA RAHMADANI", "brand": "OSELLA KID", "spv": "SRI WULANDARI", "target": 51547123}, {"div": 4, "empId": "1322978", "name": "WINDA GUSTIARANI", "brand": "TWIST CLUB", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 4, "empId": "1224840", "name": "TRIGANI RIAHTA SARAGIH", "brand": "JSP BABY", "spv": "SRI WULANDARI", "target": 49305944}, {"div": 4, "empId": "1172678", "name": "NINIK WULANSARI", "brand": "DONITA", "spv": "SRI WULANDARI", "target": 49305944}, {"div": 4, "empId": "1158719", "name": "PUJI AYU LARASATI", "brand": "COOL", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 1, "empId": "1482959", "name": "ANANDA FITRI FEBRIANI", "brand": "EX-MDS OUTSOURCING", "spv": "NURLINAWATI", "target": 5000000}, {"div": 1, "empId": "1482957", "name": "RENAL PERNANDA", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "1488073", "name": "ZAHWA RIFSYA", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "1488071", "name": "ANISA", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "1488076", "name": "SADDRINA", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "1488074", "name": "FEBRI", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "1488080", "name": "NOVIITA", "brand": "EX-MDS OUTSOURCING", "spv": "", "target": 5000000}, {"div": 1, "empId": "223048", "name": "ADINDA NOVITA", "brand": "STORE - SALES ASSOCIATE", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 1, "empId": "213552", "name": "BAITI NURJANNATI DAELI", "brand": "STORE - SALES ASSOCIATE", "spv": "JERNI SANARIA", "target": 58270661}, {"div": 1, "empId": "222154", "name": "BASTIANSYAH", "brand": "STORE - SALES ASSOCIATE", "spv": "YUSRIAH", "target": 58270661}, {"div": 1, "empId": "200506", "name": "DWI FITRIAH WULANDARI", "brand": "STORE - SALES ASSOCIATE", "spv": "YUSRIAH", "target": 58270661}, {"div": 1, "empId": "200507", "name": "LILI ANJARLIKA", "brand": "STORE - SALES ASSOCIATE", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 1, "empId": "224318", "name": "RENALDI", "brand": "STORE - SALES ASSOCIATE", "spv": "", "target": 58270661}, {"div": 1, "empId": "222259", "name": "NATASYA ANGGRAINI", "brand": "STORE - SALES ASSOCIATE", "spv": "YUSRIAH", "target": 58270661}, {"div": 1, "empId": "171385", "name": "RAYVAL NOVALIANO", "brand": "STORE - SALES ASSOCIATE", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 1, "empId": "221023", "name": "RHISKI SUARSI", "brand": "STORE - SALES ASSOCIATE", "spv": "TRI ENDANG N", "target": 58270661}, {"div": 1, "empId": "183412", "name": "SAHABATRIA HALOHO", "brand": "STORE - SALES ASSOCIATE", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 1, "empId": "180643", "name": "SAYFI JANNATI ALLIYAH", "brand": "STORE - SALES ASSOCIATE", "spv": "YUSRIAH", "target": 58270661}, {"div": 1, "empId": "3766", "name": "SUPRIYADI", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "3777", "name": "KUMALA HARTI", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "3781", "name": "EVAWATI", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "182895", "name": "GUSMARINA", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "192405", "name": "KHODIJAH", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "221521", "name": "M DENI", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 1, "empId": "223099", "name": "SYASI", "brand": "STORE - SALES ASSOCIATE", "spv": "YUSRIAH", "target": 58270661}, {"div": 3, "empId": "1484781", "name": "HILDA FEBRIYANTI", "brand": "WATCHOUT", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1484879", "name": "ICHA", "brand": "LOIS", "spv": "EKO PUTRA SETIAWAN", "target": 35858868}, {"div": 1, "empId": "223493", "name": "EUNIKE JUVENIA", "brand": "STORE - SALES ASSOCIATE", "spv": "SRI WULANDARI", "target": 58270661}, {"div": 3, "empId": "1485498", "name": "HANI AL FILLA", "brand": "OSELLA", "spv": "EKO PUTRA SETIAWAN", "target": 44823585}, {"div": 3, "empId": "1485637", "name": "AAT KANDIRA PUTRI", "brand": "SCOTCH & CO", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 3, "empId": "1485635", "name": "DEVIE MAUDY SAFITRI", "brand": "TRIPLE", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}, {"div": 1, "empId": "223648", "name": "ABD WAHID", "brand": "STORE - CASHIER", "spv": "NURLINAWATI", "target": 10000000}, {"div": 3, "empId": "1460163", "name": "NABILLA ANA KARDA BZ", "brand": "LAWEL", "spv": "JERNI SANARIA", "target": 40341227}, {"div": 1, "empId": "1486000", "name": "HABIBA", "brand": "RILEY", "spv": "SALMA", "target": 33617689}, {"div": 4, "empId": "1486172", "name": "KHAIRA TALITA", "brand": "JSP KIDS", "spv": "SRI WULANDARI", "target": 44823585}, {"div": 3, "empId": "1488991", "name": "MARCELLA", "brand": "BALI ASRI", "spv": "JERNI SANARIA", "target": 33617689}, {"div": 4, "empId": "1489182", "name": "HELEN", "brand": "PITO DITO", "spv": "SRI WULANDARI", "target": 33617689}, {"div": 3, "empId": "1489480", "name": "PUTRI NAYSHA", "brand": "CARDINAL", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1489481", "name": "SAPITRIA", "brand": "BOMB BOGIE", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1489482", "name": "HENI NUR", "brand": "TRIPLE", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1487565", "name": "NADIA PUTRI AMANDA", "brand": "WRANGLER JEANS", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1487564", "name": "ESTER RATNA SARI", "brand": "TRIPLE", "spv": "EKO PUTRA SETIAWAN", "target": 33617689}, {"div": 3, "empId": "1465517", "name": "AISYAH FIRLI", "brand": "SCOTCH N CO", "spv": "EKO PUTRA SETIAWAN", "target": 58270661}];
 
     const TIER_UI = {
       Diamond: { color: "#0284c7", pillBg: "bg-sky-50 text-sky-700 border-sky-200", icon: "◆" },
@@ -790,11 +926,13 @@
           return {
             settings: { ...DEFAULT_SETTINGS, ...(p.settings || {}), thresholds: { ...DEFAULT_SETTINGS.thresholds, ...(p.settings?.thresholds || {}) } },
             activeDate: p.activeDate || "2026-12-22",
-            recordsByDate: p.recordsByDate || buildSeedRecords()
+            recordsByDate: p.recordsByDate || buildSeedRecords(),
+            masterEmployees: Array.isArray(p.masterEmployees) ? p.masterEmployees : [],
+            plansByMonth: (p.plansByMonth && typeof p.plansByMonth === 'object') ? p.plansByMonth : {}
           };
         }
       } catch {}
-      return { settings: { ...DEFAULT_SETTINGS }, activeDate: "2026-12-22", recordsByDate: buildSeedRecords() };
+      return { settings: { ...DEFAULT_SETTINGS }, activeDate: "2026-12-22", recordsByDate: buildSeedRecords(), masterEmployees: [], plansByMonth: {} };
     }
 
     function saveCache() {
@@ -931,6 +1069,28 @@
         console.error(err);
         setSyncStatus("Error listener records", "err");
       });
+
+      onSnapshot(masterEmpColRef, (snap) => {
+        const list = [];
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          if (d && (d.empId || d.name)) {
+            list.push({
+              div: Number(d.div) || 1,
+              empId: String(d.empId || ""),
+              name: String(d.name || "").toUpperCase(),
+              brand: String(d.brand || "KPI SUMMARY").toUpperCase(),
+              spv: String(d.spv || "").toUpperCase(),
+              target: Number(d.target) || 0
+            });
+          }
+        });
+        state.masterEmployees = list;
+        saveCache();
+        renderAll();
+      }, (err) => {
+        console.warn("Master employee listener:", err);
+      });
     }
 
     const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -940,12 +1100,94 @@
     const getCategory = ach => ach > state.settings.thresholds.diamond ? "Diamond" : ach >= state.settings.thresholds.gold ? "Gold" : ach >= state.settings.thresholds.silver ? "Silver" : "Stone";
     const getStatusColor = ach => ach > state.settings.thresholds.diamond ? "#059669" : ach >= state.settings.thresholds.gold ? "#d97706" : "#dc2626";
 
+    function getAllMasterEmployees() {
+      const custom = Array.isArray(state.masterEmployees) ? state.masterEmployees : [];
+      const byKey = new Map();
+      MASTER_DATABASE.forEach(m => {
+        const k = normEmpId(m.empId);
+        byKey.set(k !== "0" ? k : String(m.name), { ...m, isCustom: false });
+      });
+      custom.forEach(m => {
+        const k = normEmpId(m.empId);
+        byKey.set(k !== "0" ? k : String(m.name), { ...m, isCustom: true });
+      });
+      return [...byKey.values()];
+    }
+
+    function getMasterByEmpId(empId) {
+      const key = normEmpId(empId);
+      if (!key || key === "0") return null;
+      return getAllMasterEmployees().find(m => normEmpId(m.empId) === key) || null;
+    }
+
+    async function upsertMasterEmployee(emp) {
+      const clean = {
+        div: Number(emp.div) || 1,
+        empId: String(emp.empId || "").trim(),
+        name: String(emp.name || "").trim().toUpperCase(),
+        brand: String(emp.brand || "KPI SUMMARY").trim().toUpperCase(),
+        spv: String(emp.spv || "").trim().toUpperCase(),
+        target: Math.max(0, Number(emp.target) || 0)
+      };
+      state.masterEmployees = Array.isArray(state.masterEmployees) ? state.masterEmployees : [];
+      const key = normEmpId(clean.empId);
+      const idx = state.masterEmployees.findIndex(m => normEmpId(m.empId) === key);
+      if (idx >= 0) state.masterEmployees[idx] = clean;
+      else state.masterEmployees.push(clean);
+      saveCache();
+      try {
+        const docId = clean.empId.replace(/[^a-zA-Z0-9_-]/g, "_") || `emp_${Date.now()}`;
+        await setDoc(doc(masterEmpColRef, docId), { ...clean, updatedAt: serverTimestamp() }, { merge: true });
+        setSyncStatus("Firestore tersinkron", "ok");
+      } catch (err) {
+        console.error(err);
+        setSyncStatus("Gagal sync master karyawan", "err");
+        toast("Karyawan tersimpan lokal, gagal sync Firestore", "error");
+      }
+    }
+
+    function getDayWeightPct(dateStr) {
+      const rows = getPlanByDayRows(dateStr);
+      const match = rows.find(r => r.date === dateStr);
+      return match ? Number(match.pct) || 0 : 0;
+    }
+
+    function getWeightedDailyTarget(record, dateStr) {
+      const master = getMasterByEmpId(record.empId);
+      const monthlyTarget = Number(master?.target) || 0;
+      const weightPct = getDayWeightPct(dateStr);
+      if (monthlyTarget > 0 && weightPct > 0) {
+        return Math.round(monthlyTarget * (weightPct / 100));
+      }
+      return Number(record.target) || Number(state.settings.defaultTarget) || 0;
+    }
+
+    function getEffectiveDailyTarget(record, dateStr) {
+      const mode = state.settings.dailyTargetMode || "weighted";
+      const recTarget = Number(record.target) || 0;
+      if (mode === "weighted") {
+        const weighted = getWeightedDailyTarget(record, dateStr);
+        return weighted > 0 ? weighted : recTarget;
+      }
+      return recTarget > 0 ? recTarget : getWeightedDailyTarget(record, dateStr);
+    }
+
+    function getStorePlanForDate(dateStr) {
+      const rows = getPlanByDayRows(dateStr);
+      const match = rows.find(r => r.date === dateStr);
+      const planTarget = match ? Number(match.planTarget) || 0 : Number(state.settings.defaultTarget) || 0;
+      const weightPct = match ? Number(match.pct) || 0 : 0;
+      const totalWeightedAllMaster = MASTER_DATABASE.reduce((sum, m) => sum + Math.round((Number(m.target) || 0) * (weightPct / 100)), 0);
+      return { date: dateStr, planTarget, weightPct, totalWeightedAllMaster };
+    }
+
     function getRankedRecords(dateStr) {
       const raw = state.recordsByDate[dateStr] || [];
       const list = raw.map(r => {
-        const target = Number(r.target) || 0, total = Number(r.total) || 0, qty = Number(r.qty) || 0, struk = Number(r.struk) || 0;
+        const rawTarget = Number(r.target) || 0, total = Number(r.total) || 0, qty = Number(r.qty) || 0, struk = Number(r.struk) || 0;
+        const target = getEffectiveDailyTarget(r, dateStr);
         const ach = target > 0 ? (total / target) * 100 : 0;
-        return { ...r, target, total, qty, struk, ach, category: getCategory(ach), upt: struk ? qty / struk : 0, atv: struk ? total / struk : 0 };
+        return { ...r, rawTarget, target, total, qty, struk, ach, category: getCategory(ach), upt: struk ? qty / struk : 0, atv: struk ? total / struk : 0 };
       }).sort((a, b) => (b.total - a.total) || (b.ach - a.ach));
       list.forEach((r, i) => { r.rank = i + 1; });
       return list;
@@ -1160,10 +1402,76 @@
 
       renderDivisiTab(ranked);
       renderDivMtdTab();
+      renderPlanTab();
       renderSummaryTab(ranked);
       renderDatabaseTab(ranked);
     }
 
+
+    const MAGANG_EMP_IDS = new Set(["1488073", "1488074", "1488071", "1488076", "1488080", "1482959", "1482957"]);
+    const MAGANG_SLOTS = Array.from({ length: 8 }, (_, i) => ({
+      empId: "",
+      name: `MAGANG ${i + 8}`,
+      brand: "EX-MDS OUTSOURCING",
+      div: "MAGANG",
+      spv: "-",
+      target: 5000000,
+      isSlot: true
+    }));
+
+    const PLAN_BY_DAY_2026_12 = [
+      ["2026-12-01", 1.60, 1000000], ["2026-12-02", 1.70, 1000000], ["2026-12-03", 1.80, 1000000],
+      ["2026-12-04", 2.30, 1000000], ["2026-12-05", 4.20, 1500000], ["2026-12-06", 4.50, 1500000],
+      ["2026-12-07", 1.80, 1000000], ["2026-12-08", 1.90, 1000000], ["2026-12-09", 2.10, 1000000],
+      ["2026-12-10", 2.10, 1000000], ["2026-12-11", 2.60, 1000000], ["2026-12-12", 4.40, 1500000],
+      ["2026-12-13", 4.70, 1500000], ["2026-12-14", 2.10, 1000000], ["2026-12-15", 2.30, 1000000],
+      ["2026-12-16", 2.50, 1000000], ["2026-12-17", 2.50, 1000000], ["2026-12-18", 3.00, 1000000],
+      ["2026-12-19", 4.80, 1500000], ["2026-12-20", 5.60, 1500000], ["2026-12-21", 3.30, 1000000],
+      ["2026-12-22", 3.70, 1000000], ["2026-12-23", 3.90, 1000000], ["2026-12-24", 4.10, 1000000],
+      ["2026-12-25", 4.80, 1000000], ["2026-12-26", 4.40, 1500000], ["2026-12-27", 4.40, 1500000],
+      ["2026-12-28", 3.10, 1000000], ["2026-12-29", 3.20, 1000000], ["2026-12-30", 3.20, 1000000],
+      ["2026-12-31", 3.40, 1000000]
+    ];
+
+    function getPlanByDayRows(activeDate) {
+      const prefix = String(activeDate || "2026-12-23").slice(0, 7);
+      const customMonth = state?.plansByMonth?.[prefix];
+      if (Array.isArray(customMonth) && customMonth.length) {
+        let cum = 0;
+        return customMonth.map((item) => {
+          const date = Array.isArray(item) ? item[0] : item.date;
+          const pct = Number(Array.isArray(item) ? item[1] : item.pct) || 0;
+          const planTarget = Number(Array.isArray(item) ? item[2] : item.planTarget) || 1000000;
+          cum = Number((cum + pct).toFixed(2));
+          const dayName = new Date(date + "T00:00:00").toLocaleDateString("en-US", { weekday: "long" });
+          const actualSales = (state.recordsByDate[date] || []).reduce((s, r) => s + (Number(r.total) || 0), 0);
+          return { date, pct, cum, planTarget, dayName, actualSales };
+        });
+      }
+      return __origGetPlanByDayRows(activeDate);
+    }
+    function __origGetPlanByDayRows(activeDate) {
+      const prefix = String(activeDate || "2026-12-23").slice(0, 7);
+      let base = PLAN_BY_DAY_2026_12;
+      if (prefix !== "2026-12") {
+        const [y, m] = prefix.split("-").map(Number);
+        const daysInMonth = new Date(y || 2026, m || 12, 0).getDate();
+        const evenPct = 100 / daysInMonth;
+        base = Array.from({ length: daysInMonth }, (_, i) => {
+          const dt = `${prefix}-${String(i + 1).padStart(2, "0")}`;
+          const dow = new Date(dt + "T00:00:00").getDay();
+          const isWknd = dow === 0 || dow === 6;
+          return [dt, Number(evenPct.toFixed(2)), isWknd ? 1500000 : 1000000];
+        });
+      }
+      let cum = 0;
+      return base.map(([date, pct, planTarget]) => {
+        cum = Number((cum + pct).toFixed(2));
+        const dayName = new Date(date + "T00:00:00").toLocaleDateString("en-US", { weekday: "long" });
+        const actualSales = (state.recordsByDate[date] || []).reduce((s, r) => s + (Number(r.total) || 0), 0);
+        return { date, pct, cum, planTarget, dayName, actualSales };
+      });
+    }
 
     function normEmpId(v) {
       const s = String(v ?? "").trim();
@@ -1182,9 +1490,10 @@
     function classifyGroup(r) {
       const brand = String(r.brand || "").toUpperCase();
       const name = String(r.name || "").toUpperCase();
+      const normId = normEmpId(r.empId);
       if (brand.includes("CASHIER") || brand.includes("KASIR") || name.includes("CASHIER")) return "KASIR";
+      if (MAGANG_EMP_IDS.has(normId) || brand.includes("OUTSOURCING") || name.includes("MAGANG") || brand.includes("MAGANG")) return "MAGANG";
       if (brand.includes("SALES ASSOCIATE") || brand.includes("SA ")) return "SA";
-      if (name.includes("MAGANG") || brand.includes("MAGANG")) return "MAGANG";
       const div = Number(r.div);
       if ([1, 2, 3, 4].includes(div)) return String(div);
       return "LAINNYA";
@@ -1194,6 +1503,25 @@
       const activePrefix = String(state.activeDate || "2026-12-23").slice(0, 7);
       const masterMap = new Map(MASTER_DATABASE.map(m => [normEmpId(m.empId), m]));
       const aggMap = new Map();
+
+      // Seed semua karyawan dari MASTER_DATABASE agar anak DIV 1 yang belum ada transaksi tetap tampil
+      MASTER_DATABASE.forEach(m => {
+        const normId = normEmpId(m.empId);
+        const key = normId !== "0" ? normId : String(m.name);
+        if (aggMap.has(key)) return;
+        aggMap.set(key, {
+          empId: m.empId,
+          name: String(m.name || "").toUpperCase(),
+          brand: String(m.brand || "KPI SUMMARY").toUpperCase(),
+          div: Number(m.div) || 1,
+          spv: String(m.spv || "-").toUpperCase(),
+          target: Number(m.target) || Number(state.settings.defaultTarget) || 0,
+          total: 0,
+          qty: 0,
+          struk: 0,
+          days: 0
+        });
+      });
 
       Object.entries(state.recordsByDate || {}).forEach(([dt, list]) => {
         if (!String(dt).startsWith(activePrefix)) return;
@@ -1208,8 +1536,8 @@
 
           const prev = aggMap.get(key) || {
             empId: m ? m.empId : (r.empId || ""),
-            name: (r.name || m?.name || "").toUpperCase(),
-            brand: String(resolvedBrand).toUpperCase(),
+            name: String(m?.name || r.name || "").toUpperCase(),
+            brand: String(m?.brand || resolvedBrand || "KPI SUMMARY").toUpperCase(),
             div: resolvedDiv,
             spv: String(resolvedSpv || "-").toUpperCase(),
             target: resolvedTarget,
@@ -1225,8 +1553,9 @@
           if (m) {
             prev.div = Number(m.div);
             prev.empId = m.empId;
+            if (m.name) prev.name = String(m.name).toUpperCase();
             if (m.spv) prev.spv = String(m.spv).toUpperCase();
-            if (m.brand && prev.brand === "KPI SUMMARY") prev.brand = String(m.brand).toUpperCase();
+            if (m.brand) prev.brand = String(m.brand).toUpperCase();
           }
           if (Number(r.target) > 0) prev.target = Number(r.target);
           aggMap.set(key, prev);
@@ -1241,13 +1570,68 @@
         const category = achMtd > 100 ? "Diamond" : achMtd >= 80 ? "Gold" : achMtd >= 50 ? "Silver" : "Stones";
         const groupKey = classifyGroup(r);
         return { ...r, targetMtd, achFull, achMtd, category, groupKey };
-      }).sort((a, b) => b.total - a.total);
+      }).sort((a, b) => (b.total - a.total) || a.name.localeCompare(b.name));
 
+      const factorSlots = factor;
+      MAGANG_SLOTS.forEach(s => {
+        const targetMtd = s.target * factorSlots;
+        rows.push({
+          empId: s.empId,
+          name: s.name,
+          brand: s.brand,
+          div: "MAGANG",
+          spv: s.spv,
+          target: s.target,
+          targetMtd,
+          total: 0,
+          qty: 0,
+          struk: 0,
+          days: 0,
+          achFull: 0,
+          achMtd: 0,
+          category: "Stones",
+          groupKey: "MAGANG",
+          isSlot: true
+        });
+      });
       rows.forEach((r, idx) => { r.rank = idx + 1; });
       return { rows, factor, activePrefix };
     }
 
+    function achSheetStyle(pct) {
+      if (pct > 100) return "background:#dcfce7;color:#166534;font-weight:700;";
+      if (pct >= 80) return "background:#fef9c3;color:#854d0e;font-weight:700;";
+      if (pct >= 50) return "background:#ffedd5;color:#9a3412;font-weight:700;";
+      return "background:#fee2e2;color:#991b1b;font-weight:700;";
+    }
+
+    function wireDivMtdControls() {
+      const sel = document.getElementById("divMtdGroupFilter");
+      const pills = document.querySelectorAll("[data-divmtd-pill]");
+      if (!sel || sel.dataset.wired) return;
+      sel.dataset.wired = "1";
+      pills.forEach(btn => {
+        btn.addEventListener("click", () => {
+          sel.value = btn.dataset.divmtdPill;
+          renderDivMtdTab();
+        });
+      });
+      sel.addEventListener("change", () => renderDivMtdTab());
+      document.getElementById("divMtdSearchInput")?.addEventListener("input", () => renderDivMtdTab());
+      document.getElementById("divMtdOnlySalesToggle")?.addEventListener("change", () => renderDivMtdTab());
+      document.getElementById("btnExportDivMtdCsv")?.addEventListener("click", () => {
+        const { rows } = getMtdRecords();
+        const gFilter = sel.value;
+        const list = rows.filter(r => gFilter === "ALL" || r.groupKey === gFilter);
+        const csv = ["Rank,DIV,Employee ID,Employee Name,Job Title Name,Target,Ach Full Month,Category,Ach MTD,Total,SPV",
+          ...list.map((r, i) => `${i + 1},"DIV ${r.div}","${r.empId}","${r.name}","${r.brand}",${r.target},${r.achFull.toFixed(2)}%,${r.category},${r.achMtd.toFixed(2)}%,${r.total},"${r.spv}"`)
+        ].join("\r\n");
+        downloadFile("\uFEFF" + csv, `div-mtd-${gFilter}-${state.activeDate}.csv`, "text/csv;charset=utf-8;");
+      });
+    }
+
     function renderDivMtdTab() {
+      wireDivMtdControls();
       const groupFilterEl = document.getElementById("divMtdGroupFilter");
       const searchEl = document.getElementById("divMtdSearchInput");
       if (!groupFilterEl || !searchEl) return;
@@ -1256,72 +1640,76 @@
       const gFilter = groupFilterEl.value;
       const q = searchEl.value.trim().toLowerCase();
 
+      document.querySelectorAll("[data-divmtd-pill]").forEach(btn => {
+        const active = btn.dataset.divmtdPill === gFilter;
+        btn.className = active
+          ? "divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer"
+          : "divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+      });
+
+      const onlySales = Boolean(document.getElementById("divMtdOnlySalesToggle")?.checked);
       const filtered = rows.filter(r => {
         const matchG = gFilter === "ALL" || r.groupKey === gFilter;
         const matchQ = !q || `${r.empId} ${r.name} ${r.brand} ${r.spv}`.toLowerCase().includes(q);
-        return matchG && matchQ;
+        const matchS = !onlySales || r.total > 0;
+        return matchG && matchQ && matchS;
       });
 
       const totalSales = filtered.reduce((s, r) => s + r.total, 0);
       const totalTarget = filtered.reduce((s, r) => s + r.target, 0);
       const totalTargetMtd = filtered.reduce((s, r) => s + r.targetMtd, 0);
       const achMtdOverall = totalTargetMtd > 0 ? (totalSales / totalTargetMtd) * 100 : 0;
+      const labelActive = gFilter === "ALL" ? "SEMUA DIVISI" : (["1","2","3","4"].includes(gFilter) ? `DIV ${gFilter}` : gFilter);
 
       document.getElementById("divMtdSummaryCards").innerHTML = `
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
-          <div class="text-[11px] font-semibold uppercase text-slate-400">Periode MTD</div>
-          <div class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">${activePrefix}</div>
-          <div class="text-[11px] text-slate-500 mt-1 tabular-nums">Prorate: ${(factor * 100).toFixed(1)}% (s/d ${escapeHtml(state.activeDate)})</div>
+        <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1">
+          <div class="flex justify-between"><span class="text-slate-500">Sales Person:</span><strong class="text-slate-900">${escapeHtml(state.settings.storeCode)} — ${escapeHtml(labelActive)}</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Periode MTD:</span><strong class="text-slate-900 tabular-nums">${activePrefix} (${(factor*100).toFixed(1)}%)</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Tanggal:</span><strong class="text-slate-900 tabular-nums">${escapeHtml(state.activeDate)}</strong></div>
         </div>
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
-          <div class="text-[11px] font-semibold uppercase text-slate-400">Total Sales MTD</div>
-          <div class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">${formatIDR(totalSales)}</div>
-          <div class="text-[11px] text-slate-500 mt-1 tabular-nums">Target Full: ${formatIDR(totalTarget)}</div>
+        <div class="lg:col-span-3 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs flex flex-col justify-between">
+          <span class="text-slate-500">Total Sales MTD</span>
+          <strong class="text-base font-extrabold text-slate-900 tabular-nums">${formatIDR(totalSales)}</strong>
+          <span class="text-[11px] font-bold tabular-nums" style="color:${getStatusColor(achMtdOverall)}">Ach MTD: ${formatPct(achMtdOverall)}</span>
         </div>
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
-          <div class="text-[11px] font-semibold uppercase text-slate-400">Achievement MTD</div>
-          <div class="text-lg font-extrabold mt-1 tabular-nums" style="color:${getStatusColor(achMtdOverall)}">${formatPct(achMtdOverall)}</div>
-          <div class="text-[11px] text-slate-500 mt-1 tabular-nums">Target MTD: ${formatIDR(totalTargetMtd)}</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
-          <div class="text-[11px] font-semibold uppercase text-slate-400">SP Tercatat MTD</div>
-          <div class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">${filtered.length} SP</div>
-          <div class="text-[11px] text-slate-500 mt-1 tabular-nums">Diamond: ${filtered.filter(r => r.category === "Diamond").length}</div>
+        <div class="lg:col-span-4 bg-slate-900 text-white rounded-xl p-3 text-[11px] grid grid-cols-2 gap-x-3 gap-y-1">
+          <div><span class="inline-block w-2.5 h-2.5 rounded-xs bg-emerald-400 mr-1"></span>Diamond &gt;100%</div>
+          <div><span class="inline-block w-2.5 h-2.5 rounded-xs bg-yellow-300 mr-1"></span>Gold 80%-100%</div>
+          <div><span class="inline-block w-2.5 h-2.5 rounded-xs bg-orange-300 mr-1"></span>Silver 50%-80%</div>
+          <div><span class="inline-block w-2.5 h-2.5 rounded-xs bg-rose-400 mr-1"></span>Stones &lt;50%</div>
         </div>
       `;
 
-      const groupsOrder = ["1", "2", "3", "4", "KASIR", "SA", "MAGANG", "LAINNYA"];
-      const groupRows = groupsOrder.map(gk => {
-        const items = filtered.filter(r => r.groupKey === gk);
-        if (!items.length) return null;
-        const sales = items.reduce((s, r) => s + r.total, 0);
-        const target = items.reduce((s, r) => s + r.target, 0);
-        const targetMtd = items.reduce((s, r) => s + r.targetMtd, 0);
-        const achFull = target > 0 ? (sales / target) * 100 : 0;
-        const achMtd = targetMtd > 0 ? (sales / targetMtd) * 100 : 0;
-        const cD = items.filter(r => r.category === "Diamond").length;
-        const cG = items.filter(r => r.category === "Gold").length;
-        const cS = items.filter(r => r.category === "Silver").length;
-        const cSt = items.filter(r => r.category === "Stones").length;
-        const label = ["1", "2", "3", "4"].includes(gk) ? `DIV ${gk}` : gk;
-        return { gk, label, items, count: items.length, targetMtd, sales, achFull, achMtd, cD, cG, cS, cSt };
-      }).filter(Boolean);
+      document.getElementById("divMtdDetailCount").textContent = `${filtered.length} SP (${labelActive})`;
 
-      document.getElementById("divMtdGroupCount").textContent = `${groupRows.length} grup`;
-      document.getElementById("divMtdGroupBody").innerHTML = groupRows.length ? groupRows.map(g => `
-        <tr class="row-hover">
-          <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(g.label)}</td>
-          <td class="py-2.5 px-3 text-center tabular-nums">${g.count}</td>
-          <td class="py-2.5 px-3 text-right tabular-nums text-slate-500">${formatIDR(g.targetMtd)}</td>
-          <td class="py-2.5 px-3 text-right font-bold tabular-nums text-slate-900">${formatIDR(g.sales)}</td>
-          <td class="py-2.5 px-3 text-right tabular-nums text-slate-600">${formatPct(g.achFull)}</td>
-          <td class="py-2.5 px-3 text-right font-extrabold tabular-nums" style="color:${getStatusColor(g.achMtd)}">${formatPct(g.achMtd)}</td>
-          <td class="py-2.5 px-3 text-center tabular-nums text-sky-700 font-semibold">${g.cD}</td>
-          <td class="py-2.5 px-3 text-center tabular-nums text-amber-700 font-semibold">${g.cG}</td>
-          <td class="py-2.5 px-3 text-center tabular-nums text-slate-600 font-semibold">${g.cS}</td>
-          <td class="py-2.5 px-3 text-center tabular-nums text-rose-700 font-semibold">${g.cSt}</td>
+      document.getElementById("divMtdDetailBody").innerHTML = filtered.length ? filtered.map((r, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-1.5 px-2 text-center font-bold tabular-nums border-r border-slate-100">${idx + 1}</td>
+          <td class="py-1.5 px-2 text-center font-bold border-r border-slate-100">${escapeHtml(String(r.div))}</td>
+          <td class="py-1.5 px-2 font-mono text-slate-600 border-r border-slate-100">${escapeHtml(r.empId)}</td>
+          <td class="py-1.5 px-2 font-semibold text-slate-900 border-r border-slate-100">${escapeHtml(r.name)}</td>
+          <td class="py-1.5 px-2 text-slate-600 border-r border-slate-100">${escapeHtml(r.brand)}</td>
+          <td class="py-1.5 px-2 text-right tabular-nums border-r border-slate-100">${formatNum(r.target)}</td>
+          <td class="py-1.5 px-2 text-right tabular-nums border-r border-slate-100">${formatPct(r.achFull)}</td>
+          <td class="py-1.5 px-2 text-center font-semibold border-r border-slate-100">${r.category}</td>
+          <td class="py-1.5 px-2 text-right tabular-nums border-r border-slate-100" style="${achSheetStyle(r.achMtd)}">${formatPct(r.achMtd)}</td>
+          <td class="py-1.5 px-2 text-right font-bold tabular-nums border-r border-slate-100">${formatNum(r.total)}</td>
+          <td class="py-1.5 px-2 text-slate-700">${escapeHtml(r.spv)}</td>
         </tr>
-      `).join("") : `<tr><td colspan="10" class="py-6 text-center text-slate-400">Belum ada data MTD untuk filter ini.</td></tr>`;
+      `).join("") : `<tr><td colspan="11" class="py-8 text-center text-slate-400">Tidak ada data MTD untuk pilihan ini.</td></tr>`;
+
+      const achFullOverall = totalTarget > 0 ? (totalSales / totalTarget) * 100 : 0;
+      document.getElementById("divMtdGroupBody").innerHTML = `
+        <tr>
+          <td colspan="5" class="py-2 px-2">TOTAL ${escapeHtml(labelActive)} (${filtered.length} SP)</td>
+          <td class="py-2 px-2 text-right tabular-nums">${formatNum(totalTarget)}</td>
+          <td class="py-2 px-2 text-right tabular-nums">${formatPct(achFullOverall)}</td>
+          <td class="py-2 px-2 text-center">—</td>
+          <td class="py-2 px-2 text-right tabular-nums">${formatPct(achMtdOverall)}</td>
+          <td class="py-2 px-2 text-right tabular-nums">${formatNum(totalSales)}</td>
+          <td class="py-2 px-2">—</td>
+        </tr>
+      `;
 
       const spvMap = new Map();
       filtered.forEach(r => {
@@ -1338,105 +1726,25 @@
       document.getElementById("divMtdSpvCount").textContent = `${spvList.length} SPV`;
       document.getElementById("divMtdSpvBody").innerHTML = spvList.length ? spvList.map(s => {
         const totC = Math.max(1, s.d + s.g + s.s + s.st);
+        const dp = Math.round((s.d / totC) * 100);
+        const gp = Math.round((s.g / totC) * 100);
+        const sp = Math.round((s.s / totC) * 100);
+        const stp = Math.round((s.st / totC) * 100);
         return `
-          <tr class="row-hover">
-            <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.spv)}</td>
-            <td class="py-2.5 px-3 text-center tabular-nums">${s.d}</td>
-            <td class="py-2.5 px-3 text-center tabular-nums">${s.g}</td>
-            <td class="py-2.5 px-3 text-center tabular-nums">${s.s}</td>
-            <td class="py-2.5 px-3 text-center tabular-nums">${s.st}</td>
-            <td class="py-2.5 px-3 text-right font-bold tabular-nums">${formatIDR(s.total)}</td>
-            <td class="py-2.5 px-3 text-right tabular-nums">${((s.d / totC) * 100).toFixed(0)}%</td>
-            <td class="py-2.5 px-3 text-right tabular-nums">${((s.g / totC) * 100).toFixed(0)}%</td>
-            <td class="py-2.5 px-3 text-right tabular-nums">${((s.s / totC) * 100).toFixed(0)}%</td>
-            <td class="py-2.5 px-3 text-right tabular-nums">${((s.st / totC) * 100).toFixed(0)}%</td>
+          <tr class="hover:bg-slate-50">
+            <td class="py-1.5 px-2 font-bold text-slate-900 border-r border-slate-100">${escapeHtml(s.spv)}</td>
+            <td class="py-1.5 px-1.5 text-center tabular-nums border-r border-slate-100">${s.d}</td>
+            <td class="py-1.5 px-1.5 text-center tabular-nums border-r border-slate-100">${s.g}</td>
+            <td class="py-1.5 px-1.5 text-center tabular-nums border-r border-slate-100">${s.s}</td>
+            <td class="py-1.5 px-1.5 text-center tabular-nums border-r border-slate-100">${s.st}</td>
+            <td class="py-1.5 px-2 text-right font-bold tabular-nums border-r border-slate-100">${formatNum(s.total)}</td>
+            <td class="py-1.5 px-1.5 text-right tabular-nums border-r border-slate-100" style="${dp ? "background:#dcfce7;color:#166534;" : ""}">${dp}%</td>
+            <td class="py-1.5 px-1.5 text-right tabular-nums border-r border-slate-100" style="${gp ? "background:#fef9c3;color:#854d0e;" : ""}">${gp}%</td>
+            <td class="py-1.5 px-1.5 text-right tabular-nums border-r border-slate-100" style="${sp ? "background:#ffedd5;color:#9a3412;" : ""}">${sp}%</td>
+            <td class="py-1.5 px-1.5 text-right tabular-nums" style="${stp ? "background:#fee2e2;color:#991b1b;" : ""}">${stp}%</td>
           </tr>
         `;
       }).join("") : `<tr><td colspan="10" class="py-6 text-center text-slate-400">Belum ada rekap SPV MTD.</td></tr>`;
-
-      // Render separate tables per Divisi / Kelompok inside divMtdDetailBody container
-      const detailBody = document.getElementById("divMtdDetailBody");
-      const detailTable = detailBody?.closest("table");
-      const detailSection = detailTable?.parentElement;
-      document.getElementById("divMtdDetailCount").textContent = `${filtered.length} SP`;
-
-      let tablesContainer = document.getElementById("divMtdPerGroupTables");
-      if (!tablesContainer && detailSection) {
-        tablesContainer = document.createElement("div");
-        tablesContainer.id = "divMtdPerGroupTables";
-        tablesContainer.className = "space-y-4 p-3";
-        detailTable.classList.add("hidden");
-        detailSection.appendChild(tablesContainer);
-      }
-
-      if (tablesContainer) {
-        if (!groupRows.length) {
-          tablesContainer.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">Tidak ada data SP MTD.</div>`;
-        } else {
-          tablesContainer.innerHTML = groupRows.map(g => {
-            const subSales = g.items.reduce((s, r) => s + r.total, 0);
-            const subTargetMtd = g.items.reduce((s, r) => s + r.targetMtd, 0);
-            const subRowsHtml = g.items.map((r, idx) => {
-              const badgeStyle = r.category === "Diamond"
-                ? "bg-sky-50 text-sky-700 border-sky-200"
-                : r.category === "Gold"
-                ? "bg-amber-50 text-amber-700 border-amber-200"
-                : r.category === "Silver"
-                ? "bg-slate-100 text-slate-700 border-slate-200"
-                : "bg-rose-50 text-rose-700 border-rose-200";
-              return `
-                <tr class="row-hover">
-                  <td class="py-2 px-3 text-center font-bold tabular-nums">${idx + 1}</td>
-                  <td class="py-2 px-2 text-center font-bold text-slate-700">${escapeHtml(g.label)}</td>
-                  <td class="py-2 px-3 font-mono text-slate-500">${escapeHtml(r.empId)}</td>
-                  <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(r.name)}</td>
-                  <td class="py-2 px-3 text-slate-600">${escapeHtml(r.brand)}</td>
-                  <td class="py-2 px-3 text-right tabular-nums">${formatNum(r.target)}</td>
-                  <td class="py-2 px-3 text-right tabular-nums">${formatPct(r.achFull)}</td>
-                  <td class="py-2 px-3 text-center"><span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyle}">${r.category}</span></td>
-                  <td class="py-2 px-3 text-right font-extrabold tabular-nums" style="color:${getStatusColor(r.achMtd)}">${formatPct(r.achMtd)}</td>
-                  <td class="py-2 px-3 text-right font-extrabold tabular-nums">${formatNum(r.total)}</td>
-                  <td class="py-2 px-3 text-slate-700">${escapeHtml(r.spv)}</td>
-                </tr>
-              `;
-            }).join("");
-
-            return `
-              <div class="border border-slate-200 rounded-xl overflow-hidden">
-                <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-blue-600 text-white">${escapeHtml(g.label)}</span>
-                    <span class="text-xs font-bold text-slate-800">${g.count} SP</span>
-                  </div>
-                  <div class="text-xs font-semibold text-slate-600 tabular-nums">
-                    Target MTD: ${formatIDR(subTargetMtd)} &bull; Sales MTD: <strong class="text-slate-900">${formatIDR(subSales)}</strong> &bull; Ach MTD: <strong style="color:${getStatusColor(g.achMtd)}">${formatPct(g.achMtd)}</strong>
-                  </div>
-                </div>
-                <div class="overflow-x-auto scrollbar-thin">
-                  <table class="w-full text-left border-collapse min-w-[960px]">
-                    <thead>
-                      <tr class="border-b border-slate-200 bg-white text-slate-500 text-[11px] font-bold uppercase">
-                        <th class="py-2 px-3 w-14 text-center">Rank</th>
-                        <th class="py-2 px-2 w-20 text-center">DIV</th>
-                        <th class="py-2 px-3 w-28">Employee ID</th>
-                        <th class="py-2 px-3">Employee Name</th>
-                        <th class="py-2 px-3">Job Title Name</th>
-                        <th class="py-2 px-3 text-right">Target</th>
-                        <th class="py-2 px-3 text-right">Ach Full Month</th>
-                        <th class="py-2 px-3 text-center">Kategori</th>
-                        <th class="py-2 px-3 text-right">Ach MTD</th>
-                        <th class="py-2 px-3 text-right">Total MTD</th>
-                        <th class="py-2 px-3">SPV</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-xs">${subRowsHtml}</tbody>
-                  </table>
-                </div>
-              </div>
-            `;
-          }).join("");
-        }
-      }
     }
 
     function renderDivisiTab(ranked) {
@@ -1591,7 +1899,7 @@
       const merged = [];
       const seen = new Set();
 
-      MASTER_DATABASE.forEach(m => {
+      getAllMasterEmployees().forEach(m => {
         const key = String(m.empId);
         seen.add(key);
         const rec = activeMap.get(key);
@@ -1641,7 +1949,7 @@
         const empId = tr.dataset.empId;
         let item = (state.recordsByDate[state.activeDate] || []).find(x => x.id === id);
         if (!item) {
-          const m = MASTER_DATABASE.find(x => String(x.empId) === empId);
+          const m = getMasterByEmpId(empId);
           item = {
             id,
             date: state.activeDate,
@@ -1705,7 +2013,7 @@
     document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => {
       activeTab = btn.dataset.tab;
       document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
-      ["rank", "divisi", "divmtd", "summary", "database", "settings"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== activeTab));
+      ["rank", "divisi", "divmtd", "plan", "summary", "database", "settings"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== activeTab));
       if (activeTab === "settings") {
         document.getElementById("setStoreTitle").value = state.settings.storeTitle;
         document.getElementById("setStoreCode").value = state.settings.storeCode;
@@ -1717,6 +2025,7 @@
         document.getElementById("setPpnEnabled").checked = state.settings.ppnEnabled !== false;
         document.getElementById("setPpnDivisor").value = state.settings.ppnDivisor || 1.11;
         document.getElementById("setPpnDefaultMode").value = state.settings.ppnDefaultMode || "gross";
+        document.getElementById("setDailyTargetMode").value = state.settings.dailyTargetMode || "weighted";
       }
       renderAll();
     }));
@@ -1738,6 +2047,49 @@
       document.getElementById("recordModal").classList.remove("hidden");
     });
     document.getElementById("btnAddRecordDb").addEventListener("click", () => document.getElementById("btnAddRecord").click());
+    document.getElementById("btnOpenNewEmployee")?.addEventListener("click", () => {
+      document.getElementById("employeeForm").reset();
+      document.getElementById("empNewTarget").value = "58270661";
+      document.getElementById("empActiveDateLabel").textContent = state.activeDate;
+      document.getElementById("employeeModal").classList.remove("hidden");
+    });
+
+    document.getElementById("employeeForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const emp = {
+        empId: document.getElementById("empNewId").value.trim(),
+        div: Number(document.getElementById("empNewDiv").value) || 1,
+        target: Number(document.getElementById("empNewTarget").value) || 0,
+        name: document.getElementById("empNewName").value.trim().toUpperCase(),
+        brand: document.getElementById("empNewBrand").value.trim().toUpperCase(),
+        spv: document.getElementById("empNewSpv").value.trim().toUpperCase()
+      };
+      if (!emp.empId || !emp.name) return toast("Employee ID dan Nama wajib diisi", "error");
+      await upsertMasterEmployee(emp);
+      if (document.getElementById("empAlsoCreateRecord")?.checked) {
+        const weightPct = getDayWeightPct(state.activeDate);
+        const dailyTarget = weightPct > 0 ? Math.round(emp.target * (weightPct / 100)) : (Number(state.settings.defaultTarget) || 1000000);
+        await upsertRecordToFirestore({
+          id: `kpi_${state.activeDate}_${emp.empId}`,
+          date: state.activeDate,
+          div: emp.div,
+          empId: emp.empId,
+          name: emp.name,
+          brand: emp.brand || "KPI SUMMARY",
+          spv: emp.spv,
+          target: dailyTarget,
+          total: 0,
+          discount: 0,
+          qty: 0,
+          struk: 0,
+          sample: false
+        });
+      }
+      document.getElementById("employeeModal").classList.add("hidden");
+      renderAll();
+      toast(`Karyawan ${emp.name} (${emp.empId}) tersimpan`, "success");
+    });
+
     document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => document.getElementById(btn.dataset.close).classList.add("hidden")));
 
     document.getElementById("recordForm").addEventListener("submit", async e => {
@@ -1770,6 +2122,7 @@
         ppnEnabled: document.getElementById("setPpnEnabled").checked,
         ppnDivisor: Math.max(1, Number(document.getElementById("setPpnDivisor").value) || 1.11),
         ppnDefaultMode: document.getElementById("setPpnDefaultMode").value || "gross",
+        dailyTargetMode: document.getElementById("setDailyTargetMode").value || "weighted",
         thresholds: {
           diamond: Number(document.getElementById("setTierDiamond").value) || 100,
           gold: Number(document.getElementById("setTierGold").value) || 80,
@@ -1846,7 +2199,7 @@
           const qty = toNum(row[3]);
           const discount = toNum(row[4]);
           const struk = toNum(row[7]);
-          const masterMatch = MASTER_DATABASE.find(m => String(m.empId) === String(empId));
+          const masterMatch = getMasterByEmpId(empId);
           parsed.push({
             id: `kpi_${detectedDate}_${empId || i}`,
             date: detectedDate,
@@ -2014,17 +2367,101 @@
     });
 
     document.getElementById("btnBulkTarget").addEventListener("click", async () => {
-      const raw = prompt("Masukkan target harian baru untuk semua SP pada tanggal " + state.activeDate + " (Rp):", String(state.settings.defaultTarget || 1000000));
+      const raw = prompt("PERHATIAN: Ini akan menimpa target record semua SP pada tanggal " + state.activeDate + " (Rp):", String(state.settings.defaultTarget || 1000000));
       if (raw === null) return;
       const newTarget = Math.max(0, Number(String(raw).replace(/[^0-9.-]/g, "")) || 0);
       const list = state.recordsByDate[state.activeDate] || [];
       if (!list.length) return toast("Belum ada record pada tanggal aktif", "info");
       const ops = list.map(r => ({ type: "set", id: r.id, data: { ...r, target: newTarget } }));
       state.recordsByDate[state.activeDate] = list.map(r => ({ ...r, target: newTarget }));
+      state.settings.dailyTargetMode = "record";
       saveCache();
       renderAll();
+      await saveSettingsToFirestore(state.settings);
       await commitBatchToFirestore(ops);
-      toast(`Target ${list.length} SP diperbarui ke ${formatIDR(newTarget)}`, "success");
+      toast(`Target ${list.length} SP diperbarui ke ${formatIDR(newTarget)} (Mode: Target Record)`, "success");
+    });
+
+    function renderPlanTab() {
+      const tbody = document.getElementById("planTableBody");
+      const tfoot = document.getElementById("planTableFoot");
+      if (!tbody || !tfoot) return;
+      const rows = getPlanByDayRows(state.activeDate);
+      const storePlan = getStorePlanForDate(state.activeDate);
+      const modeBadge = document.getElementById("planModeBadge");
+      if (modeBadge) modeBadge.textContent = (state.settings.dailyTargetMode || "weighted") === "weighted" ? "Bobot Harian per Orang (Master × Weight %)" : "Target Record / Flat Manual";
+      const summaryEl = document.getElementById("planStoreSummary");
+      if (summaryEl) {
+        const activeRanked = getRankedRecords(state.activeDate);
+        const activeSales = activeRanked.reduce((s, r) => s + r.total, 0);
+        const activeWeighted = activeRanked.reduce((s, r) => s + r.target, 0);
+        summaryEl.innerHTML = `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-slate-400">Plan Toko (${escapeHtml(state.activeDate)})</div>
+            <div class="font-extrabold text-slate-900 tabular-nums">${formatIDR(storePlan.planTarget)} <span class="text-[11px] font-semibold text-amber-700">(${storePlan.weightPct.toFixed(2)}%)</span></div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-slate-400">Akumulasi Target SP Aktif (Weighted)</div>
+            <div class="font-extrabold text-slate-900 tabular-nums">${formatIDR(activeWeighted)}</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-slate-400">Actual vs Plan Toko</div>
+            <div class="font-extrabold tabular-nums" style="color:${getStatusColor(storePlan.planTarget ? activeSales / storePlan.planTarget * 100 : 0)}">${formatIDR(activeSales)} (${formatPct(storePlan.planTarget ? activeSales / storePlan.planTarget * 100 : 0)})</div>
+          </div>
+        `;
+      }
+      const totalPct = rows.reduce((s, r) => s + r.pct, 0);
+      const totalPlan = rows.reduce((s, r) => s + r.planTarget, 0);
+      const totalActual = rows.reduce((s, r) => s + r.actualSales, 0);
+
+      tbody.innerHTML = rows.map(r => {
+        const isActive = r.date === state.activeDate;
+        const ach = r.planTarget > 0 ? (r.actualSales / r.planTarget) * 100 : 0;
+        return `
+          <tr class="${isActive ? "bg-blue-50/70 font-semibold" : "hover:bg-slate-50"}">
+            <td class="py-1.5 px-3 font-mono border-r border-slate-100">${escapeHtml(r.date)}</td>
+            <td class="py-1.5 px-3 text-right tabular-nums border-r border-slate-100" style="background:#fef08a;color:#713f12;font-weight:700;">${r.pct.toFixed(2)}%</td>
+            <td class="py-1.5 px-3 text-right tabular-nums border-r border-slate-100">${r.cum.toFixed(2)}%</td>
+            <td class="py-1.5 px-3 text-right tabular-nums border-r border-slate-100">${formatNum(r.planTarget)}</td>
+            <td class="py-1.5 px-3 border-r border-slate-100">${escapeHtml(r.dayName)}</td>
+            <td class="py-1.5 px-3 text-right tabular-nums border-r border-slate-100">${formatNum(r.actualSales)}</td>
+            <td class="py-1.5 px-3 text-right tabular-nums font-bold" style="color:${getStatusColor(ach)}">${formatPct(ach)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tfoot.innerHTML = `
+        <tr>
+          <td class="py-2 px-3">TOTAL (${rows.length} hari)</td>
+          <td class="py-2 px-3 text-right tabular-nums">${totalPct.toFixed(2)}%</td>
+          <td class="py-2 px-3 text-right tabular-nums">${(rows[rows.length - 1]?.cum || 0).toFixed(2)}%</td>
+          <td class="py-2 px-3 text-right tabular-nums">${formatNum(totalPlan)}</td>
+          <td class="py-2 px-3">—</td>
+          <td class="py-2 px-3 text-right tabular-nums">${formatNum(totalActual)}</td>
+          <td class="py-2 px-3 text-right tabular-nums">${formatPct(totalPlan ? (totalActual / totalPlan) * 100 : 0)}</td>
+        </tr>
+      `;
+    }
+
+    document.getElementById("btnApplyPlanToDate")?.addEventListener("click", async () => {
+      const storePlan = getStorePlanForDate(state.activeDate);
+      const ok = confirm(
+        `Aktifkan Mode Bobot Harian per Orang (Master × ${storePlan.weightPct.toFixed(2)}%) untuk ${state.activeDate}?\n` +
+        `Target individual SP di Firestore TIDAK akan ditimpa flat (${formatIDR(storePlan.planTarget)}).`
+      );
+      if (!ok) return;
+      state.settings.dailyTargetMode = "weighted";
+      await saveSettingsToFirestore(state.settings);
+      renderAll();
+      toast(`Mode Bobot Harian aktif (${storePlan.weightPct.toFixed(2)}%) tanpa menimpa target SP`, "success");
+    });
+
+    document.getElementById("btnExportPlanCsv")?.addEventListener("click", () => {
+      const rows = getPlanByDayRows(state.activeDate);
+      const csv = ["Date,Weight %,Cumulative %,Plan Target,Day,Actual Sales",
+        ...rows.map(r => `${r.date},${r.pct.toFixed(2)}%,${r.cum.toFixed(2)}%,${r.planTarget},${r.dayName},${r.actualSales}`)
+      ].join("\r\n");
+      downloadFile("\uFEFF" + csv, `plan-by-day-${state.activeDate.slice(0, 7)}.csv`, "text/csv;charset=utf-8;");
     });
 
     window.addEventListener("error", (ev) => {
@@ -2036,6 +2473,103 @@
     });
     renderAll();
     try { subscribeFirestore(); } catch (e) { console.warn("Firestore init warning:", e); }
+
+    let pendingJsonMaster = [];
+    function parseJsonMasterText(raw) {
+      const parsed = JSON.parse(raw);
+      const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.employees) ? parsed.employees : null);
+      if (!arr) throw new Error("JSON harus berupa array objek karyawan.");
+      return arr.map((m) => ({
+        div: Number(m.div) || 1,
+        empId: String(m.empId ?? m.id ?? "").trim(),
+        name: String(m.name ?? "").trim().toUpperCase(),
+        brand: String(m.brand ?? "KPI SUMMARY").trim().toUpperCase(),
+        spv: String(m.spv ?? "").trim().toUpperCase(),
+        target: Math.max(0, Number(m.target) || 0)
+      })).filter(m => m.empId || m.name);
+    }
+
+    document.getElementById("btnOpenImportJson")?.addEventListener("click", () => {
+      pendingJsonMaster = [];
+      document.getElementById("importJsonTextarea").value = "";
+      document.getElementById("importJsonFileInput").value = "";
+      document.getElementById("importJsonStatus").textContent = "Menunggu data JSON...";
+      document.getElementById("btnConfirmImportJson").disabled = true;
+      document.getElementById("importJsonModal").classList.remove("hidden");
+    });
+
+    document.getElementById("importJsonFileInput")?.addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const txt = await f.text();
+      document.getElementById("importJsonTextarea").value = txt;
+      document.getElementById("btnPreviewImportJson").click();
+    });
+
+    document.getElementById("btnPreviewImportJson")?.addEventListener("click", () => {
+      try {
+        pendingJsonMaster = parseJsonMasterText(document.getElementById("importJsonTextarea").value);
+        document.getElementById("importJsonStatus").textContent = `Valid: ${pendingJsonMaster.length} karyawan siap di-upload.`;
+        document.getElementById("btnConfirmImportJson").disabled = pendingJsonMaster.length === 0;
+      } catch (err) {
+        pendingJsonMaster = [];
+        document.getElementById("btnConfirmImportJson").disabled = true;
+        document.getElementById("importJsonStatus").textContent = "Error: " + err.message;
+        toast("JSON tidak valid", "error");
+      }
+    });
+
+    document.getElementById("btnConfirmImportJson")?.addEventListener("click", async () => {
+      if (!pendingJsonMaster.length) return;
+      const CHUNK = 450;
+      for (let i = 0; i < pendingJsonMaster.length; i += CHUNK) {
+        const batch = writeBatch(db);
+        pendingJsonMaster.slice(i, i + CHUNK).forEach((emp, idx) => {
+          const docId = (emp.empId || `emp_${i}_${idx}`).replace(/[^a-zA-Z0-9_-]/g, "_");
+          batch.set(doc(masterEmpColRef, docId), { ...emp, updatedAt: serverTimestamp() }, { merge: true });
+        });
+        await batch.commit();
+      }
+      state.masterEmployees = pendingJsonMaster;
+      saveCache();
+      renderAll();
+      document.getElementById("importJsonModal").classList.add("hidden");
+      toast(`${pendingJsonMaster.length} master karyawan tersimpan ke Firestore`, "success");
+    });
+
+    async function saveMonthPlanToFirestore(monthKey, rows) {
+      state.plansByMonth = state.plansByMonth || {};
+      state.plansByMonth[monthKey] = rows;
+      saveCache();
+      await setDoc(doc(plansColRef, monthKey), { month: monthKey, rows, updatedAt: serverTimestamp() }, { merge: true });
+    }
+
+    document.getElementById("btnSavePlanFirestore")?.addEventListener("click", async () => {
+      const monthKey = String(state.activeDate || "2026-12-23").slice(0, 7);
+      const rows = getPlanByDayRows(state.activeDate).map(r => [r.date, r.pct, r.planTarget]);
+      await saveMonthPlanToFirestore(monthKey, rows);
+      toast(`Plan By Day ${monthKey} tersimpan ke Firestore`, "success");
+    });
+
+    document.getElementById("btnEditPlanJson")?.addEventListener("click", () => {
+      const rows = getPlanByDayRows(state.activeDate).map(r => [r.date, r.pct, r.planTarget]);
+      document.getElementById("planJsonTextarea").value = JSON.stringify(rows, null, 2);
+      document.getElementById("planJsonModal").classList.remove("hidden");
+    });
+
+    document.getElementById("btnApplyPlanJson")?.addEventListener("click", async () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("planJsonTextarea").value);
+        if (!Array.isArray(parsed) || !parsed.length) throw new Error("Format harus array non-kosong.");
+        const monthKey = String(parsed[0][0] || state.activeDate).slice(0, 7);
+        await saveMonthPlanToFirestore(monthKey, parsed);
+        document.getElementById("planJsonModal").classList.add("hidden");
+        renderAll();
+        toast(`Plan ${monthKey} diterapkan & disimpan ke Firestore`, "success");
+      } catch (err) {
+        toast("JSON Plan tidak valid: " + err.message, "error");
+      }
+    });
   </script>
 </body>
 </html>
