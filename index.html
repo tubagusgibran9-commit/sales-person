@@ -1052,9 +1052,13 @@
       onSnapshot(storeDocRef, (snap) => {
         if (snap.exists()) {
           const d = snap.data();
+          const prevMode = state.settings.dailyTargetMode;
           state.settings = {
             ...DEFAULT_SETTINGS,
             ...d,
+            dailyTargetMode: prevMode === "daytype" && d.dailyTargetMode === "weighted" ? "daytype" : (d.dailyTargetMode || prevMode || "daytype"),
+            weekdayTarget: Number(d.weekdayTarget) || Number(state.settings.weekdayTarget) || 1000000,
+            weekendTarget: Number(d.weekendTarget) || Number(state.settings.weekendTarget) || 1500000,
             thresholds: { ...DEFAULT_SETTINGS.thresholds, ...(d.thresholds || {}) }
           };
           saveCache();
