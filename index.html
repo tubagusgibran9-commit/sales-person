@@ -211,6 +211,7 @@
         <nav class="pt-3 border-t border-slate-100 flex items-center gap-4 overflow-x-auto scrollbar-thin whitespace-nowrap pb-2.5 no-print">
           <button type="button" data-tab="rank" class="tab-btn active px-2 py-1 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Performance By Rank By Day</button>
           <button type="button" data-tab="divisi" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Performance By Divisi</button>
+          <button type="button" data-tab="divmtd" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Performance By Div MTD</button>
           <button type="button" data-tab="summary" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Summary &amp; Sales UPT</button>
           <button type="button" data-tab="database" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Database &amp; Target</button>
           <button type="button" data-tab="settings" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Pengaturan</button>
@@ -324,6 +325,113 @@
               </tr>
             </thead>
             <tbody id="divTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+
+    <!-- TAB 2B: Performance By Div MTD -->
+    <main id="tab-divmtd" class="hidden space-y-4">
+      <section class="clean-card p-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Performance By Divisi MTD (Sales Person MDS 312 Lippo)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Rekap bulanan (MTD) per Divisi / Kelompok (1, 2, 3, 4, KASIR, SA, MAGANG), rekap SPV &amp; distribusi tier Diamond/Gold/Silver/Stones.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <select id="divMtdGroupFilter" class="px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-700 font-semibold">
+              <option value="ALL">Semua Grup / Divisi</option>
+              <option value="1">DIV 1</option>
+              <option value="2">DIV 2</option>
+              <option value="3">DIV 3</option>
+              <option value="4">DIV 4</option>
+              <option value="KASIR">KASIR</option>
+              <option value="SA">SA</option>
+              <option value="MAGANG">MAGANG</option>
+            </select>
+            <input id="divMtdSearchInput" type="text" placeholder="Cari nama, ID, brand, atau SPV..." class="px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-800" />
+            <button id="btnExportDivMtdCsv" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 cursor-pointer">Export MTD CSV</button>
+          </div>
+        </div>
+        <div id="divMtdSummaryCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4"></div>
+      </section>
+
+      <section class="clean-card overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">Ringkasan Performa Divisi MTD</h3>
+          <span id="divMtdGroupCount" class="text-xs font-semibold text-slate-500 tabular-nums">0 grup</span>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse min-w-[880px]">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 text-[11px] font-bold uppercase">
+                <th class="py-2.5 px-3">Divisi / Grup</th>
+                <th class="py-2.5 px-3 text-center">SP</th>
+                <th class="py-2.5 px-3 text-right">Target MTD</th>
+                <th class="py-2.5 px-3 text-right">Total Sales MTD</th>
+                <th class="py-2.5 px-3 text-right">Ach Full Month</th>
+                <th class="py-2.5 px-3 text-right">Ach MTD</th>
+                <th class="py-2.5 px-3 text-center">Diamond</th>
+                <th class="py-2.5 px-3 text-center">Gold</th>
+                <th class="py-2.5 px-3 text-center">Silver</th>
+                <th class="py-2.5 px-3 text-center">Stones</th>
+              </tr>
+            </thead>
+            <tbody id="divMtdGroupBody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="clean-card overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">Rekap SPV MTD &amp; Distribusi Kategori (%)</h3>
+          <span id="divMtdSpvCount" class="text-xs font-semibold text-slate-500 tabular-nums">0 SPV</span>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse min-w-[860px]">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 text-[11px] font-bold uppercase">
+                <th class="py-2.5 px-3">SPV</th>
+                <th class="py-2.5 px-3 text-center">Diamond</th>
+                <th class="py-2.5 px-3 text-center">Gold</th>
+                <th class="py-2.5 px-3 text-center">Silver</th>
+                <th class="py-2.5 px-3 text-center">Stones</th>
+                <th class="py-2.5 px-3 text-right">Total Sales MTD</th>
+                <th class="py-2.5 px-3 text-right">Diamond (%)</th>
+                <th class="py-2.5 px-3 text-right">Gold (%)</th>
+                <th class="py-2.5 px-3 text-right">Silver (%)</th>
+                <th class="py-2.5 px-3 text-right">Stones (%)</th>
+              </tr>
+            </thead>
+            <tbody id="divMtdSpvBody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="clean-card overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900">Leaderboard Detail Sales Person MTD</h3>
+          <span id="divMtdDetailCount" class="text-xs font-semibold text-slate-500 tabular-nums">0 SP</span>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse min-w-[960px]">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 text-[11px] font-bold uppercase">
+                <th class="py-2.5 px-3 w-14 text-center">Rank</th>
+                <th class="py-2.5 px-2 w-20 text-center">DIV</th>
+                <th class="py-2.5 px-3 w-28">Employee ID</th>
+                <th class="py-2.5 px-3">Employee Name</th>
+                <th class="py-2.5 px-3">Job Title Name</th>
+                <th class="py-2.5 px-3 text-right">Target</th>
+                <th class="py-2.5 px-3 text-right">Ach Full Month</th>
+                <th class="py-2.5 px-3 text-center">Kategori</th>
+                <th class="py-2.5 px-3 text-right">Ach MTD</th>
+                <th class="py-2.5 px-3 text-right">Total MTD</th>
+                <th class="py-2.5 px-3">SPV</th>
+              </tr>
+            </thead>
+            <tbody id="divMtdDetailBody" class="divide-y divide-slate-100 text-xs"></tbody>
           </table>
         </div>
       </section>
@@ -1051,8 +1159,297 @@
 
 
       renderDivisiTab(ranked);
+      renderDivMtdTab();
       renderSummaryTab(ranked);
       renderDatabaseTab(ranked);
+    }
+
+
+    function getMtdFactor(dateStr) {
+      const parts = String(dateStr || "").split("-");
+      const day = Math.max(1, Math.min(31, Number(parts[2]) || 23));
+      return day / 31;
+    }
+
+    function classifyGroup(rec) {
+      const brand = String(rec.brand || "").toUpperCase();
+      const name = String(rec.name || "").toUpperCase();
+      if (brand.includes("CASHIER") || name.includes("KASIR")) return "KASIR";
+      if (brand.includes("OUTSOURCING") || name.includes("MAGANG")) return "MAGANG";
+      if (brand.includes("SALES ASSOCIATE")) return "SA";
+      const d = Number(rec.div);
+      return [1, 2, 3, 4].includes(d) ? String(d) : "LAINNYA";
+    }
+
+    function normEmpId(v) {
+      const s = String(v ?? "").trim();
+      const stripped = s.replace(/^0+/, "");
+      return stripped || "0";
+    }
+
+    function getMtdFactor(dateStr) {
+      const parts = String(dateStr || "").split("-");
+      const day = Math.max(1, Math.min(31, Number(parts[2]) || 23));
+      return day / 31;
+    }
+
+    function classifyGroup(rec) {
+      const brand = String(rec.brand || "").toUpperCase();
+      const name = String(rec.name || "").toUpperCase();
+      if (brand.includes("CASHIER") || name.includes("KASIR")) return "KASIR";
+      if (brand.includes("OUTSOURCING") || name.includes("MAGANG")) return "MAGANG";
+      if (brand.includes("SALES ASSOCIATE")) return "SA";
+      const d = Number(rec.div);
+      return [1, 2, 3, 4].includes(d) ? String(d) : "LAINNYA";
+    }
+
+    function getMtdRecords() {
+      const activePrefix = String(state.activeDate || "2026-12-23").slice(0, 7);
+      const masterMap = new Map(MASTER_DATABASE.map(m => [normEmpId(m.empId), m]));
+      const aggMap = new Map();
+
+      Object.entries(state.recordsByDate || {}).forEach(([dt, list]) => {
+        if (!String(dt).startsWith(activePrefix)) return;
+        (list || []).forEach(r => {
+          const normId = normEmpId(r.empId);
+          const m = masterMap.get(normId);
+          const key = (r.empId && normId !== "0") ? normId : String(r.name || r.id);
+          const resolvedDiv = m ? Number(m.div) : (Number(r.div) || 1);
+          const resolvedBrand = (m && (!r.brand || r.brand === "KPI SUMMARY")) ? m.brand : (r.brand || "KPI SUMMARY");
+          const resolvedSpv = (m && m.spv) ? m.spv : (r.spv || "-");
+          const resolvedTarget = (m && Number(m.target) > 0 && !(Number(r.target) > 0)) ? Number(m.target) : (Number(r.target) || Number(m?.target) || Number(state.settings.defaultTarget) || 0);
+
+          const prev = aggMap.get(key) || {
+            empId: m ? m.empId : (r.empId || ""),
+            name: (r.name || m?.name || "").toUpperCase(),
+            brand: String(resolvedBrand).toUpperCase(),
+            div: resolvedDiv,
+            spv: String(resolvedSpv || "-").toUpperCase(),
+            target: resolvedTarget,
+            total: 0,
+            qty: 0,
+            struk: 0,
+            days: 0
+          };
+          prev.total += Number(r.total) || 0;
+          prev.qty += Number(r.qty) || 0;
+          prev.struk += Number(r.struk) || 0;
+          prev.days += 1;
+          if (m) {
+            prev.div = Number(m.div);
+            prev.empId = m.empId;
+            if (m.spv) prev.spv = String(m.spv).toUpperCase();
+            if (m.brand && prev.brand === "KPI SUMMARY") prev.brand = String(m.brand).toUpperCase();
+          }
+          if (Number(r.target) > 0) prev.target = Number(r.target);
+          aggMap.set(key, prev);
+        });
+      });
+
+      const factor = getMtdFactor(state.activeDate);
+      const rows = [...aggMap.values()].map(r => {
+        const targetMtd = r.target * factor;
+        const achFull = r.target > 0 ? (r.total / r.target) * 100 : 0;
+        const achMtd = targetMtd > 0 ? (r.total / targetMtd) * 100 : 0;
+        const category = achMtd > 100 ? "Diamond" : achMtd >= 80 ? "Gold" : achMtd >= 50 ? "Silver" : "Stones";
+        const groupKey = classifyGroup(r);
+        return { ...r, targetMtd, achFull, achMtd, category, groupKey };
+      }).sort((a, b) => b.total - a.total);
+
+      rows.forEach((r, idx) => { r.rank = idx + 1; });
+      return { rows, factor, activePrefix };
+    }
+
+    function renderDivMtdTab() {
+      const groupFilterEl = document.getElementById("divMtdGroupFilter");
+      const searchEl = document.getElementById("divMtdSearchInput");
+      if (!groupFilterEl || !searchEl) return;
+
+      const { rows, factor, activePrefix } = getMtdRecords();
+      const gFilter = groupFilterEl.value;
+      const q = searchEl.value.trim().toLowerCase();
+
+      const filtered = rows.filter(r => {
+        const matchG = gFilter === "ALL" || r.groupKey === gFilter;
+        const matchQ = !q || `${r.empId} ${r.name} ${r.brand} ${r.spv}`.toLowerCase().includes(q);
+        return matchG && matchQ;
+      });
+
+      const totalSales = filtered.reduce((s, r) => s + r.total, 0);
+      const totalTarget = filtered.reduce((s, r) => s + r.target, 0);
+      const totalTargetMtd = filtered.reduce((s, r) => s + r.targetMtd, 0);
+      const achMtdOverall = totalTargetMtd > 0 ? (totalSales / totalTargetMtd) * 100 : 0;
+
+      document.getElementById("divMtdSummaryCards").innerHTML = `
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold uppercase text-slate-400">Periode MTD</div>
+          <div class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">${activePrefix}</div>
+          <div class="text-[11px] text-slate-500 mt-1 tabular-nums">Prorate: ${(factor * 100).toFixed(1)}% (s/d ${escapeHtml(state.activeDate)})</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold uppercase text-slate-400">Total Sales MTD</div>
+          <div class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">${formatIDR(totalSales)}</div>
+          <div class="text-[11px] text-slate-500 mt-1 tabular-nums">Target Full: ${formatIDR(totalTarget)}</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold uppercase text-slate-400">Achievement MTD</div>
+          <div class="text-lg font-extrabold mt-1 tabular-nums" style="color:${getStatusColor(achMtdOverall)}">${formatPct(achMtdOverall)}</div>
+          <div class="text-[11px] text-slate-500 mt-1 tabular-nums">Target MTD: ${formatIDR(totalTargetMtd)}</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold uppercase text-slate-400">SP Tercatat MTD</div>
+          <div class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">${filtered.length} SP</div>
+          <div class="text-[11px] text-slate-500 mt-1 tabular-nums">Diamond: ${filtered.filter(r => r.category === "Diamond").length}</div>
+        </div>
+      `;
+
+      const groupsOrder = ["1", "2", "3", "4", "KASIR", "SA", "MAGANG", "LAINNYA"];
+      const groupRows = groupsOrder.map(gk => {
+        const items = filtered.filter(r => r.groupKey === gk);
+        if (!items.length) return null;
+        const sales = items.reduce((s, r) => s + r.total, 0);
+        const target = items.reduce((s, r) => s + r.target, 0);
+        const targetMtd = items.reduce((s, r) => s + r.targetMtd, 0);
+        const achFull = target > 0 ? (sales / target) * 100 : 0;
+        const achMtd = targetMtd > 0 ? (sales / targetMtd) * 100 : 0;
+        const cD = items.filter(r => r.category === "Diamond").length;
+        const cG = items.filter(r => r.category === "Gold").length;
+        const cS = items.filter(r => r.category === "Silver").length;
+        const cSt = items.filter(r => r.category === "Stones").length;
+        const label = ["1", "2", "3", "4"].includes(gk) ? `DIV ${gk}` : gk;
+        return { gk, label, items, count: items.length, targetMtd, sales, achFull, achMtd, cD, cG, cS, cSt };
+      }).filter(Boolean);
+
+      document.getElementById("divMtdGroupCount").textContent = `${groupRows.length} grup`;
+      document.getElementById("divMtdGroupBody").innerHTML = groupRows.length ? groupRows.map(g => `
+        <tr class="row-hover">
+          <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(g.label)}</td>
+          <td class="py-2.5 px-3 text-center tabular-nums">${g.count}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums text-slate-500">${formatIDR(g.targetMtd)}</td>
+          <td class="py-2.5 px-3 text-right font-bold tabular-nums text-slate-900">${formatIDR(g.sales)}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums text-slate-600">${formatPct(g.achFull)}</td>
+          <td class="py-2.5 px-3 text-right font-extrabold tabular-nums" style="color:${getStatusColor(g.achMtd)}">${formatPct(g.achMtd)}</td>
+          <td class="py-2.5 px-3 text-center tabular-nums text-sky-700 font-semibold">${g.cD}</td>
+          <td class="py-2.5 px-3 text-center tabular-nums text-amber-700 font-semibold">${g.cG}</td>
+          <td class="py-2.5 px-3 text-center tabular-nums text-slate-600 font-semibold">${g.cS}</td>
+          <td class="py-2.5 px-3 text-center tabular-nums text-rose-700 font-semibold">${g.cSt}</td>
+        </tr>
+      `).join("") : `<tr><td colspan="10" class="py-6 text-center text-slate-400">Belum ada data MTD untuk filter ini.</td></tr>`;
+
+      const spvMap = new Map();
+      filtered.forEach(r => {
+        const spv = r.spv || "-";
+        const cur = spvMap.get(spv) || { spv, d: 0, g: 0, s: 0, st: 0, total: 0 };
+        if (r.category === "Diamond") cur.d++;
+        else if (r.category === "Gold") cur.g++;
+        else if (r.category === "Silver") cur.s++;
+        else cur.st++;
+        cur.total += r.total;
+        spvMap.set(spv, cur);
+      });
+      const spvList = [...spvMap.values()].sort((a, b) => b.total - a.total);
+      document.getElementById("divMtdSpvCount").textContent = `${spvList.length} SPV`;
+      document.getElementById("divMtdSpvBody").innerHTML = spvList.length ? spvList.map(s => {
+        const totC = Math.max(1, s.d + s.g + s.s + s.st);
+        return `
+          <tr class="row-hover">
+            <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.spv)}</td>
+            <td class="py-2.5 px-3 text-center tabular-nums">${s.d}</td>
+            <td class="py-2.5 px-3 text-center tabular-nums">${s.g}</td>
+            <td class="py-2.5 px-3 text-center tabular-nums">${s.s}</td>
+            <td class="py-2.5 px-3 text-center tabular-nums">${s.st}</td>
+            <td class="py-2.5 px-3 text-right font-bold tabular-nums">${formatIDR(s.total)}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums">${((s.d / totC) * 100).toFixed(0)}%</td>
+            <td class="py-2.5 px-3 text-right tabular-nums">${((s.g / totC) * 100).toFixed(0)}%</td>
+            <td class="py-2.5 px-3 text-right tabular-nums">${((s.s / totC) * 100).toFixed(0)}%</td>
+            <td class="py-2.5 px-3 text-right tabular-nums">${((s.st / totC) * 100).toFixed(0)}%</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="10" class="py-6 text-center text-slate-400">Belum ada rekap SPV MTD.</td></tr>`;
+
+      // Render separate tables per Divisi / Kelompok inside divMtdDetailBody container
+      const detailBody = document.getElementById("divMtdDetailBody");
+      const detailTable = detailBody?.closest("table");
+      const detailSection = detailTable?.parentElement;
+      document.getElementById("divMtdDetailCount").textContent = `${filtered.length} SP`;
+
+      let tablesContainer = document.getElementById("divMtdPerGroupTables");
+      if (!tablesContainer && detailSection) {
+        tablesContainer = document.createElement("div");
+        tablesContainer.id = "divMtdPerGroupTables";
+        tablesContainer.className = "space-y-4 p-3";
+        detailTable.classList.add("hidden");
+        detailSection.appendChild(tablesContainer);
+      }
+
+      if (tablesContainer) {
+        if (!groupRows.length) {
+          tablesContainer.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">Tidak ada data SP MTD.</div>`;
+        } else {
+          tablesContainer.innerHTML = groupRows.map(g => {
+            const subSales = g.items.reduce((s, r) => s + r.total, 0);
+            const subTargetMtd = g.items.reduce((s, r) => s + r.targetMtd, 0);
+            const subRowsHtml = g.items.map((r, idx) => {
+              const badgeStyle = r.category === "Diamond"
+                ? "bg-sky-50 text-sky-700 border-sky-200"
+                : r.category === "Gold"
+                ? "bg-amber-50 text-amber-700 border-amber-200"
+                : r.category === "Silver"
+                ? "bg-slate-100 text-slate-700 border-slate-200"
+                : "bg-rose-50 text-rose-700 border-rose-200";
+              return `
+                <tr class="row-hover">
+                  <td class="py-2 px-3 text-center font-bold tabular-nums">${idx + 1}</td>
+                  <td class="py-2 px-2 text-center font-bold text-slate-700">${escapeHtml(g.label)}</td>
+                  <td class="py-2 px-3 font-mono text-slate-500">${escapeHtml(r.empId)}</td>
+                  <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(r.name)}</td>
+                  <td class="py-2 px-3 text-slate-600">${escapeHtml(r.brand)}</td>
+                  <td class="py-2 px-3 text-right tabular-nums">${formatNum(r.target)}</td>
+                  <td class="py-2 px-3 text-right tabular-nums">${formatPct(r.achFull)}</td>
+                  <td class="py-2 px-3 text-center"><span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyle}">${r.category}</span></td>
+                  <td class="py-2 px-3 text-right font-extrabold tabular-nums" style="color:${getStatusColor(r.achMtd)}">${formatPct(r.achMtd)}</td>
+                  <td class="py-2 px-3 text-right font-extrabold tabular-nums">${formatNum(r.total)}</td>
+                  <td class="py-2 px-3 text-slate-700">${escapeHtml(r.spv)}</td>
+                </tr>
+              `;
+            }).join("");
+
+            return `
+              <div class="border border-slate-200 rounded-xl overflow-hidden">
+                <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-blue-600 text-white">${escapeHtml(g.label)}</span>
+                    <span class="text-xs font-bold text-slate-800">${g.count} SP</span>
+                  </div>
+                  <div class="text-xs font-semibold text-slate-600 tabular-nums">
+                    Target MTD: ${formatIDR(subTargetMtd)} &bull; Sales MTD: <strong class="text-slate-900">${formatIDR(subSales)}</strong> &bull; Ach MTD: <strong style="color:${getStatusColor(g.achMtd)}">${formatPct(g.achMtd)}</strong>
+                  </div>
+                </div>
+                <div class="overflow-x-auto scrollbar-thin">
+                  <table class="w-full text-left border-collapse min-w-[960px]">
+                    <thead>
+                      <tr class="border-b border-slate-200 bg-white text-slate-500 text-[11px] font-bold uppercase">
+                        <th class="py-2 px-3 w-14 text-center">Rank</th>
+                        <th class="py-2 px-2 w-20 text-center">DIV</th>
+                        <th class="py-2 px-3 w-28">Employee ID</th>
+                        <th class="py-2 px-3">Employee Name</th>
+                        <th class="py-2 px-3">Job Title Name</th>
+                        <th class="py-2 px-3 text-right">Target</th>
+                        <th class="py-2 px-3 text-right">Ach Full Month</th>
+                        <th class="py-2 px-3 text-center">Kategori</th>
+                        <th class="py-2 px-3 text-right">Ach MTD</th>
+                        <th class="py-2 px-3 text-right">Total MTD</th>
+                        <th class="py-2 px-3">SPV</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-xs">${subRowsHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
     }
 
     function renderDivisiTab(ranked) {
@@ -1321,7 +1718,7 @@
     document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => {
       activeTab = btn.dataset.tab;
       document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
-      ["rank", "divisi", "summary", "database", "settings"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== activeTab));
+      ["rank", "divisi", "divmtd", "summary", "database", "settings"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== activeTab));
       if (activeTab === "settings") {
         document.getElementById("setStoreTitle").value = state.settings.storeTitle;
         document.getElementById("setStoreCode").value = state.settings.storeCode;
