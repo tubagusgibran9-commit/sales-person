@@ -3108,6 +3108,9 @@
     window.addEventListener("unhandledrejection", (ev) => {
       console.error("Promise rejection:", ev.reason);
     });
+    let barcodeSelectedKey = "";
+    let barcodeStream = null;
+    let barcodeScanTimer = null;
     renderAll();
     try { subscribeFirestore(); } catch (e) { console.warn("Firestore init warning:", e); }
 
@@ -3213,9 +3216,6 @@
       }
     });
 
-    let barcodeSelectedKey = "";
-    let barcodeStream = null;
-    let barcodeScanTimer = null;
 
     function formatShortDateLabel(isoDate) {
       const [y, m, d] = String(isoDate).split("-").map(Number);
