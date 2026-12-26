@@ -2,7 +2,14 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14213d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MDS 312" />
+  <link id="mdsManifestLink" rel="manifest" />
+
   <link rel="icon" href="data:," />
   <title>Report Sales Person & UPT 2026 — MDS 312 (v3.5.3.6)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
@@ -327,17 +334,17 @@
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
               Input Sales
             </button>
-            <button id="btnOpenImportJson" type="button"
+            <button id="btnOpenImportJson" data-role="admin" type="button"
               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-600 text-white hover:bg-amber-700 transition cursor-pointer">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               Import JSON Master
             </button>
-            <button id="btnOpenNewEmployee" type="button"
+            <button id="btnOpenNewEmployee" data-role="admin" type="button"
               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
               Input Karyawan
             </button>
-            <button id="btnOpenImport" type="button"
+            <button id="btnOpenImport" data-role="admin" type="button"
               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
               <svg class="w-4 h-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
               Import / Paste Sheet
@@ -370,11 +377,11 @@
           <button type="button" data-tab="divisi" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Performance By Divisi</button>
           <button type="button" data-tab="divmtd" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Performance By Div MTD</button>
           <button type="button" data-tab="summtd" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">SUM MTD BY SPV</button>
-          <button type="button" data-tab="plan" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Plan By Day</button>
+          <button type="button" data-tab="plan" data-role="admin" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Plan By Day</button>
           <button type="button" data-tab="summary" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Summary &amp; Sales UPT</button>
-          <button type="button" data-tab="database" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Database &amp; Target</button>
+          <button type="button" data-tab="database" data-role="admin" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Database &amp; Target</button>
           <button type="button" data-tab="barcode" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Scan Barcode</button>
-          <button type="button" data-tab="settings" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Pengaturan</button>
+          <button type="button" data-tab="settings" data-role="admin" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Pengaturan</button>
         </nav>
       </div>
     </header>
@@ -712,7 +719,7 @@
     </main>
 
     <!-- TAB 2C: Plan By Day -->
-    <main id="tab-plan" class="hidden space-y-4">
+    <main id="tab-plan" data-role="admin" class="hidden space-y-4">
       <section class="clean-card p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Plan Target By Day (Sheet Style)</h2>
@@ -782,7 +789,7 @@
     </main>
 
     <!-- TAB 4: Database -->
-    <main id="tab-database" class="hidden space-y-4">
+    <main id="tab-database" data-role="admin" class="hidden space-y-4">
       <section class="clean-card p-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
           <div>
@@ -918,7 +925,7 @@
     </main>
 
     <!-- TAB 5: Settings -->
-    <main id="tab-settings" class="hidden space-y-4">
+    <main id="tab-settings" data-role="admin" class="hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <section class="clean-card p-4 space-y-3 text-xs">
           <h2 class="text-sm font-bold text-slate-900">Identitas Toko &amp; Laporan</h2>
@@ -3932,6 +3939,139 @@
   });
 
   applySession();
+})();
+</script>
+
+
+<script>
+(function () {
+  try {
+    const svgIcon = encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="38" fill="#14213d"/><rect x="0" y="0" width="192" height="24" rx="12" fill="#c8102e"/><text x="96" y="118" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="54" font-weight="800">312</text></svg>'
+    );
+    const manifest = {
+      name: "Report Sales Person & UPT 2026 — MDS 312",
+      short_name: "MDS 312",
+      start_url: "./",
+      scope: "./",
+      display: "standalone",
+      background_color: "#f2f4f7",
+      theme_color: "#14213d",
+      icons: [
+        { src: "data:image/svg+xml," + svgIcon, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+        { src: "data:image/svg+xml," + svgIcon, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const manifestUrl = URL.createObjectURL(blob);
+    const link = document.getElementById("mdsManifestLink");
+    if (link) link.href = manifestUrl;
+
+    const appleIcon = document.createElement("link");
+    appleIcon.rel = "apple-touch-icon";
+    appleIcon.href = "data:image/svg+xml," + svgIcon;
+    document.head.appendChild(appleIcon);
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      const swCode = `
+        const CACHE_NAME = "mds312-pwa-v1";
+        self.addEventListener("install", (e) => {
+          self.skipWaiting();
+          e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(["./"]).catch(() => {})));
+        });
+        self.addEventListener("activate", (e) => {
+          e.waitUntil(
+            caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+          );
+          self.clients.claim();
+        });
+        self.addEventListener("fetch", (e) => {
+          if (e.request.method !== "GET") return;
+          const url = new URL(e.request.url);
+          if (url.origin !== self.location.origin) return;
+          e.respondWith(
+            fetch(e.request).then((res) => {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+              return res;
+            }).catch(() => caches.match(e.request).then((cached) => cached || caches.match("./")))
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl, { scope: "./" }).catch(() => {});
+    }
+  } catch (err) {
+    console.warn("PWA init skipped:", err);
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  const ADMIN_TABS = new Set(["database", "plan", "settings"]);
+  const SESSION_KEY = "mds312_session_v1";
+
+  function isAdminSession() {
+    try {
+      const s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      return Boolean(s && (s.mode === "admin" || s.role === "admin"));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function applyAdminGuard() {
+    const admin = isAdminSession();
+    document.querySelectorAll('[data-role="admin"]').forEach((el) => {
+      el.hidden = !admin;
+      el.classList.toggle("hidden", !admin && el.tagName === "BUTTON");
+      if ("disabled" in el && el.tagName === "BUTTON") el.disabled = !admin;
+    });
+
+    const activeBtn = document.querySelector('nav [data-tab].active');
+    const activeTabName = activeBtn ? activeBtn.dataset.tab : "rank";
+    if (ADMIN_TABS.has(activeTabName) && !admin) {
+      const rankBtn = document.querySelector('nav [data-tab="rank"]');
+      if (rankBtn) rankBtn.click();
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const tabBtn = e.target.closest("nav [data-tab]");
+    if (tabBtn && ADMIN_TABS.has(tabBtn.dataset.tab) && !isAdminSession()) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById("mdsBtnLoginAdm")?.click();
+      return;
+    }
+    const adminAction = e.target.closest('[data-role="admin"]');
+    if (adminAction && adminAction.tagName === "BUTTON" && !isAdminSession()) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById("mdsBtnLoginAdm")?.click();
+    }
+  }, true);
+
+  const origSetItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function (k, v) {
+    origSetItem(k, v);
+    if (k === SESSION_KEY) setTimeout(applyAdminGuard, 0);
+  };
+  const origRemoveItem = localStorage.removeItem.bind(localStorage);
+  localStorage.removeItem = function (k) {
+    origRemoveItem(k);
+    if (k === SESSION_KEY) setTimeout(applyAdminGuard, 0);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyAdminGuard);
+  } else {
+    applyAdminGuard();
+  }
+  setTimeout(applyAdminGuard, 400);
 })();
 </script>
 
