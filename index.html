@@ -139,6 +139,67 @@
       @page { size: landscape; margin: 10mm; }
     }
   </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root{--navy:#14213d;--red:#c8102e;--line:#dde2ea;--accent:#c8102e}
+    html,body{background:#f2f4f7;font-family:"Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif}
+    :where(svg){max-width:112px;max-height:112px}
+    #app .clean-card{border-radius:14px;border-color:var(--line);box-shadow:0 2px 10px -6px rgba(20,33,61,.18)}
+    #app>header{border-top:6px solid var(--red);background:linear-gradient(105deg,#fff 60%,#fdecef)}
+    #app #storeTitleDisplay{color:var(--navy);letter-spacing:-.02em}
+    #app .tab-btn.active{background:var(--navy);color:#fff}
+    #app .tab-btn.active::after{background:var(--red)}
+    #app #kpiStrip>div:first-child{background:var(--navy);border-color:var(--navy)}
+    #app #kpiStrip>div:first-child *{color:#fff}
+    #app .table-wrap thead th,#app table thead th{background:var(--navy);color:#fff}
+    #app tbody tr:nth-child(even){background:#f8f9fb}
+    #app tbody tr.row-hover:hover{background:#fdecef}
+    #app button{transition:filter .12s}
+    #app button:hover{filter:brightness(.96)}
+    #app input:not([type=checkbox]),#app select{border:1px solid var(--line);border-radius:9px;min-height:34px;padding-inline:10px;background-color:#fff}
+    :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+    @media print{#app table thead th{background:#fff;color:#000}#app #kpiStrip>div:first-child,#app #kpiStrip>div:first-child *{background:#fff;color:#000}}
+  </style>
+<style>
+@media screen and (min-width:1024px){
+ #app{max-width:1500px;padding-left:264px}
+ #app header nav{position:fixed;left:0;top:0;bottom:0;width:240px;z-index:30;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:24px 14px;margin:0;background:#14213d;border:0;overflow-y:auto;white-space:normal}
+ #app header nav .tab-btn{text-align:left;padding:12px 14px;border-radius:10px;color:#cbd5e1}
+ #app header nav .tab-btn:hover{background:#22335c}
+ #app header nav .tab-btn.active{background:#c8102e;color:#fff}
+ #app header nav .tab-btn::after{display:none}
+}
+@media screen and (max-width:1023px){
+ #app{padding-bottom:90px}
+ #app header nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dde2ea}
+ #app header nav .tab-btn{flex:none;min-height:46px;padding:0 16px;font-size:13px;border-radius:12px}
+ #app header nav .tab-btn::after{display:none}
+ #app button{min-height:40px}
+ #app input:not([type=checkbox]),#app select{min-height:44px;font-size:16px}
+ #app .table-wrap,#app .overflow-x-auto{-webkit-overflow-scrolling:touch}
+}
+#themeToggle{position:fixed;right:14px;bottom:88px;z-index:35;padding:11px 16px;border-radius:99px;border:1px solid #64748b;background:#14213d;color:#fff;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+@media screen and (min-width:1024px){#themeToggle{bottom:18px}}
+@media print{#themeToggle{display:none}}
+@media screen{
+ html.dark{color-scheme:dark}
+ html.dark,html.dark body{background:#0f1626;color:#e5e9f2}
+ html.dark :is(.clean-card,.tier-card,.bg-white,#app>header){background:#19233a!important;border-color:#2c3953!important}
+ html.dark [class*="bg-slate-50"],html.dark [class*="bg-slate-100"],html.dark [class*="bg-blue-50"]{background:#222e49!important;border-color:#33415f!important}
+ html.dark [class*="text-slate-"],html.dark #storeTitleDisplay{color:#dbe3f0!important}
+ html.dark [class*="border-slate-"]{border-color:#2c3953!important}
+ html.dark #app tbody tr:nth-child(even){background:#1d2842}
+ html.dark #app tbody tr:hover{background:#2a3757}
+ html.dark #app input:not([type=checkbox]),html.dark #app select,html.dark textarea,html.dark input,html.dark select{background:#111a2e!important;color:#e5e9f2;border-color:#33415f}
+ html.dark #app header nav{background:#111a2e;border-color:#2c3953}
+ html.dark #app #kpiStrip>div:first-child{background:#26407a!important}
+}
+</style>
+<style>
+@media screen and (min-width:1024px){
+ #app header nav::before{content:"MDS 312";color:#fff;font-weight:800;text-align:center;padding:0 0 18px;border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:8px}
+}
+</style>
 </head>
 <body class="antialiased">
   <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
@@ -222,9 +283,11 @@
           <button type="button" data-tab="rank" class="tab-btn active px-2 py-1 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Performance By Rank By Day</button>
           <button type="button" data-tab="divisi" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Performance By Divisi</button>
           <button type="button" data-tab="divmtd" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Performance By Div MTD</button>
+          <button type="button" data-tab="summtd" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">SUM MTD BY SPV</button>
           <button type="button" data-tab="plan" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Plan By Day</button>
           <button type="button" data-tab="summary" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Summary &amp; Sales UPT</button>
           <button type="button" data-tab="database" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Database &amp; Target</button>
+          <button type="button" data-tab="barcode" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Scan Barcode</button>
           <button type="button" data-tab="settings" class="tab-btn px-2 py-1 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Pengaturan</button>
         </nav>
       </div>
@@ -375,7 +438,7 @@
           <button type="button" data-divmtd-pill="ALL" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">Semua</button>
           <button type="button" data-divmtd-pill="1" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">DIV 1</button>
           <button type="button" data-divmtd-pill="2" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">DIV 2</button>
-          <button type="button" data-divmtd-pill="3" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">DIV 3</option>
+          <button type="button" data-divmtd-pill="3" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">DIV 3</button>
           <button type="button" data-divmtd-pill="4" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">DIV 4</button>
           <button type="button" data-divmtd-pill="KASIR" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">KASIR</button>
           <button type="button" data-divmtd-pill="SA" class="divmtd-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">SA</button>
@@ -442,6 +505,123 @@
             </table>
           </div>
         </div>
+      </section>
+    </main>
+
+    <!-- TAB 2B-2: SUM MTD BY SPV -->
+    <main id="tab-summtd" class="hidden space-y-4">
+      <section class="clean-card p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">SUM MTD BY SPV — Summary MTD</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Rekap Diamond, Gold, Silver, Stones per SPV (jumlah &amp; %), grafik proporsi, Top/Bottom 3 per Divisi, dan rata-rata sales/person.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button id="btnExportSumMtdCsv" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 cursor-pointer">Export CSV</button>
+        </div>
+      </section>
+
+      <section class="clean-card overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">1. Total Diamond, Gold, Silver, Stones Tiap SPV</h3>
+          <span id="sumMtdSpvCount" class="text-xs font-semibold text-slate-500 tabular-nums">0 SPV</span>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse min-w-[640px] text-xs">
+            <thead>
+              <tr class="bg-slate-700 text-white font-bold">
+                <th class="py-2 px-3 border-r border-slate-600">SPV</th>
+                <th class="py-2 px-3 text-center border-r border-slate-600">Diamond</th>
+                <th class="py-2 px-3 text-center border-r border-slate-600">Gold</th>
+                <th class="py-2 px-3 text-center border-r border-slate-600">Silver</th>
+                <th class="py-2 px-3 text-center border-r border-slate-600">Stones</th>
+                <th class="py-2 px-3 text-center">Total</th>
+              </tr>
+            </thead>
+            <tbody id="sumMtdCountBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="clean-card overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100">
+          <h3 class="text-sm font-bold text-slate-900">Persentase Tier Tiap SPV (%)</h3>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse min-w-[640px] text-xs">
+            <thead>
+              <tr class="bg-slate-600 text-white font-bold">
+                <th class="py-2 px-3 border-r border-slate-500">SPV</th>
+                <th class="py-2 px-3 text-center border-r border-slate-500">Diamond (%)</th>
+                <th class="py-2 px-3 text-center border-r border-slate-500">Gold (%)</th>
+                <th class="py-2 px-3 text-center border-r border-slate-500">Silver (%)</th>
+                <th class="py-2 px-3 text-center border-r border-slate-500">Stones (%)</th>
+                <th class="py-2 px-3 text-center">Total</th>
+              </tr>
+            </thead>
+            <tbody id="sumMtdPctBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="clean-card p-4">
+        <h3 class="text-sm font-bold text-slate-900 mb-3">Grafik Proporsi Tier per SPV</h3>
+        <div id="sumMtdPieGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <section class="clean-card overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100">
+          <h3 class="text-sm font-bold text-slate-900">2. Top 3 &amp; Bottom 3 Tiap Divisi</h3>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse min-w-[780px] text-xs">
+            <thead>
+              <tr class="bg-blue-700 text-white font-bold">
+                <th class="py-2 px-2 w-24 border-r border-blue-600">Top 3</th>
+                <th class="py-2 px-2 border-r border-blue-600">Div 1</th>
+                <th class="py-2 px-2 border-r border-blue-600">Div 2</th>
+                <th class="py-2 px-2 border-r border-blue-600">Div 3</th>
+                <th class="py-2 px-2 border-r border-blue-600">Div 4</th>
+                <th class="py-2 px-2">SA</th>
+              </tr>
+            </thead>
+            <tbody id="sumMtdTop3Body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin border-t border-slate-200">
+          <table class="w-full text-left border-collapse min-w-[780px] text-xs">
+            <thead>
+              <tr class="bg-orange-600 text-white font-bold">
+                <th class="py-2 px-2 w-24 border-r border-orange-500">Bottom 3</th>
+                <th class="py-2 px-2 border-r border-orange-500">Div 1</th>
+                <th class="py-2 px-2 border-r border-orange-500">Div 2</th>
+                <th class="py-2 px-2 border-r border-orange-500">Div 3</th>
+                <th class="py-2 px-2 border-r border-orange-500">Div 4</th>
+                <th class="py-2 px-2">SA</th>
+              </tr>
+            </thead>
+            <tbody id="sumMtdBottom3Body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="clean-card p-4 space-y-4">
+        <h3 class="text-sm font-bold text-slate-900">Rata-rata Sales Person Per Divisi</h3>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse min-w-[700px] text-xs">
+            <thead>
+              <tr class="bg-amber-400 text-slate-950 font-bold">
+                <th class="py-2 px-3 border-r border-amber-500">Metrik</th>
+                <th class="py-2 px-3 text-right border-r border-amber-500">Div 1</th>
+                <th class="py-2 px-3 text-right border-r border-amber-500">Div 2</th>
+                <th class="py-2 px-3 text-right border-r border-amber-500">Div 3</th>
+                <th class="py-2 px-3 text-right border-r border-amber-500">Div 4</th>
+                <th class="py-2 px-3 text-right">SA</th>
+              </tr>
+            </thead>
+            <tbody id="sumMtdAvgBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+        <div id="sumMtdAvgChart" class="grid grid-cols-5 gap-3 items-end h-44 pt-6 border-t border-slate-100"></div>
       </section>
     </main>
 
@@ -546,6 +726,107 @@
             </thead>
             <tbody id="dbTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
           </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB: Scan Barcode (Report By Person Style) -->
+    <main id="tab-barcode" class="hidden space-y-4">
+      <section class="clean-card p-5 sm:p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Kolom Kiri: Form Pencarian & Profil -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="border-b border-slate-200 pb-3">
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Report By Person MDS 312</h2>
+              <p id="barcodeStoreSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">MDS 312 Matahari Department Store</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center text-xs sm:text-sm">
+              <label for="barcodeMonthInput" class="sm:col-span-4 font-semibold text-slate-700">Pilih Bulan :</label>
+              <div class="sm:col-span-8">
+                <input id="barcodeMonthInput" type="month" value="2026-12"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center text-xs sm:text-sm">
+              <label for="barcodeSearchInput" class="sm:col-span-4 font-semibold text-slate-700">Silahkan Scan / Ketik Barcode :</label>
+              <div class="sm:col-span-8 flex items-center gap-1.5">
+                <input id="barcodeSearchInput" list="barcodeEmployeeDatalist" type="text"
+                  placeholder="Scan Barcode / NIK / Nama"
+                  class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 font-medium" />
+                <button id="btnBarcodeSearch" type="button"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#b91c1c] text-white hover:bg-[#991b1b] cursor-pointer shrink-0">Cari</button>
+                <button id="btnBarcodeClear" type="button" title="Bersihkan"
+                  class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 cursor-pointer shrink-0">✕</button>
+              </div>
+              <datalist id="barcodeEmployeeDatalist"></datalist>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <button id="btnToggleCameraScan" type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#14213d] text-white hover:bg-[#22335c] cursor-pointer">
+                <span>📷 Scan Kamera</span>
+              </button>
+              <span id="barcodeStatusText" class="text-[11px] text-slate-500">Arahkan scanner barcode atau ketik NIK / Nama karyawan lalu tekan Cari.</span>
+            </div>
+
+            <div id="barcodeCameraBox" class="hidden border border-slate-200 rounded-xl p-3 bg-slate-900 text-white space-y-2 no-print">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">Kamera Barcode Scanner</span>
+                <button id="btnStopCameraScan" type="button" class="px-2 py-1 rounded bg-rose-600 text-white text-[11px] font-bold cursor-pointer">Tutup</button>
+              </div>
+              <video id="barcodeVideo" class="w-full max-h-56 rounded-lg bg-black object-cover" playsinline muted></video>
+              <div id="barcodeCameraHint" class="text-[11px] text-slate-300">Menyiapkan kamera...</div>
+            </div>
+
+            <!-- Profil & Ringkasan -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 pt-2">
+              <div class="sm:col-span-4">
+                <div id="barcodeAvatarBox" class="w-full aspect-square rounded-xl border border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-center p-2 select-none">
+                  <span id="barcodeAvatarInitials" class="text-2xl font-extrabold text-[#14213d]">AI</span>
+                  <span class="text-[10px] font-semibold text-slate-400 mt-1">Foto AI</span>
+                </div>
+              </div>
+              <div class="sm:col-span-8 space-y-1.5 text-xs sm:text-sm">
+                <div class="grid grid-cols-12 gap-1"><span class="col-span-4 text-slate-500 font-medium">Nama</span><span class="col-span-1 text-slate-400">:</span><strong id="bpName" class="col-span-7 text-slate-900">-</strong></div>
+                <div class="grid grid-cols-12 gap-1"><span class="col-span-4 text-slate-500 font-medium">NIK / DIV</span><span class="col-span-1 text-slate-400">:</span><span id="bpMeta" class="col-span-7 font-mono text-slate-700">-</span></div>
+                <div class="grid grid-cols-12 gap-1"><span class="col-span-4 text-slate-500 font-medium">Brand</span><span class="col-span-1 text-slate-400">:</span><span id="bpBrand" class="col-span-7 font-semibold text-slate-800">-</span></div>
+                <div class="grid grid-cols-12 gap-1"><span class="col-span-4 text-slate-500 font-medium">Target</span><span class="col-span-1 text-slate-400">:</span><span id="bpTarget" class="col-span-7 font-bold tabular-nums text-slate-900">-</span></div>
+                <div class="grid grid-cols-12 gap-1"><span class="col-span-4 text-slate-500 font-medium">Sales</span><span class="col-span-1 text-slate-400">:</span><span id="bpSales" class="col-span-7 font-extrabold tabular-nums text-emerald-700">-</span></div>
+                <div class="grid grid-cols-12 gap-1"><span class="col-span-4 text-slate-500 font-medium">Qty</span><span class="col-span-1 text-slate-400">:</span><span id="bpQty" class="col-span-7 font-bold tabular-nums text-slate-900">-</span></div>
+                <div class="grid grid-cols-12 gap-1"><span class="col-span-4 text-slate-500 font-medium">Ach</span><span class="col-span-1 text-slate-400">:</span><span id="bpAch" class="col-span-7 font-extrabold tabular-nums text-[#b91c1c]">-</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Tabel Harian 1-15 & 16-31 -->
+          <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="overflow-x-auto scrollbar-thin border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="bg-[#b91c1c] text-white font-bold">
+                    <th class="py-2 px-2.5">Tanggal</th>
+                    <th class="py-2 px-2.5 text-right">Sales</th>
+                    <th class="py-2 px-2.5 text-right">Qty</th>
+                  </tr>
+                </thead>
+                <tbody id="barcodeDaysLeftBody" class="divide-y divide-slate-100 tabular-nums"></tbody>
+              </table>
+            </div>
+            <div class="overflow-x-auto scrollbar-thin border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="bg-[#b91c1c] text-white font-bold">
+                    <th class="py-2 px-2.5">Tanggal</th>
+                    <th class="py-2 px-2.5 text-right">Sales</th>
+                    <th class="py-2 px-2.5 text-right">Qty</th>
+                  </tr>
+                </thead>
+                <tbody id="barcodeDaysRightBody" class="divide-y divide-slate-100 tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -1007,6 +1288,7 @@
           total: Number(record.total) || 0,
           qty: Number(record.qty) || 0,
           struk: Number(record.struk) || 0,
+          discount: Number(record.discount) || 0,
           channel: String(record.channel || "MALL").toUpperCase(),
           sourceFile: String(record.sourceFile || ""),
           sample: Boolean(record.sample),
@@ -1022,6 +1304,7 @@
     }
 
     async function deleteRecordFromFirestore(id) {
+      if (!confirm("Hapus data ini? Tindakan ini tidak bisa dibatalkan.")) return false;
       const dateKey = state.activeDate;
       state.recordsByDate[dateKey] = (state.recordsByDate[dateKey] || []).filter(r => r.id !== id);
       saveCache();
@@ -1029,9 +1312,11 @@
       try {
         await deleteDoc(doc(recordsColRef, id));
         setSyncStatus("Firestore tersinkron", "ok");
+        return true;
       } catch (err) {
         console.error(err);
         toast("Gagal menghapus di Firestore", "error");
+        return false;
       }
     }
 
@@ -1044,7 +1329,11 @@
           if (op.type === "delete") batch.delete(ref);
           else batch.set(ref, { ...op.data, updatedAt: serverTimestamp() }, { merge: true });
         });
-        await batch.commit();
+        await batch.commit().catch(err => {
+          setSyncStatus("Gagal sync Firestore", "err");
+          toast("Gagal menyimpan ke Firestore", "error");
+          throw err;
+        });
       }
     }
 
@@ -1056,7 +1345,7 @@
           state.settings = {
             ...DEFAULT_SETTINGS,
             ...d,
-            dailyTargetMode: prevMode === "daytype" && d.dailyTargetMode === "weighted" ? "daytype" : (d.dailyTargetMode || prevMode || "daytype"),
+            dailyTargetMode: d.dailyTargetMode || prevMode || "daytype",
             weekdayTarget: Number(d.weekdayTarget) || Number(state.settings.weekdayTarget) || 1000000,
             weekendTarget: Number(d.weekendTarget) || Number(state.settings.weekendTarget) || 1500000,
             thresholds: { ...DEFAULT_SETTINGS.thresholds, ...(d.thresholds || {}) }
@@ -1074,11 +1363,12 @@
         const grouped = {};
         snap.forEach((docSnap) => {
           const d = docSnap.data();
-          const dt = d.date || state.activeDate;
+          const dt = /^\d{4}-\d{2}-\d{2}$/.test(d.date) ? d.date : state.activeDate;
           grouped[dt] = grouped[dt] || [];
-          grouped[dt].push({ id: docSnap.id, ...d, date: dt });
+          grouped[dt].push({ ...d, id: docSnap.id, div: Number(d.div) || 1, date: dt });
         });
-        if (Object.keys(grouped).length > 0) {
+        const hasLocalRecords = Object.keys(state.recordsByDate || {}).length > 0;
+        if (Object.keys(grouped).length > 0 || (!snap.metadata.fromCache && !hasLocalRecords)) {
           state.recordsByDate = grouped;
           saveCache();
           renderAll();
@@ -1104,11 +1394,33 @@
             });
           }
         });
-        state.masterEmployees = list;
-        saveCache();
-        renderAll();
+        if (list.length > 0 || !snap.metadata.fromCache) {
+          state.masterEmployees = list;
+          saveCache();
+          renderAll();
+        }
       }, (err) => {
         console.warn("Master employee listener:", err);
+      });
+
+      onSnapshot(plansColRef, (snap) => {
+        const nextPlans = { ...(state.plansByMonth || {}) };
+        let changed = false;
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const monthKey = d?.month || docSnap.id;
+          if (monthKey && Array.isArray(d?.rows)) {
+            nextPlans[monthKey] = d.rows;
+            changed = true;
+          }
+        });
+        if (changed) {
+          state.plansByMonth = nextPlans;
+          saveCache();
+          renderAll();
+        }
+      }, (err) => {
+        console.warn("Plans listener:", err);
       });
     }
 
@@ -1407,8 +1719,7 @@
         document.getElementById("detailModal").classList.remove("hidden");
         document.getElementById("btnDetailDelete").onclick = async () => {
           document.getElementById("detailModal").classList.add("hidden");
-          await deleteRecordFromFirestore(rec.id);
-          toast("Data dihapus dari Firestore", "success");
+          if (await deleteRecordFromFirestore(rec.id)) toast("Data dihapus dari Firestore", "success");
         };
         document.getElementById("btnDetailEdit").onclick = () => {
           document.getElementById("detailModal").classList.add("hidden");
@@ -1418,7 +1729,7 @@
           document.getElementById("recDiv").value = String(rec.div || 1);
           document.getElementById("recName").value = rec.name;
           document.getElementById("recBrand").value = rec.brand;
-          document.getElementById("recTarget").value = rec.target;
+          document.getElementById("recTarget").value = rec.rawTarget;
           document.getElementById("recTaxMode").value = "net";
           document.getElementById("recTotal").value = rec.total;
           document.getElementById("recDiscount").value = rec.discount || 0;
@@ -1442,9 +1753,11 @@
 
       renderDivisiTab(ranked);
       renderDivMtdTab();
+      renderSumMtdTab();
       renderPlanTab();
       renderSummaryTab(ranked);
       renderDatabaseTab(ranked);
+      renderBarcodeTab();
     }
 
 
@@ -1541,11 +1854,12 @@
 
     function getMtdRecords() {
       const activePrefix = String(state.activeDate || "2026-12-23").slice(0, 7);
-      const masterMap = new Map(MASTER_DATABASE.map(m => [normEmpId(m.empId), m]));
+      const allMaster = getAllMasterEmployees();
+      const masterMap = new Map(allMaster.map(m => [normEmpId(m.empId), m]));
       const aggMap = new Map();
 
-      // Seed semua karyawan dari MASTER_DATABASE agar anak DIV 1 yang belum ada transaksi tetap tampil
-      MASTER_DATABASE.forEach(m => {
+      // Seed semua karyawan dari master (statis + custom Firestore) agar belum ada transaksi tetap tampil
+      allMaster.forEach(m => {
         const normId = normEmpId(m.empId);
         const key = normId !== "0" ? normId : String(m.name);
         if (aggMap.has(key)) return;
@@ -1607,7 +1921,8 @@
         const targetMtd = r.target * factor;
         const achFull = r.target > 0 ? (r.total / r.target) * 100 : 0;
         const achMtd = targetMtd > 0 ? (r.total / targetMtd) * 100 : 0;
-        const category = achMtd > 100 ? "Diamond" : achMtd >= 80 ? "Gold" : achMtd >= 50 ? "Silver" : "Stones";
+        const tier = getCategory(achMtd);
+        const category = tier === "Stone" ? "Stones" : tier;
         const groupKey = classifyGroup(r);
         return { ...r, targetMtd, achFull, achMtd, category, groupKey };
       }).sort((a, b) => (b.total - a.total) || a.name.localeCompare(b.name));
@@ -1666,7 +1981,7 @@
         const csv = ["Rank,DIV,Employee ID,Employee Name,Job Title Name,Target,Ach Full Month,Category,Ach MTD,Total,SPV",
           ...list.map((r, i) => `${i + 1},"DIV ${r.div}","${r.empId}","${r.name}","${r.brand}",${r.target},${r.achFull.toFixed(2)}%,${r.category},${r.achMtd.toFixed(2)}%,${r.total},"${r.spv}"`)
         ].join("\r\n");
-        downloadFile("\uFEFF" + csv, `div-mtd-${gFilter}-${state.activeDate}.csv`, "text/csv;charset=utf-8;");
+          downloadFile("\uFEFF" + csv, `div-mtd-${gFilter}-${state.activeDate}.csv`, "text/csv;charset=utf-8;");
       });
     }
 
@@ -1785,6 +2100,183 @@
           </tr>
         `;
       }).join("") : `<tr><td colspan="10" class="py-6 text-center text-slate-400">Belum ada rekap SPV MTD.</td></tr>`;
+    }
+
+    function renderSumMtdTab() {
+      const countBody = document.getElementById("sumMtdCountBody");
+      const pctBody = document.getElementById("sumMtdPctBody");
+      const pieGrid = document.getElementById("sumMtdPieGrid");
+      const top3Body = document.getElementById("sumMtdTop3Body");
+      const bot3Body = document.getElementById("sumMtdBottom3Body");
+      const avgBody = document.getElementById("sumMtdAvgBody");
+      const avgChart = document.getElementById("sumMtdAvgChart");
+      if (!countBody || !pctBody || !pieGrid) return;
+
+      const { rows } = getMtdRecords();
+      const nonSlot = rows.filter(r => !r.isSlot);
+
+      const spvOrder = ["SALMA", "TRI ENDANG N", "YUSRIAH", "SRI WULANDARI", "JERNI SANARIA", "EKO PUTRA SETIAWAN", "NURLINAWATI"];
+      const spvMap = new Map();
+      nonSlot.forEach(r => {
+        const spv = (r.spv && r.spv !== "-") ? r.spv : "TANPA SPV";
+        const cur = spvMap.get(spv) || { spv, d: 0, g: 0, s: 0, st: 0, total: 0 };
+        if (r.category === "Diamond") cur.d++;
+        else if (r.category === "Gold") cur.g++;
+        else if (r.category === "Silver") cur.s++;
+        else cur.st++;
+        cur.total++;
+        spvMap.set(spv, cur);
+      });
+
+      const spvList = [...spvMap.values()].sort((a, b) => {
+        const ia = spvOrder.indexOf(a.spv);
+        const ib = spvOrder.indexOf(b.spv);
+        if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+        return b.total - a.total;
+      });
+
+      const badgeCount = document.getElementById("sumMtdSpvCount");
+      if (badgeCount) badgeCount.textContent = `${spvList.length} SPV`;
+
+      countBody.innerHTML = spvList.length ? spvList.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-1.5 px-3 font-bold text-slate-900 border-r border-slate-100">${escapeHtml(s.spv)}</td>
+          <td class="py-1.5 px-3 text-center tabular-nums border-r border-slate-100">${s.d}</td>
+          <td class="py-1.5 px-3 text-center tabular-nums border-r border-slate-100">${s.g}</td>
+          <td class="py-1.5 px-3 text-center tabular-nums border-r border-slate-100">${s.s}</td>
+          <td class="py-1.5 px-3 text-center tabular-nums border-r border-slate-100">${s.st}</td>
+          <td class="py-1.5 px-3 text-center font-bold tabular-nums">${s.total}</td>
+        </tr>
+      `).join("") : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Belum ada data SPV.</td></tr>`;
+
+      pctBody.innerHTML = spvList.length ? spvList.map(s => {
+        const tot = Math.max(1, s.total);
+        const dp = Math.round((s.d / tot) * 100);
+        const gp = Math.round((s.g / tot) * 100);
+        const sp = Math.round((s.s / tot) * 100);
+        const stp = Math.round((s.st / tot) * 100);
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-1.5 px-3 font-bold text-slate-900 border-r border-slate-100">${escapeHtml(s.spv)}</td>
+            <td class="py-1.5 px-3 text-center tabular-nums border-r border-slate-100">${dp}%</td>
+            <td class="py-1.5 px-3 text-center tabular-nums border-r border-slate-100">${gp}%</td>
+            <td class="py-1.5 px-3 text-center tabular-nums border-r border-slate-100">${sp}%</td>
+            <td class="py-1.5 px-3 text-center tabular-nums border-r border-slate-100">${stp}%</td>
+            <td class="py-1.5 px-3 text-center font-bold tabular-nums">100%</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Belum ada data persentase.</td></tr>`;
+
+      const rPie = 34, cPie = 2 * Math.PI * rPie;
+      pieGrid.innerHTML = spvList.slice(0, 9).map(s => {
+        const tot = Math.max(1, s.total);
+        const segs = [
+          [s.d / tot, "#0284c7"],
+          [s.g / tot, "#f59e0b"],
+          [s.s / tot, "#94a3b8"],
+          [s.st / tot, "#57534e"]
+        ];
+        let off = 0;
+        const circles = segs.map(([frac, col]) => {
+          const dash = frac * cPie;
+          const el = `<circle cx="48" cy="48" r="${rPie}" fill="none" stroke="${col}" stroke-width="18" stroke-dasharray="${dash.toFixed(2)} ${(cPie - dash).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 48 48)" />`;
+          off += dash;
+          return el;
+        }).join("");
+        return `
+          <div class="border border-slate-200 rounded-xl p-3 flex items-center gap-3 bg-slate-50/60">
+            <svg class="w-24 h-24 shrink-0" viewBox="0 0 96 96">
+              <circle cx="48" cy="48" r="${rPie}" fill="none" stroke="#e2e8f0" stroke-width="18" />
+              ${circles}
+            </svg>
+            <div class="text-xs space-y-1 min-w-0">
+              <div class="font-extrabold text-slate-900 truncate">${escapeHtml(s.spv)}</div>
+              <div class="text-sky-700 font-semibold">Diamond: ${s.d} (${Math.round(s.d/tot*100)}%)</div>
+              <div class="text-amber-700 font-semibold">Gold: ${s.g} (${Math.round(s.g/tot*100)}%)</div>
+              <div class="text-slate-600 font-semibold">Silver: ${s.s} (${Math.round(s.s/tot*100)}%)</div>
+              <div class="text-stone-600 font-semibold">Stones: ${s.st} (${Math.round(s.st/tot*100)}%)</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const cols = ["1", "2", "3", "4", "SA"];
+      const colBuckets = Object.fromEntries(cols.map(c => [c, nonSlot.filter(r => r.groupKey === c).sort((a, b) => b.total - a.total)]));
+
+      if (top3Body) {
+        top3Body.innerHTML = [0, 1, 2].map(i => `
+          <tr>
+            <td class="py-1.5 px-2 font-bold text-center border-r border-slate-100">${i + 1}</td>
+            ${cols.map(c => {
+              const item = colBuckets[c]?.[i];
+              return `<td class="py-1.5 px-2 font-semibold text-slate-900 border-r border-slate-100">${item ? `${escapeHtml(item.name)} <span class="text-[10px] text-slate-500">(${formatNum(item.total)})</span>` : "—"}</td>`;
+            }).join("")}
+          </tr>
+        `).join("");
+      }
+
+      if (bot3Body) {
+        bot3Body.innerHTML = [0, 1, 2].map(i => `
+          <tr>
+            <td class="py-1.5 px-2 font-bold text-center border-r border-slate-100">${i + 1}</td>
+            ${cols.map(c => {
+              const arr = colBuckets[c] || [];
+              const item = arr.length > 0 ? arr[arr.length - 1 - i] : null;
+              return `<td class="py-1.5 px-2 text-slate-800 border-r border-slate-100">${item ? `${escapeHtml(item.name)} <span class="text-[10px] text-slate-500">(${formatNum(item.total)})</span>` : "—"}</td>`;
+            }).join("")}
+          </tr>
+        `).join("");
+      }
+
+      const stats = cols.map(c => {
+        const arr = colBuckets[c] || [];
+        const totalSales = arr.reduce((s, r) => s + r.total, 0);
+        const mp = arr.length;
+        const avg = mp ? totalSales / mp : 0;
+        return { key: c, label: c === "SA" ? "SA" : `Div ${c}`, totalSales, mp, avg };
+      });
+
+      if (avgBody) {
+        avgBody.innerHTML = `
+          <tr>
+            <td class="py-1.5 px-3 font-bold bg-amber-300/60 border-r border-slate-200">Total Sales</td>
+            ${stats.map(s => `<td class="py-1.5 px-3 text-right font-bold tabular-nums border-r border-slate-200">${formatNum(s.totalSales)}</td>`).join("")}
+          </tr>
+          <tr>
+            <td class="py-1.5 px-3 font-bold bg-amber-300/60 border-r border-slate-200">Total MP</td>
+            ${stats.map(s => `<td class="py-1.5 px-3 text-right tabular-nums border-r border-slate-200">${s.mp}</td>`).join("")}
+          </tr>
+          <tr>
+            <td class="py-1.5 px-3 font-bold bg-slate-100 border-r border-slate-200">Sales / person</td>
+            ${stats.map(s => `<td class="py-1.5 px-3 text-right font-extrabold text-slate-900 tabular-nums border-r border-slate-200">${formatNum(s.avg)}</td>`).join("")}
+          </tr>
+        `;
+      }
+
+      if (avgChart) {
+        const maxAvg = Math.max(1, ...stats.map(s => s.avg));
+        avgChart.innerHTML = stats.map(s => {
+          const hPct = Math.max(4, Math.round((s.avg / maxAvg) * 100));
+          return `
+            <div class="flex flex-col items-center justify-end h-full">
+              <div class="text-[11px] font-bold text-slate-800 tabular-nums mb-1">${formatNum(s.avg)}</div>
+              <div class="w-full max-w-[76px] rounded-t-lg bg-amber-400" style="height:${hPct}%"></div>
+              <div class="text-xs font-bold text-slate-700 mt-1.5">${s.label}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const expBtn = document.getElementById("btnExportSumMtdCsv");
+      if (expBtn && !expBtn.dataset.wired) {
+        expBtn.dataset.wired = "1";
+        expBtn.addEventListener("click", () => {
+          const csv = ["SPV,Diamond,Gold,Silver,Stones,Total",
+            ...spvList.map(s => `"${s.spv}",${s.d},${s.g},${s.s},${s.st},${s.total}`)
+          ].join("\r\n");
+          downloadFile("\uFEFF" + csv, `sum-mtd-by-spv-${state.activeDate}.csv`, "text/csv;charset=utf-8;");
+        });
+      }
     }
 
     function renderDivisiTab(ranked) {
@@ -1935,12 +2427,12 @@
 
     function renderDatabaseTab(ranked) {
       const q = document.getElementById("dbSearchInput").value.trim().toLowerCase();
-      const activeMap = new Map(ranked.map(r => [String(r.empId), r]));
+      const activeMap = new Map(ranked.map(r => [normEmpId(r.empId), r]));
       const merged = [];
       const seen = new Set();
 
       getAllMasterEmployees().forEach(m => {
-        const key = String(m.empId);
+        const key = normEmpId(m.empId);
         seen.add(key);
         const rec = activeMap.get(key);
         merged.push({
@@ -1961,14 +2453,14 @@
       });
 
       ranked.forEach(r => {
-        if (!seen.has(String(r.empId))) {
+        if (!seen.has(normEmpId(r.empId))) {
           merged.push({ ...r, spv: r.spv || "", hasRecord: true });
         }
       });
 
       const rows = merged.filter(r => !q || `${r.empId} ${r.name} ${r.brand} ${r.spv}`.toLowerCase().includes(q));
       document.getElementById("dbTableBody").innerHTML = rows.map(r => `
-        <tr class="row-hover" data-db-row="${r.id}" data-emp-id="${escapeHtml(r.empId)}">
+        <tr class="row-hover" data-db-row="${escapeHtml(r.id)}" data-emp-id="${escapeHtml(r.empId)}">
           <td class="py-1.5 px-3 font-bold">${r.div}</td>
           <td class="py-1.5 px-3 font-mono text-slate-500">${escapeHtml(r.empId)}</td>
           <td class="py-1.5 px-3 font-semibold">${escapeHtml(r.name)}</td>
@@ -1979,7 +2471,7 @@
           <td class="py-1.5 px-3"><input data-field="qty" type="number" value="${r.qty}" class="w-full text-right px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 tabular-nums" /></td>
           <td class="py-1.5 px-3"><input data-field="struk" type="number" value="${r.struk}" class="w-full text-right px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 tabular-nums" /></td>
           <td class="py-1.5 px-3 text-right tabular-nums">${r.upt.toFixed(2)}</td>
-          <td class="py-1.5 px-3 text-center"><button type="button" data-db-del="${r.id}" class="text-rose-600 font-bold cursor-pointer">✕</button></td>
+          <td class="py-1.5 px-3 text-center"><button type="button" data-db-del="${escapeHtml(r.id)}" class="text-rose-600 font-bold cursor-pointer">✕</button></td>
         </tr>
       `).join("");
 
@@ -2032,7 +2524,7 @@
       if (type === "template") return downloadFile("\uFEFFDIV,Employee ID,Employee Name,Job Title Name,Target By Day,Total,Qty,Struk\r\n", "template-sales.csv", "text/csv;charset=utf-8;");
       const csv = ["Rank,DIV,Employee ID,Employee Name,Brand,Target,Ach,Category,Total,Qty,Struk", ...ranked.map(r => `${r.rank},${r.div},"${r.empId}","${r.name}","${r.brand}",${r.target},${r.ach.toFixed(2)}%,${r.category},${r.total},${r.qty},${r.struk}`)].join("\r\n");
       if (type === "csv") downloadFile("\uFEFF" + csv, `report-${state.activeDate}.csv`, "text/csv;charset=utf-8;");
-      if (type === "xls") downloadFile("\uFEFF" + `<table border="1">${ranked.map(r => `<tr><td>${r.rank}</td><td>${r.div}</td><td>${r.empId}</td><td>${r.name}</td><td>${r.brand}</td><td>${r.target}</td><td>${r.total}</td></tr>`).join("")}</table>`, `report-${state.activeDate}.xls`, "application/vnd.ms-excel");
+      if (type === "xls") downloadFile("\uFEFF" + `<table border="1">${ranked.map(r => `<tr><td>${r.rank}</td><td>${r.div}</td><td>${escapeHtml(r.empId)}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.brand)}</td><td>${r.target}</td><td>${r.total}</td></tr>`).join("")}</table>`, `report-${state.activeDate}.xls`, "application/vnd.ms-excel");
     }));
 
     // WA Summary
@@ -2053,7 +2545,7 @@
     document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => {
       activeTab = btn.dataset.tab;
       document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
-      ["rank", "divisi", "divmtd", "plan", "summary", "database", "settings"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== activeTab));
+      ["rank", "divisi", "divmtd", "summtd", "plan", "summary", "database", "barcode", "settings"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== activeTab));
       if (activeTab === "settings") {
         document.getElementById("setStoreTitle").value = state.settings.storeTitle;
         document.getElementById("setStoreCode").value = state.settings.storeCode;
@@ -2137,7 +2629,13 @@
     document.getElementById("recordForm").addEventListener("submit", async e => {
       e.preventDefault();
       const editId = document.getElementById("recEditId").value;
+      let old = {};
+      for (const [d, list] of Object.entries(state.recordsByDate)) {
+        const hit = editId && list.find(r => r.id === editId);
+        if (hit) { old = hit; state.recordsByDate[d] = list.filter(r => r !== hit); break; }
+      }
       await upsertRecordToFirestore({
+        ...old,
         id: editId || `rec_${state.activeDate}_${Date.now()}`,
         date: document.getElementById("recDate").value || state.activeDate,
         empId: document.getElementById("recEmpId").value.trim(),
@@ -2179,6 +2677,7 @@
     });
 
     document.getElementById("btnResetDemo").addEventListener("click", async () => {
+      if (!confirm("Data contoh akan diunggah dan bisa menimpa data tanggal 2026-12-22. Lanjutkan?")) return;
       const seed = buildSeedRecords();
       state.recordsByDate = { ...state.recordsByDate, ...seed };
       saveCache(); renderAll();
@@ -2188,6 +2687,7 @@
 
     document.getElementById("btnClearDate").addEventListener("click", async () => {
       const existing = state.recordsByDate[state.activeDate] || [];
+      if (existing.length && !confirm(`Hapus ${existing.length} data tanggal ${state.activeDate}?`)) return;
       state.recordsByDate[state.activeDate] = [];
       saveCache(); renderAll();
       if (existing.length) {
@@ -2198,6 +2698,9 @@
 
     function parseIdDateToIso(val) {
       if (!val) return null;
+      if (typeof val === "number" && val > 30000 && val < 80000) {
+        return new Date((Math.floor(val) - 25569) * 86400000).toISOString().slice(0, 10);
+      }
       if (val instanceof Date && !isNaN(val)) {
         return val.toISOString().slice(0, 10);
       }
@@ -2210,13 +2713,19 @@
 
     function toNum(v) {
       if (typeof v === "number") return Number.isFinite(v) ? v : 0;
-      const cleaned = String(v ?? "").replace(/[^0-9.-]/g, "");
-      return Number(cleaned) || 0;
+      let t = String(v ?? "").replace(/[^0-9.,-]/g, "");
+      if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, "").replace(",", ".");
+      else if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, "");
+      else t = t.replace(",", ".");
+      return Number(t) || 0;
     }
 
-    function detectChannel(fileName, empName, selected) {
+    function detectChannel(fileName, empName, selected, storeId = "") {
       const s = String(selected || "AUTO").toUpperCase();
       if (s === "MALL" || s === "BAZAAR") return s;
+      const sid = String(storeId || "").trim();
+      if (sid === "31202" || sid.endsWith("02")) return "BAZAAR";
+      if (sid === "312") return "MALL";
       const fn = String(fileName || "").toUpperCase();
       const nm = String(empName || "").toUpperCase();
       if (fn.includes("BAZAAR") || fn.includes("BZR") || nm.includes("BAZAAR")) return "BAZAAR";
@@ -2225,6 +2734,7 @@
 
     function parseKpiMatrix(rows, fallbackDate, taxMode = "gross") {
       let detectedDate = fallbackDate;
+      let detectedStoreId = "";
       for (let r = 0; r < Math.min(rows.length, 5); r++) {
         const row = rows[r] || [];
         for (let c = 0; c < row.length; c++) {
@@ -2232,6 +2742,9 @@
           if (cell === "fromdate" || cell === "todate") {
             const iso = parseIdDateToIso(row[c + 1]);
             if (iso) { detectedDate = iso; break; }
+          }
+          if ((cell === "stroreid" || cell === "storeid" || cell === "store_id") && row[c + 1] !== undefined) {
+            detectedStoreId = String(row[c + 1] ?? "").trim();
           }
         }
       }
@@ -2270,7 +2783,7 @@
           });
         }
       }
-      return { detectedDate, rows: parsed };
+      return { detectedDate, detectedStoreId, rows: parsed };
     }
 
     function renderImportPreview() {
@@ -2349,7 +2862,8 @@
         const selCh = document.getElementById("importChannelSelect")?.value || "AUTO";
         const tagged = res.rows.map(r => ({
           ...r,
-          channel: detectChannel(file.name, r.name, selCh),
+          storeId: res.detectedStoreId || "",
+          channel: detectChannel(file.name, r.name, selCh, res.detectedStoreId),
           sourceFile: file.name
         }));
         combined.push(...tagged);
@@ -2408,8 +2922,8 @@
             target: toNum(c[hasRank ? 5 : 4]) || state.settings.defaultTarget,
             total: applyPpnToSales(c[hasRank ? 8 : 5], taxMode),
             discount: 0,
-            qty: toNum(c[9]),
-            struk: toNum(c[10]),
+            qty: toNum(c[hasRank ? 9 : 6]),
+            struk: toNum(c[hasRank ? 10 : 7]),
             sample: false
           };
         }).filter(r => r.name || r.empId);
@@ -2584,7 +3098,7 @@
       const csv = ["Date,Weight %,Cumulative %,Plan Target,Day,Actual Sales",
         ...rows.map(r => `${r.date},${r.pct.toFixed(2)}%,${r.cum.toFixed(2)}%,${r.planTarget},${r.dayName},${r.actualSales}`)
       ].join("\r\n");
-      downloadFile("\uFEFF" + csv, `plan-by-day-${state.activeDate.slice(0, 7)}.csv`, "text/csv;charset=utf-8;");
+          downloadFile("\uFEFF" + csv, `plan-by-day-${state.activeDate.slice(0, 7)}.csv`, "text/csv;charset=utf-8;");
     });
 
     window.addEventListener("error", (ev) => {
@@ -2653,7 +3167,12 @@
         });
         await batch.commit();
       }
-      state.masterEmployees = pendingJsonMaster;
+      const mergedMasterMap = new Map((state.masterEmployees || []).map(m => [normEmpId(m.empId) !== "0" ? normEmpId(m.empId) : m.name, m]));
+      pendingJsonMaster.forEach(emp => {
+        const k = normEmpId(emp.empId) !== "0" ? normEmpId(emp.empId) : emp.name;
+        mergedMasterMap.set(k, emp);
+      });
+      state.masterEmployees = [...mergedMasterMap.values()];
       saveCache();
       renderAll();
       document.getElementById("importJsonModal").classList.add("hidden");
@@ -2693,6 +3212,249 @@
         toast("JSON Plan tidak valid: " + err.message, "error");
       }
     });
+
+    let barcodeSelectedKey = "";
+    let barcodeStream = null;
+    let barcodeScanTimer = null;
+
+    function formatShortDateLabel(isoDate) {
+      const [y, m, d] = String(isoDate).split("-").map(Number);
+      const dt = new Date(y || 2026, (m || 12) - 1, d || 1);
+      const mon = dt.toLocaleDateString("en-US", { month: "short" });
+      return `${d}-${mon}-${String(y).slice(-2)}`;
+    }
+
+    function findEmployeeForBarcode(query) {
+      const q = String(query || "").trim().toLowerCase();
+      if (!q) return null;
+      const normQ = normEmpId(q);
+      const allMaster = getAllMasterEmployees();
+
+      // Exact NIK / normEmpId match
+      let hit = allMaster.find(m => String(m.empId || "").toLowerCase() === q || (normQ !== "0" && normEmpId(m.empId) === normQ));
+      if (hit) return hit;
+
+      // Check records across dates
+      for (const list of Object.values(state.recordsByDate || {})) {
+        const rec = (list || []).find(r => String(r.empId || "").toLowerCase() === q || (normQ !== "0" && normEmpId(r.empId) === normQ));
+        if (rec) {
+          return {
+            div: Number(rec.div) || 1,
+            empId: String(rec.empId || ""),
+            name: String(rec.name || "").toUpperCase(),
+            brand: String(rec.brand || "KPI SUMMARY").toUpperCase(),
+            spv: String(rec.spv || "-").toUpperCase(),
+            target: Number(rec.target) || 0
+          };
+        }
+      }
+
+      // Partial name or ID match
+      hit = allMaster.find(m => `${m.empId} ${m.name} ${m.brand}`.toLowerCase().includes(q));
+      return hit || null;
+    }
+
+    function renderBarcodeTab() {
+      const monthInput = document.getElementById("barcodeMonthInput");
+      const searchInput = document.getElementById("barcodeSearchInput");
+      const datalist = document.getElementById("barcodeEmployeeDatalist");
+      const leftBody = document.getElementById("barcodeDaysLeftBody");
+      const rightBody = document.getElementById("barcodeDaysRightBody");
+      if (!monthInput || !searchInput || !leftBody || !rightBody) return;
+
+      const activeMonth = String(state.activeDate || "2026-12-26").slice(0, 7);
+      if (!monthInput.dataset.userEdited) {
+        monthInput.value = activeMonth;
+      }
+      const monthKey = monthInput.value || activeMonth;
+
+      const subtitle = document.getElementById("barcodeStoreSubtitle");
+      if (subtitle) subtitle.textContent = `${state.settings.storeCode || "MDS 312"} — ${state.settings.storeTitle || "Report Sales Person & UPT 2026"}`;
+
+      const allMaster = getAllMasterEmployees();
+      if (datalist && datalist.childElementCount === 0) {
+        datalist.innerHTML = allMaster.slice(0, 200).map(m =>
+          `<option value="${escapeHtml(m.empId)}">${escapeHtml(m.name)} (${escapeHtml(m.brand)})</option>`
+        ).join("");
+      }
+
+      const [yr, mo] = monthKey.split("-").map(Number);
+      const daysInMonth = new Date(yr || 2026, mo || 12, 0).getDate();
+      const allDates = Array.from({ length: daysInMonth }, (_, i) => `${monthKey}-${String(i + 1).padStart(2, "0")}`);
+
+      const emp = barcodeSelectedKey ? findEmployeeForBarcode(barcodeSelectedKey) : null;
+      const empNorm = emp ? normEmpId(emp.empId) : "";
+
+      let totalSales = 0;
+      let totalQty = 0;
+      let totalTarget = 0;
+
+      const dayRows = allDates.map(dt => {
+        const list = (state.recordsByDate?.[dt] || []);
+        const matched = emp
+          ? list.filter(r => {
+              const rNorm = normEmpId(r.empId);
+              if (empNorm !== "0" && rNorm === empNorm) return true;
+              return String(r.name || "").trim().toUpperCase() === String(emp.name || "").trim().toUpperCase();
+            })
+          : [];
+        const sales = matched.reduce((s, r) => s + (Number(r.total) || 0), 0);
+        const qty = matched.reduce((s, r) => s + (Number(r.qty) || 0), 0);
+        const target = matched.reduce((s, r) => s + (Number(r.target) || 0), 0);
+        totalSales += sales;
+        totalQty += qty;
+        totalTarget += target;
+        return { date: dt, label: formatShortDateLabel(dt), sales, qty, hasData: matched.length > 0 };
+      });
+
+      const renderDayRows = (rows) => rows.map(d => `
+        <tr class="${d.date === state.activeDate ? "bg-amber-50 font-bold" : "hover:bg-slate-50"}">
+          <td class="py-1.5 px-2.5 text-slate-700 whitespace-nowrap">${escapeHtml(d.label)}</td>
+          <td class="py-1.5 px-2.5 text-right ${emp && d.sales > 0 ? "font-bold text-slate-900" : "text-slate-400"}">${emp ? formatNum(d.sales) : ""}</td>
+          <td class="py-1.5 px-2.5 text-right ${emp && d.qty > 0 ? "font-semibold text-slate-800" : "text-slate-400"}">${emp ? formatNum(d.qty) : ""}</td>
+        </tr>
+      `).join("");
+
+      leftBody.innerHTML = renderDayRows(dayRows.slice(0, 15));
+      rightBody.innerHTML = renderDayRows(dayRows.slice(15));
+
+      const avatarInit = document.getElementById("barcodeAvatarInitials");
+      if (avatarInit) {
+        if (emp?.name) {
+          const parts = emp.name.trim().split(/\s+/);
+          avatarInit.textContent = ((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "SP";
+        } else {
+          avatarInit.textContent = "AI";
+        }
+      }
+
+      const fallbackTarget = emp ? (Number(emp.target) || 0) : 0;
+      const effTarget = totalTarget > 0 ? totalTarget : fallbackTarget;
+      const achPct = effTarget > 0 ? (totalSales / effTarget) * 100 : 0;
+
+      document.getElementById("bpName").textContent = emp ? emp.name : "-";
+      document.getElementById("bpMeta").textContent = emp ? `${emp.empId || "-"} / DIV ${emp.div}` : "-";
+      document.getElementById("bpBrand").textContent = emp ? emp.brand : "-";
+      document.getElementById("bpTarget").textContent = emp ? formatIDR(effTarget) : "-";
+      document.getElementById("bpSales").textContent = emp ? formatIDR(totalSales) : "-";
+      document.getElementById("bpQty").textContent = emp ? `${formatNum(totalQty)} pcs` : "-";
+      document.getElementById("bpAch").textContent = emp ? formatPct(achPct) : "-";
+    }
+
+    function stopBarcodeCamera() {
+      if (barcodeScanTimer) {
+        clearInterval(barcodeScanTimer);
+        barcodeScanTimer = null;
+      }
+      if (barcodeStream) {
+        barcodeStream.getTracks().forEach(t => t.stop());
+        barcodeStream = null;
+      }
+      document.getElementById("barcodeCameraBox")?.classList.add("hidden");
+    }
+
+    function triggerBarcodeLookup() {
+      const input = document.getElementById("barcodeSearchInput");
+      const status = document.getElementById("barcodeStatusText");
+      const val = (input?.value || "").trim();
+      if (!val) {
+        barcodeSelectedKey = "";
+        renderBarcodeTab();
+        if (status) status.textContent = "Masukkan atau scan barcode / NIK / Nama karyawan.";
+        return;
+      }
+      const emp = findEmployeeForBarcode(val);
+      if (!emp) {
+        barcodeSelectedKey = "";
+        renderBarcodeTab();
+        if (status) status.textContent = `Tidak ditemukan data untuk "${val}".`;
+        toast("Karyawan / barcode tidak ditemukan", "error");
+        return;
+      }
+      barcodeSelectedKey = emp.empId || emp.name;
+      if (input) input.value = `${emp.empId} - ${emp.name}`;
+      if (status) status.textContent = `Ditemukan: ${emp.name} (NIK ${emp.empId}, DIV ${emp.div}).`;
+      renderBarcodeTab();
+    }
+
+    document.getElementById("btnBarcodeSearch")?.addEventListener("click", triggerBarcodeLookup);
+    document.getElementById("barcodeSearchInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        triggerBarcodeLookup();
+      }
+    });
+    document.getElementById("btnBarcodeClear")?.addEventListener("click", () => {
+      const input = document.getElementById("barcodeSearchInput");
+      if (input) input.value = "";
+      barcodeSelectedKey = "";
+      const status = document.getElementById("barcodeStatusText");
+      if (status) status.textContent = "Arahkan scanner barcode atau ketik NIK / Nama karyawan lalu tekan Cari.";
+      renderBarcodeTab();
+    });
+    document.getElementById("barcodeMonthInput")?.addEventListener("change", (e) => {
+      e.target.dataset.userEdited = "1";
+      renderBarcodeTab();
+    });
+    document.getElementById("btnStopCameraScan")?.addEventListener("click", stopBarcodeCamera);
+    document.getElementById("btnToggleCameraScan")?.addEventListener("click", async () => {
+      const box = document.getElementById("barcodeCameraBox");
+      const video = document.getElementById("barcodeVideo");
+      const hint = document.getElementById("barcodeCameraHint");
+      if (!box || !video) return;
+      if (!box.classList.contains("hidden")) {
+        stopBarcodeCamera();
+        return;
+      }
+      if (!navigator.mediaDevices?.getUserMedia) {
+        toast("Browser tidak mendukung akses kamera", "error");
+        return;
+      }
+      try {
+        barcodeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        video.srcObject = barcodeStream;
+        await video.play();
+        box.classList.remove("hidden");
+
+        if ("BarcodeDetector" in window) {
+          const detector = new window.BarcodeDetector({ formats: ["code_128", "code_39", "ean_13", "ean_8", "qr_code"] });
+          hint.textContent = "Arahkan barcode ke kamera...";
+          barcodeScanTimer = setInterval(async () => {
+            try {
+              const codes = await detector.detect(video);
+              if (codes && codes.length) {
+                const rawValue = String(codes[0].rawValue || "").trim();
+                if (rawValue) {
+                  const input = document.getElementById("barcodeSearchInput");
+                  if (input) input.value = rawValue;
+                  stopBarcodeCamera();
+                  triggerBarcodeLookup();
+                  toast(`Barcode terbaca: ${rawValue}`, "success");
+                }
+              }
+            } catch {}
+          }, 350);
+        } else {
+          hint.textContent = "BarcodeDetector tidak tersedia di browser ini; gunakan USB scanner atau ketik NIK/Nama.";
+        }
+      } catch (err) {
+        console.error(err);
+        stopBarcodeCamera();
+        toast("Izin kamera ditolak atau kamera tidak tersedia", "error");
+      }
+    });
+
+
   </script>
+<button type="button" id="themeToggle"></button>
+<script>
+(function(){
+ var b=document.getElementById("themeToggle"),h=document.documentElement,d=false;
+ try{d=localStorage.getItem("mds312_theme_v5")==="dark"}catch(e){}
+ function set(){h.classList.toggle("dark",d);b.textContent=d?"Mode terang":"Mode gelap"}
+ b.onclick=function(){d=!d;set();try{localStorage.setItem("mds312_theme_v5",d?"dark":"light")}catch(e){}};
+ set();
+})();
+</script>
 </body>
 </html>
