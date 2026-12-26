@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>Report Sales Person & UPT 2026 — MDS 312</title>
+  <title>Report Sales Person & UPT 2026 — MDS 312 (v3.5.3.6)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <script>
     if (!window.tailwind) {
@@ -138,6 +138,17 @@
       table { font-size: 11px !important; }
       @page { size: landscape; margin: 10mm; }
     }
+  
+    /* Non-blocking auth state helpers (no capture stopImmediatePropagation) */
+    body.mds-auth-locked [data-requires-auth="1"] {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .mds-auth-allow, .mds-auth-allow * {
+      pointer-events: auto !important;
+      opacity: 1 !important;
+    }
+
   </style>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <style>
@@ -200,6 +211,80 @@
  #app header nav::before{content:"MDS 312";color:#fff;font-weight:800;text-align:center;padding:0 0 18px;border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:8px}
 }
 </style>
+
+  <style id="mds-polish-v3_5_3_4">
+    /* Polished CSS cascade & dark-mode legibility for MDS 312 */
+    :root {
+      --mds-header-shadow: 0 10px 28px -22px rgba(20, 33, 61, 0.35);
+    }
+    #app > header {
+      box-shadow: var(--mds-header-shadow);
+    }
+    #app #kpiStrip > div {
+      border-radius: 14px;
+    }
+    #app #rankTableBody td:nth-child(4) > span:first-child {
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+    #app .table-wrap,
+    #app .overflow-x-auto {
+      scrollbar-gutter: stable;
+    }
+    /* Toast clearance above floating themeToggle */
+    #toastContainer {
+      bottom: 84px !important;
+      right: 16px !important;
+    }
+    @media screen and (min-width: 1024px) {
+      #toastContainer {
+        bottom: 72px !important;
+      }
+    }
+    /* Dark mode polish for MTD/SPV inline-styled cells & badges */
+    html.dark #app #divMtdDetailBody td[style*="background:#dcfce7"],
+    html.dark #app #divMtdSpvBody td[style*="background:#dcfce7"] {
+      background: rgba(22, 163, 74, 0.22) !important;
+      color: #86efac !important;
+    }
+    html.dark #app #divMtdDetailBody td[style*="background:#fef9c3"],
+    html.dark #app #divMtdSpvBody td[style*="background:#fef9c3"] {
+      background: rgba(202, 138, 4, 0.24) !important;
+      color: #fde047 !important;
+    }
+    html.dark #app #divMtdDetailBody td[style*="background:#ffedd5"],
+    html.dark #app #divMtdSpvBody td[style*="background:#ffedd5"] {
+      background: rgba(234, 88, 12, 0.24) !important;
+      color: #fdba74 !important;
+    }
+    html.dark #app #divMtdDetailBody td[style*="background:#fee2e2"],
+    html.dark #app #divMtdSpvBody td[style*="background:#fee2e2"] {
+      background: rgba(220, 38, 38, 0.24) !important;
+      color: #fca5a5 !important;
+    }
+    html.dark #app #planTableBody td[style*="background:#fef08a"] {
+      background: rgba(202, 138, 4, 0.25) !important;
+      color: #fef08a !important;
+    }
+    html.dark .modal-backdrop > div {
+      background: #19233a !important;
+      color: #e5e9f2 !important;
+      border-color: #2c3953 !important;
+    }
+    html.dark .modal-backdrop .bg-slate-50 {
+      background: #111a2e !important;
+      border-color: #2c3953 !important;
+    }
+    html.dark #exportDropdown {
+      background: #19233a !important;
+      border-color: #2c3953 !important;
+      color: #e5e9f2 !important;
+    }
+    html.dark #exportDropdown button:hover {
+      background: #222e49 !important;
+    }
+  </style>
+
 </head>
 <body class="antialiased">
   <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
@@ -231,6 +316,7 @@
                   <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
                   <span id="syncIndicator">Tersimpan lokal</span>
                 </span>
+                <span id="kpiSlotBanner" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"></span>
               </div>
             </div>
           </div>
@@ -328,7 +414,7 @@
               <option value="1">DIV 1</option><option value="2">DIV 2</option><option value="3">DIV 3</option><option value="4">DIV 4</option><option value="5">DIV 5</option>
             </select>
             <select id="typeFilter" class="px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-700 font-medium">
-              <option value="ALL">Semua SP</option><option value="MALL">Mall Only</option><option value="BAZAAR">Bazaar Only</option><option value="REGULAR">Reguler Only</option>
+              <option value="ALL">Semua SP</option><option value="MALL">Mall Only</option><option value="BAZAAR">Bazaar Only</option><option value="REGULAR">Reguler Only</option><option value="NO_SHIFT">Belum Isi Shift</option>
             </select>
             <select id="sortSelect" class="px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-700 font-medium">
               <option value="rank_asc">Urut: Rank (Tertinggi)</option>
@@ -928,9 +1014,10 @@
           </label>
           <label class="block"><span class="text-slate-500 block mb-1">Discount</span><input id="recDiscount" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-3 gap-3">
           <label class="block"><span class="text-slate-500 block mb-1">Net Qty</span><input id="recQty" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
           <label class="block"><span class="text-slate-500 block mb-1">Trans. Count (Struk)</span><input id="recStruk" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
+          <label class="block"><span class="text-slate-500 block mb-1">Shift (Opsional)</span><select id="recShift" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200"><option value="">BELUM DIISI</option><option value="PAGI">Pagi</option><option value="MIDDLE">Middle</option><option value="CLOSING">Closing</option><option value="BAZAAR">Bazaar / Off</option></select></label>
         </div>
         <div id="recordLivePreview" class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-slate-700"></div>
         <div class="flex justify-end gap-2">
@@ -1018,6 +1105,15 @@
           <select id="importTaxModeSelect" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-medium">
             <option value="gross">Sales Gross (÷ PPN)</option>
             <option value="net">Sales Sudah Net</option>
+          </select>
+          <select id="importSlotSelect" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-800">
+            <option value="AUTO">Slot: Auto (Nama File / Jam)</option>
+            <option value="12,00">Jam 12,00</option>
+            <option value="15,00">Jam 15,00</option>
+            <option value="16,30">Jam 16,30</option>
+            <option value="18,00">Jam 18,00</option>
+            <option value="20,00">Jam 20,00</option>
+            <option value="closing">Closing</option>
           </select>
           <span id="importFileNameBadge" class="text-[11px] text-slate-500 font-medium"></span>
         </div>
@@ -1111,6 +1207,54 @@
           <button id="btnApplyPlanJson" type="button" class="px-4 py-2 rounded-xl font-bold bg-emerald-600 text-white cursor-pointer">Terapkan &amp; Simpan Firestore</button>
         </div>
       </div>
+    </div>
+  </div>
+
+
+  <!-- Auth Bar / Modal (MDS 312) -->
+  <div id="mdsAuthModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 mds-auth-allow">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden mds-auth-allow">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-[#14213d] text-white">
+        <div>
+          <h3 id="mdsAuthTitle" class="text-sm font-bold">Login Karyawan — MDS 312</h3>
+          <p class="text-[11px] text-slate-300">Simpan sesi lokal untuk menandai akses Karyawan, Staff, atau Admin.</p>
+        </div>
+        <button id="mdsAuthClose" type="button" class="text-slate-300 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form id="mdsAuthForm" class="p-4 space-y-3 text-xs">
+        <div class="grid grid-cols-3 gap-2">
+          <button id="mdsTabEmp" type="button" class="px-3 py-1.5 rounded-lg font-bold bg-[#14213d] text-white cursor-pointer">Karyawan</button>
+          <button id="mdsTabStaff" type="button" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 cursor-pointer">Staff</button>
+          <button id="mdsTabAdm" type="button" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 cursor-pointer">Admin</button>
+        </div>
+        <div id="mdsEmpBox" class="space-y-2.5">
+          <div class="block">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-slate-500 font-medium">Pilih dari Database</span>
+              <button id="mdsBtnSyncDb" type="button" class="text-[11px] font-bold text-[#14213d] hover:underline cursor-pointer">Sync DB</button>
+            </div>
+            <select id="mdsDbEmpSelect" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 font-medium">
+              <option value="">-- Pilih karyawan dari database --</option>
+            </select>
+          </div>
+          <label class="block"><span class="text-slate-500 block mb-1">NIK / Barcode</span><input id="mdsAuthNik" list="mdsDbEmpDatalist" type="text" placeholder="Contoh: 1458070" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /><datalist id="mdsDbEmpDatalist"></datalist></label>
+          <label class="block"><span class="text-slate-500 block mb-1">Nama Karyawan</span><input id="mdsAuthName" type="text" placeholder="NAMA LENGKAP" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 uppercase" /></label>
+          <label class="block"><span class="text-slate-500 block mb-1">Shift (Opsional)</span><select id="mdsAuthShift" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200"><option value="">BELUM DIISI</option><option value="PAGI">Pagi</option><option value="MIDDLE">Middle</option><option value="CLOSING">Closing</option><option value="BAZAAR">Bazaar / Off</option></select></label>
+        </div>
+        <div id="mdsStaffBox" class="hidden space-y-2.5">
+          <label class="block"><span class="text-slate-500 block mb-1">ID / Username Staff</span><input id="mdsAuthStaffUser" type="text" placeholder="staff312" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
+          <label class="block"><span class="text-slate-500 block mb-1">Divisi / SPV</span><input id="mdsAuthStaffDiv" type="text" placeholder="Contoh: DIV 1 / SALMA" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 uppercase" /></label>
+          <label class="block"><span class="text-slate-500 block mb-1">Shift (Opsional)</span><select id="mdsAuthStaffShift" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200"><option value="">BELUM DIISI</option><option value="PAGI">Pagi</option><option value="MIDDLE">Middle</option><option value="CLOSING">Closing</option><option value="BAZAAR">Bazaar / Off</option></select></label>
+        </div>
+        <div id="mdsAdmBox" class="hidden space-y-2.5">
+          <label class="block"><span class="text-slate-500 block mb-1">User Admin</span><input id="mdsAuthAdmUser" type="text" placeholder="admin312" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
+          <label class="block"><span class="text-slate-500 block mb-1">PIN / Password</span><input id="mdsAuthAdmPin" type="password" placeholder="••••" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button id="mdsAuthLogout" type="button" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-600 cursor-pointer">Logout</button>
+          <button type="submit" class="px-4 py-2 rounded-xl font-bold bg-[#c8102e] text-white cursor-pointer">Simpan Sesi</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1350,6 +1494,9 @@
             weekendTarget: Number(d.weekendTarget) || Number(state.settings.weekendTarget) || 1500000,
             thresholds: { ...DEFAULT_SETTINGS.thresholds, ...(d.thresholds || {}) }
           };
+          if (d.kpiUpdateSlots && typeof d.kpiUpdateSlots === "object") {
+            state.kpiUpdateSlots = { ...(state.kpiUpdateSlots || {}), ...d.kpiUpdateSlots };
+          }
           saveCache();
           renderAll();
         }
@@ -1536,12 +1683,58 @@
       return list;
     }
 
+    
+    const KPI_SLOTS = ["12,00", "15,00", "16,30", "18,00", "20,00", "closing"];
+    function detectKpiSlot(fileName = "", selected = "AUTO") {
+      const sel = String(selected || "AUTO").trim();
+      if (sel && sel !== "AUTO") return sel;
+      const fn = String(fileName || "").toLowerCase();
+      if (fn.includes("close") || fn.includes("closing")) return "closing";
+      if (fn.includes("2000") || fn.includes("20.00") || fn.includes("20,00") || fn.includes("jam 20")) return "20,00";
+      if (fn.includes("1800") || fn.includes("18.00") || fn.includes("18,00") || fn.includes("jam 18")) return "18,00";
+      if (fn.includes("1630") || fn.includes("16.30") || fn.includes("16,30") || fn.includes("jam 16")) return "16,30";
+      if (fn.includes("1500") || fn.includes("15.00") || fn.includes("15,00") || fn.includes("jam 15")) return "15,00";
+      if (fn.includes("1200") || fn.includes("12.00") || fn.includes("12,00") || fn.includes("jam 12")) return "12,00";
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      if (mins < 13 * 60 + 30) return "12,00";
+      if (mins < 15 * 60 + 45) return "15,00";
+      if (mins < 17 * 60 + 15) return "16,30";
+      if (mins < 19 * 60) return "18,00";
+      if (mins < 21 * 60) return "20,00";
+      return "closing";
+    }
+    function formatCurrentJamLabel() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      return `jam ${hh}.${mm}`;
+    }
+    function formatKpiSlotLabel(slot) {
+      if (!slot) return formatCurrentJamLabel();
+      return slot === "closing" ? `closing (${formatCurrentJamLabel()})` : `jam ${slot}`;
+    }
+    function renderKpiSlotBanner(dateKey) {
+      const banner = document.getElementById("kpiSlotBanner");
+      if (!banner) return;
+      const slotsObj = state?.kpiUpdateSlots?.[dateKey];
+      if (!slotsObj || (!slotsObj.lastJam && !slotsObj.lastSlot)) {
+        banner.classList.add("hidden");
+        banner.textContent = "";
+        return;
+      }
+      const jamText = slotsObj.lastJam || formatKpiSlotLabel(slotsObj.lastSlot);
+      banner.textContent = `data sales person ${jamText} sudah di update`;
+      banner.classList.remove("hidden");
+    }
+
     function renderAll() {
       document.getElementById("storeTitleDisplay").textContent = state.settings.storeTitle;
       document.getElementById("storeCodeBadge").textContent = state.settings.storeCode;
       document.getElementById("periodDisplay").textContent = state.settings.period;
       document.getElementById("activeDateInput").value = state.activeDate;
       document.getElementById("activeDatePrint").textContent = state.activeDate;
+      renderKpiSlotBanner(state.activeDate);
 
       const ranked = getRankedRecords(state.activeDate);
       const totalSales = ranked.reduce((s, r) => s + r.total, 0);
@@ -1629,6 +1822,7 @@
         (tierFilter === "ALL" || r.category === tierFilter) &&
         (divF === "ALL" || String(r.div) === divF) &&
         (typeF === "ALL" || (
+          typeF === "NO_SHIFT" ? !String(r.shift || "").trim() :
           typeF === "BAZAAR" ? (String(r.channel || "").toUpperCase() === "BAZAAR" || r.name.toUpperCase().includes("BAZAAR")) :
           typeF === "MALL" ? (String(r.channel || "MALL").toUpperCase() === "MALL" && !r.name.toUpperCase().includes("BAZAAR")) :
           !r.name.toUpperCase().includes("BAZAAR")
@@ -1668,6 +1862,9 @@
               ${String(r.channel || "").toUpperCase() === "BAZAAR"
                 ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">BAZAAR</span>'
                 : '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">MALL</span>'}
+              ${String(r.shift || "").trim()
+                ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(String(r.shift).toUpperCase())}</span>`
+                : '<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">BELUM ISI SHIFT</span>'}
             </td>
             <td class="py-2.5 px-3 text-slate-600">${escapeHtml(r.brand)}</td>
             <td class="py-2.5 px-3 text-right tabular-nums text-slate-500">${formatNum(r.target)}</td>
@@ -1735,6 +1932,7 @@
           document.getElementById("recDiscount").value = rec.discount || 0;
           document.getElementById("recQty").value = rec.qty || 0;
           document.getElementById("recStruk").value = rec.struk || 0;
+          if (document.getElementById("recShift")) document.getElementById("recShift").value = String(rec.shift || "").toUpperCase();
           updateRecordLivePreview();
           document.getElementById("recordModal").classList.remove("hidden");
         };
@@ -2501,7 +2699,7 @@
         const dbTaxMode = document.getElementById("dbTaxModeSelect")?.value || "net";
         item[inp.dataset.field] = inp.dataset.field === "total" ? applyPpnToSales(rawVal, dbTaxMode) : rawVal;
         await upsertRecordToFirestore(item);
-        toast("Tersimpan ke Firestore", "success");
+        toast("Data telah di-update & tersimpan ke Firestore", "success");
       }));
       document.querySelectorAll("[data-db-del]").forEach(btn => btn.addEventListener("click", () => deleteRecordFromFirestore(btn.dataset.dbDel)));
     }
@@ -2647,10 +2845,11 @@
         discount: Number(document.getElementById("recDiscount").value) || 0,
         qty: Number(document.getElementById("recQty").value) || 0,
         struk: Number(document.getElementById("recStruk").value) || 0,
+        shift: (document.getElementById("recShift")?.value || "").trim().toUpperCase(),
         sample: false
       });
       document.getElementById("recordModal").classList.add("hidden");
-      toast("Tersimpan ke Firestore", "success");
+      toast("Data telah di-update & tersimpan ke Firestore", "success");
     });
 
     document.getElementById("btnSaveSettings").addEventListener("click", async () => {
@@ -2998,8 +3197,29 @@
       saveCache();
       renderAll();
       document.getElementById("importModal").classList.add("hidden");
+      const fileNamesText = document.getElementById("importFileNameBadge")?.textContent || "";
+      const selectedSlot = document.getElementById("importSlotSelect")?.value || "AUTO";
+      const resolvedSlot = detectKpiSlot(fileNamesText, selectedSlot);
+      state.kpiUpdateSlots = state.kpiUpdateSlots || {};
+      const prevDateSlots = state.kpiUpdateSlots[dateKey] || { completed: [] };
+      const completedSet = new Set(Array.isArray(prevDateSlots.completed) ? prevDateSlots.completed : []);
+      completedSet.add(resolvedSlot);
+      const jamNow = formatCurrentJamLabel();
+      state.kpiUpdateSlots[dateKey] = {
+        lastSlot: resolvedSlot,
+        lastJam: jamNow,
+        updatedAt: new Date().toISOString(),
+        completed: KPI_SLOTS.filter(s => completedSet.has(s)).concat([...completedSet].filter(s => !KPI_SLOTS.includes(s)))
+      };
+      saveCache();
+      renderKpiSlotBanner(dateKey);
       await commitBatchToFirestore(ops);
-      toast(`Data tanggal ${dateKey} berhasil di-replace & disimpan ke Firestore`, "success");
+      try {
+        await setDoc(storeDocRef, { kpiUpdateSlots: state.kpiUpdateSlots, updatedAt: serverTimestamp() }, { merge: true });
+      } catch (err) {
+        console.warn("Gagal sync kpiUpdateSlots:", err);
+      }
+      toast(`data sales person ${jamNow} sudah di update`, "success");
     });
 
     document.getElementById("btnBulkTarget").addEventListener("click", async () => {
@@ -3272,7 +3492,9 @@
       if (subtitle) subtitle.textContent = `${state.settings.storeCode || "MDS 312"} — ${state.settings.storeTitle || "Report Sales Person & UPT 2026"}`;
 
       const allMaster = getAllMasterEmployees();
-      if (datalist && datalist.childElementCount === 0) {
+      const dlSig = `${allMaster.length}:${allMaster[0]?.empId || ""}:${allMaster[allMaster.length - 1]?.empId || ""}`;
+      if (datalist && datalist.dataset.sig !== dlSig) {
+        datalist.dataset.sig = dlSig;
         datalist.innerHTML = allMaster.slice(0, 200).map(m =>
           `<option value="${escapeHtml(m.empId)}">${escapeHtml(m.name)} (${escapeHtml(m.brand)})</option>`
         ).join("");
@@ -3445,6 +3667,36 @@
     });
 
 
+  
+    window.__mds312GetDbEmployees = async function(forceRefresh = false) {
+      const map = new Map();
+      const addEmp = (m) => {
+        if (!m) return;
+        const nik = String(m.empId || m.nik || "").trim();
+        const name = String(m.name || m.nama || "").trim().toUpperCase();
+        const brand = String(m.brand || "").trim().toUpperCase();
+        const div = String(m.div || "").trim();
+        const spv = String(m.spv || "").trim().toUpperCase();
+        if (!nik && !name) return;
+        const key = (nik || name).toLowerCase();
+        map.set(key, { empId: nik, name, brand, div, spv });
+      };
+
+      (Array.isArray(MASTER_DATABASE) ? MASTER_DATABASE : []).forEach(addEmp);
+      (Array.isArray(state?.masterEmployees) ? state.masterEmployees : []).forEach(addEmp);
+
+      if (forceRefresh) {
+        try {
+          const { getDocs } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+          const snap = await getDocs(masterEmpColRef);
+          snap.forEach(d => addEmp(d.data()));
+        } catch (err) {
+          console.warn("Auth DB refresh fallback to cache:", err);
+        }
+      }
+
+      return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+    };
   </script>
 <button type="button" id="themeToggle"></button>
 <script>
@@ -3456,5 +3708,232 @@
  set();
 })();
 </script>
+
+<script>
+(function () {
+  const KEY = "mds312_session_v1";
+  const badgeWrap = document.getElementById("storeCodeBadge")?.parentElement;
+  if (badgeWrap) {
+    if (!document.getElementById("mdsBtnLoginEmp")) {
+      const empBtn = document.createElement("button");
+      empBtn.id = "mdsBtnLoginEmp";
+      empBtn.type = "button";
+      empBtn.className = "mds-auth-allow inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 cursor-pointer";
+      empBtn.textContent = "Login Karyawan";
+      badgeWrap.appendChild(empBtn);
+    }
+    if (!document.getElementById("mdsBtnLoginStaff")) {
+      const staffBtn = document.createElement("button");
+      staffBtn.id = "mdsBtnLoginStaff";
+      staffBtn.type = "button";
+      staffBtn.className = "mds-auth-allow inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-pointer";
+      staffBtn.textContent = "Login Staff";
+      const admRef = document.getElementById("mdsBtnLoginAdm");
+      if (admRef) badgeWrap.insertBefore(staffBtn, admRef);
+      else badgeWrap.appendChild(staffBtn);
+    }
+    if (!document.getElementById("mdsBtnLoginAdm")) {
+      const admBtn = document.createElement("button");
+      admBtn.id = "mdsBtnLoginAdm";
+      admBtn.type = "button";
+      admBtn.className = "mds-auth-allow inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 cursor-pointer";
+      admBtn.textContent = "Login Admin";
+      badgeWrap.appendChild(admBtn);
+    }
+    if (!document.getElementById("mdsSessionPill")) {
+      const statusPill = document.createElement("span");
+      statusPill.id = "mdsSessionPill";
+      statusPill.className = "hidden inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200";
+      badgeWrap.appendChild(statusPill);
+    }
+  }
+
+  const modal = document.getElementById("mdsAuthModal");
+  const form = document.getElementById("mdsAuthForm");
+  const tabEmp = document.getElementById("mdsTabEmp");
+  const tabStaff = document.getElementById("mdsTabStaff");
+  const tabAdm = document.getElementById("mdsTabAdm");
+  const empBox = document.getElementById("mdsEmpBox");
+  const staffBox = document.getElementById("mdsStaffBox");
+  const admBox = document.getElementById("mdsAdmBox");
+  const titleEl = document.getElementById("mdsAuthTitle");
+  let mode = "employee";
+
+  function setMode(next) {
+    mode = next;
+    const activeCls = "px-3 py-1.5 rounded-lg font-bold bg-[#14213d] text-white cursor-pointer";
+    const idleCls = "px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 cursor-pointer";
+    if (tabEmp) tabEmp.className = mode === "employee" ? activeCls : idleCls;
+    if (tabStaff) tabStaff.className = mode === "staff" ? activeCls : idleCls;
+    if (tabAdm) tabAdm.className = mode === "admin" ? activeCls : idleCls;
+    empBox?.classList.toggle("hidden", mode !== "employee");
+    staffBox?.classList.toggle("hidden", mode !== "staff");
+    admBox?.classList.toggle("hidden", mode !== "admin");
+    if (titleEl) {
+      titleEl.textContent = mode === "admin"
+        ? "Login Admin — MDS 312"
+        : mode === "staff"
+          ? "Login Staff — MDS 312"
+          : "Login Karyawan — MDS 312";
+    }
+  }
+
+  function applySession() {
+    let sess = null;
+    try { sess = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const pill = document.getElementById("mdsSessionPill");
+    if (pill) {
+      if (sess && sess.label) {
+        pill.textContent = sess.label;
+        pill.classList.remove("hidden");
+      } else {
+        pill.textContent = "";
+        pill.classList.add("hidden");
+      }
+    }
+  }
+
+  let dbEmpList = [];
+
+  function readCachedEmployees() {
+    const map = new Map();
+    const addEmp = (m) => {
+      if (!m) return;
+      const nik = String(m.empId || m.nik || "").trim();
+      const name = String(m.name || m.nama || "").trim().toUpperCase();
+      const brand = String(m.brand || "").trim().toUpperCase();
+      const div = String(m.div || "").trim();
+      const spv = String(m.spv || "").trim().toUpperCase();
+      if (!nik && !name) return;
+      map.set((nik || name).toLowerCase(), { empId: nik, name, brand, div, spv });
+    };
+    try {
+      const raw = localStorage.getItem("mds312_firestore_cache_v1");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        (parsed?.masterEmployees || []).forEach(addEmp);
+        const recs = parsed?.recordsByDate || {};
+        Object.values(recs).forEach(list => (list || []).forEach(addEmp));
+      }
+    } catch (e) {}
+    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  function renderDbEmployeeOptions(list) {
+    const sel = document.getElementById("mdsDbEmpSelect");
+    const dl = document.getElementById("mdsDbEmpDatalist");
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = `<option value="">-- Pilih karyawan dari database (${list.length}) --</option>` +
+      list.map(e => {
+        const val = e.empId || e.name;
+        const label = [e.empId, e.name, e.brand ? `(${e.brand})` : ""].filter(Boolean).join(" - ");
+        return `<option value="${val.replace(/"/g, "&quot;")}">${label.replace(/</g, "&lt;")}</option>`;
+      }).join("");
+    if (prev) sel.value = prev;
+    if (dl) {
+      dl.innerHTML = list.slice(0, 400).map(e =>
+        `<option value="${(e.empId || "").replace(/"/g, "&quot;")}">${(e.name || "").replace(/</g, "&lt;")}</option>`
+      ).join("");
+    }
+  }
+
+  async function refreshDbEmployees(force = false) {
+    const btn = document.getElementById("mdsBtnSyncDb");
+    if (btn) { btn.disabled = true; btn.textContent = "Sync..."; }
+    try {
+      if (typeof window.__mds312GetDbEmployees === "function") {
+        dbEmpList = await window.__mds312GetDbEmployees(force);
+      } else {
+        dbEmpList = readCachedEmployees();
+      }
+      renderDbEmployeeOptions(dbEmpList);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "Sync DB"; }
+    }
+  }
+
+  function applyDbEmployeeByKey(key) {
+    const q = String(key || "").trim().toLowerCase();
+    if (!q) return;
+    const hit = dbEmpList.find(e =>
+      String(e.empId || "").toLowerCase() === q || String(e.name || "").toLowerCase() === q
+    );
+    if (!hit) return;
+    const nikEl = document.getElementById("mdsAuthNik");
+    const nameEl = document.getElementById("mdsAuthName");
+    const selEl = document.getElementById("mdsDbEmpSelect");
+    if (nikEl && hit.empId) nikEl.value = hit.empId;
+    if (nameEl && hit.name) nameEl.value = hit.name;
+    if (selEl) selEl.value = hit.empId || hit.name;
+  }
+
+  document.getElementById("mdsDbEmpSelect")?.addEventListener("change", (e) => applyDbEmployeeByKey(e.target.value));
+  document.getElementById("mdsAuthNik")?.addEventListener("input", (e) => applyDbEmployeeByKey(e.target.value));
+  document.getElementById("mdsBtnSyncDb")?.addEventListener("click", () => refreshDbEmployees(true));
+
+  document.getElementById("mdsBtnLoginEmp")?.addEventListener("click", () => {
+    setMode("employee");
+    modal?.classList.remove("hidden");
+    refreshDbEmployees(false);
+  });
+  document.getElementById("mdsBtnLoginStaff")?.addEventListener("click", () => { setMode("staff"); modal?.classList.remove("hidden"); });
+  document.getElementById("mdsBtnLoginAdm")?.addEventListener("click", () => { setMode("admin"); modal?.classList.remove("hidden"); });
+  document.getElementById("mdsAuthClose")?.addEventListener("click", () => modal?.classList.add("hidden"));
+  tabEmp?.addEventListener("click", () => setMode("employee"));
+  tabStaff?.addEventListener("click", () => setMode("staff"));
+  tabAdm?.addEventListener("click", () => setMode("admin"));
+
+  function showAuthToast(msg) {
+    let wrap = document.getElementById("toastContainer");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "toastContainer";
+      wrap.className = "fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none no-print";
+      document.body.appendChild(wrap);
+    }
+    const el = document.createElement("div");
+    el.className = "toast-anim bg-white border border-slate-200 rounded-xl shadow-lg px-3.5 py-2.5 text-xs font-semibold text-slate-800";
+    el.style.borderLeft = "4px solid #059669";
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+
+  document.getElementById("mdsAuthLogout")?.addEventListener("click", () => {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    form?.reset();
+    applySession();
+    modal?.classList.add("hidden");
+    showAuthToast("Data sesi telah di-update (logout)");
+  });
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let label = "Karyawan";
+    let shift = "";
+    if (mode === "admin") {
+      label = `Admin: ${(document.getElementById("mdsAuthAdmUser")?.value || "admin312").trim()}`;
+    } else if (mode === "staff") {
+      const sUser = (document.getElementById("mdsAuthStaffUser")?.value || "staff312").trim();
+      const sDiv = (document.getElementById("mdsAuthStaffDiv")?.value || "").trim();
+      shift = (document.getElementById("mdsAuthStaffShift")?.value || "").trim().toUpperCase();
+      label = sDiv ? `Staff: ${sUser} (${sDiv})` : `Staff: ${sUser}`;
+      if (shift) label += ` · ${shift}`;
+    } else {
+      shift = (document.getElementById("mdsAuthShift")?.value || "").trim().toUpperCase();
+      label = `SP: ${(document.getElementById("mdsAuthName")?.value || document.getElementById("mdsAuthNik")?.value || "Karyawan").trim()}`;
+      label += shift ? ` · ${shift}` : " · BELUM ISI SHIFT";
+    }
+    try { localStorage.setItem(KEY, JSON.stringify({ mode, label, shift, at: Date.now() })); } catch (e) {}
+    applySession();
+    modal?.classList.add("hidden");
+    showAuthToast(`Data sesi telah di-update (${label})`);
+  });
+
+  applySession();
+})();
+</script>
+
 </body>
 </html>
