@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#14213d" />
+  <meta name="theme-color" content="#5c1220" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,6 +11,12 @@
   <link id="mdsManifestLink" rel="manifest" />
 
   <link rel="icon" href="data:," />
+  <meta name="description" content="Laporan penjualan Sales Person dan UPT MDS 312: peringkat harian, performa divisi, MTD, dan target." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Report Sales Person &amp; UPT 2026 — MDS 312" />
+  <meta property="og:description" content="Laporan penjualan Sales Person dan UPT MDS 312: peringkat harian, performa divisi, MTD, dan target." />
   <title>Report Sales Person & UPT 2026 — MDS 312 (v3.5.3.6)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <script>
@@ -309,6 +315,175 @@
     }
   </style>
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style id="mds-redesign">
+:root{--navy:#5c1220;--red:#8c2033;--accent:#8c2033;--line:#e3dfec}
+html body{font-family:Figtree,system-ui,sans-serif}
+html:not(.dark),html:not(.dark) body{background:#f1eff6;color:#1e1530}
+html body #app h1,html body #app h2,html body #app h3,html body #kpiStrip .text-2xl,html body #kpiStrip .text-3xl{font-family:"Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.015em}
+html body #app .clean-card,html body #app .tier-card{border-radius:18px;box-shadow:none}
+html:not(.dark) body #app .clean-card{border:1px solid var(--line);background:#fff}
+html body #app>header{border-top:0}
+html:not(.dark) body #app>header{background:#fff}
+html body #app>header .bg-gradient-to-br{background:var(--navy);box-shadow:none}
+html body #app .kpi-card:hover,html body #app .tier-card:hover{transform:none}
+html body #app #kpiStrip>div:first-child{background:#7a1a2b;border-color:#7a1a2b}
+html body #app .tab-btn.active{background:var(--accent);color:#fff}
+html body #app table thead th,html body #app .table-wrap thead th{background:var(--navy);color:#fff}
+html:not(.dark) body #app tbody tr:nth-child(even){background:#f8f7fb}
+html:not(.dark) body #app tbody tr.row-hover:hover{background:#f4e6cb}
+html body #app input:not([type=checkbox]),html body #app select{border-radius:12px}
+html body #themeToggle{background:var(--navy);border-color:#c9a97a}
+@media screen and (min-width:1024px){
+ html body #app header nav{background:var(--navy);gap:2px}
+ html body #app header nav .tab-btn{color:#d5cbe8;border-radius:12px}
+ html body #app header nav .tab-btn:hover{background:#721a2b}
+ html body #app header nav .tab-btn.active{background:#fff;color:var(--navy)}
+}
+@media screen and (max-width:1023px){
+ html body #app header nav{overflow-x:auto}
+ html:not(.dark) body #app header nav{border-top-color:var(--line)}
+}
+@media print{html body #app table thead th,html body #app #kpiStrip>div:first-child{background:#fff;color:#000}}
+</style>
+<style id="mds-rombak">
+#mdsPageTitle{font:800 1.45rem "Bricolage Grotesque",Figtree,sans-serif;margin:4px 2px 0}
+#mdsMenuBtn{display:none}
+/* Baris aksi jadi toolbar */
+html body #btnAddRecord{background:#8c2033;color:#fff;border-color:#8c2033;padding-inline:20px}
+/* Level tier memanjang penuh, keterangan jadi satu strip */
+#app #tierCardsContainer{grid-column:1/-1}
+#app #tierCardsContainer+div{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 16px}
+#app #tierCardsContainer+div>div:first-child{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+#app #tierCardsContainer+div>div:first-child>*{margin:0}
+#app #tierCardsContainer+div>div:last-child{border:0;padding:0;gap:8px}
+/* KPI: kartu pertama jadi sorotan */
+@media screen and (min-width:1024px){
+ #app #kpiStrip{grid-template-columns:1.5fr 1fr 1fr 1fr}
+ html body #app{max-width:1600px;padding-left:280px}
+ html body #app header nav{left:12px;top:12px;bottom:12px;border-radius:22px;width:244px}
+ #app header nav [data-tab="rank"]::before,#app header nav [data-tab="plan"]::before,#app header nav [data-tab="database"]::before{display:block;font-size:12px;font-weight:500;opacity:.65;margin:0 0 8px}
+ #app header nav [data-tab="rank"]::before{content:"Performa"}
+ #app header nav [data-tab="plan"]::before{content:"Rencana & ringkasan"}
+ #app header nav [data-tab="database"]::before{content:"Kelola data"}
+}
+@media screen and (max-width:1023px){
+ html body #app header nav{display:none;bottom:calc(76px + env(safe-area-inset-bottom));left:10px;right:10px;grid-template-columns:1fr 1fr;border:1px solid #c9a97a;border-radius:20px;max-height:65vh;overflow-y:auto;box-shadow:0 12px 40px rgba(20,10,40,.3)}
+ html body.mds-menu-open #app header nav{display:grid}
+ html body #app header nav .tab-btn{white-space:normal}
+ html body #mdsMenuBtn{display:block;position:fixed;left:14px;right:130px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:35;min-height:48px;border:0;border-radius:99px;background:#8c2033;color:#fff;font:700 15px Figtree,sans-serif}
+ html body #themeToggle{bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media print{#mdsMenuBtn{display:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style id="mds-premium">
+:root{--navy:#5c1220;--red:#8c2033;--accent:#8c2033;--line:#e6d9bf;--gold:#e8d3a8}
+html body,html body button,html body input,html body select{font-family:Manrope,system-ui,sans-serif}
+html:not(.dark),html:not(.dark) body{background:#f7f0e1;color:#141826}
+html body #app h1,html body #app #mdsPageTitle{font-family:"Playfair Display",Georgia,serif;letter-spacing:0;font-weight:700}
+html body #app #mdsPageTitle{font-size:1.9rem;margin:14px 2px 2px}
+html body #app .clean-card,html body #app .tier-card{border-radius:12px}
+html:not(.dark) body #app .clean-card,html:not(.dark) body #app .tier-card{background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -32px rgba(15,20,36,.35)}
+html body #app>header{background:var(--navy)!important;border:0!important;padding:28px}
+html body #app>header h1,html body #app>header #storeTitleDisplay{color:#fff!important}
+html body #app>header span,html body #app>header strong,html body #app>header label{color:#d9d6cc}
+html body #app>header #storeCodeBadge{background:transparent!important;border:1px solid var(--gold)!important;color:var(--gold)}
+html body #app>header .bg-gradient-to-br{background:var(--gold);color:var(--navy)}
+html body #app>header button:not(.tab-btn){background:transparent;color:#f4f1e8;border:1px solid rgba(232,211,168,.45);border-radius:8px}
+html body #app>header #btnAddRecord{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+html body #app #exportDropdown{background:#6b1727!important}
+html body #app #exportDropdown button{border:0;width:100%}
+html body #app>header input{background:#fff!important;color:#141826!important}
+html body #app #kpiStrip>div{padding:22px}
+html body #app #kpiStrip>div:first-child{background:var(--navy)!important;border:1px solid var(--gold)}
+html body #app table thead th,html body #app .table-wrap thead th{background:var(--navy);color:#f7ecd2;border-bottom:2px solid var(--gold)}
+html body #app tbody td{padding-block:12px}
+html:not(.dark) body #app tbody tr:nth-child(even){background:#fcf7ec}
+html:not(.dark) body #app tbody tr.row-hover:hover{background:#f4e6cb}
+html body #app #tab-divmtd td{padding-block:3px}
+html body #themeToggle,html body #mdsMenuBtn{background:var(--navy);color:var(--gold);border:1px solid var(--gold)}
+:focus-visible{outline-color:var(--gold)}
+@media screen and (min-width:1024px){
+ html body #app header nav{background:var(--navy);border:1px solid rgba(232,211,168,.35);border-radius:14px}
+ html body #app header nav::before{font:700 1.3rem "Playfair Display",serif;color:var(--gold)}
+ html body #app header nav .tab-btn.active{background:rgba(232,211,168,.16);color:#fff4dc;box-shadow:inset 3px 0 var(--gold)}
+ html body #app header nav .tab-btn:hover{background:#721a2b}
+}
+@media screen and (max-width:1023px){
+ html body #app>header{padding:18px}
+ html body #app header nav .tab-btn.active{background:var(--navy);color:var(--gold)}
+}
+@media print{
+ html body #app>header,html body #app table thead th,html body #app #kpiStrip>div:first-child{background:#fff!important;color:#000}
+ html body #app>header *{color:#000!important}
+}
+</style>
+<style id="mds-animasi">
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes mdsNaik{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes mdsMuncul{from{opacity:0;scale:.95}to{opacity:1;scale:1}}
+@keyframes mdsBuka{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes mdsKilau{from{background-position:200% 0}to{background-position:-100% 0}}
+#app>header,#app>main,#mdsPageTitle{animation:mdsNaik .5s cubic-bezier(.2,.7,.2,1) backwards}
+#kpiStrip>div,#tierCardsContainer>*{animation:mdsNaik .55s cubic-bezier(.2,.7,.2,1) backwards}
+#kpiStrip>div:nth-child(2),#tierCardsContainer>:nth-child(2){animation-delay:.08s}
+#kpiStrip>div:nth-child(3),#tierCardsContainer>:nth-child(3){animation-delay:.16s}
+#kpiStrip>div:nth-child(4),#tierCardsContainer>:nth-child(4){animation-delay:.24s}
+#app tbody tr{animation:mdsNaik .35s ease backwards}
+#app tbody tr:nth-child(2){animation-delay:.04s}
+#app tbody tr:nth-child(3){animation-delay:.08s}
+#app tbody tr:nth-child(4){animation-delay:.12s}
+#app tbody tr:nth-child(n+5){animation-delay:.16s}
+#divBarChart,#divTierStacked,#sumMtdAvgChart,#brandChartContainer,#dailyTrendChart{animation:mdsBuka 1s ease backwards}
+#donutChartContainer,#sumMtdPieGrid,.modal-backdrop>div,#exportDropdown{animation:mdsMuncul .35s ease backwards}
+html body.mds-menu-open #app header nav{animation:mdsNaik .25s ease}
+html body #app button{transition:translate .15s,scale .1s,background-color .2s,filter .2s}
+html body #app>header button:not(.tab-btn):hover{translate:0 -2px}
+html body #app button:active{scale:.96}
+html body #app .clean-card,html body #app .tier-card{transition:translate .2s,border-color .2s}
+html body #app .tier-card:hover,html body #app #kpiStrip>div:hover{translate:0 -4px;border-color:#e8d3a8}
+html body #app #btnAddRecord{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:mdsKilau 1.6s ease .8s 2 backwards;background-position:-100% 0}
+}
+</style>
+<style id="mds-antarmuka">
+.mds-ico{width:19px;height:19px;flex:none;vertical-align:-4px;margin-right:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body #app input:not([type=checkbox]):not([type=date]),html body #app select{min-height:44px;border-radius:10px;padding-inline:14px}
+html body #app #searchInput{font-size:14px}
+html body #app input:focus,html body #app select:focus{outline:2px solid #e8d3a8;outline-offset:1px}
+html body #app>header button:not(.tab-btn){min-height:40px;padding-inline:16px}
+html body .modal-backdrop{background:rgba(15,20,36,.7)}
+html body .modal-backdrop>div{border-radius:16px;border-top:4px solid #e8d3a8}
+html body .modal-backdrop :is(input:not([type=checkbox]),select,textarea){border:1px solid #c9c5bb;border-radius:10px;padding:10px 12px}
+html body .modal-backdrop button{border-radius:8px}
+html body #toastContainer>*{border-left:4px solid #e8d3a8;border-radius:10px}
+@media screen and (min-width:768px){
+ html body #app #tab-rank>section.no-print{position:sticky;top:8px;z-index:20}
+}
+</style>
+<style id="mds-marun">
+html:not(.dark) body #app .clean-card,html:not(.dark) body #app .tier-card{background:#fffcf5}
+html:not(.dark) body #app input:not([type=checkbox]),html:not(.dark) body #app select{background:#fffdf8;border-color:#e6d9bf}
+html body #app header nav .tab-btn{color:#f3e4cc}
+@media screen and (max-width:1023px){
+ html:not(.dark) body #app header nav{background:#fffcf5}
+ html:not(.dark) body #app header nav .tab-btn{color:#5c1220}
+ html:not(.dark) body #app header nav .tab-btn.active{color:#f7ecd2}
+}
+</style>
+<style id="mds-transisi">
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes mdsGeser{from{opacity:0;translate:28px 0}to{opacity:1;translate:0 0}}
+@keyframes mdsPudar{from{opacity:0}to{opacity:1}}
+#app>main{animation:mdsGeser .45s cubic-bezier(.22,1,.36,1) backwards}
+#mdsPageTitle{transition:opacity .3s}
+.modal-backdrop{animation:mdsPudar .25s ease backwards}
+html body,html body :is(#app>header,.clean-card,.tier-card,td,th){transition:background-color .35s ease,color .35s ease,border-color .35s ease,translate .2s ease}
+html body #app .tab-btn{transition:background-color .25s,color .25s,box-shadow .25s,translate .2s}
+html body #app header nav .tab-btn:hover{translate:4px 0}
+html body #app :is(input,select){transition:border-color .2s,outline-color .2s,box-shadow .2s}
+}
+</style>
 </head>
 <body class="antialiased">
   <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
@@ -4216,5 +4391,28 @@
 })();
 </script>
 
+<script id="mds-rombak-js">
+(function(){
+ var nav=document.querySelector('#app header nav'),head=document.querySelector('#app>header');
+ if(!nav||!head)return;
+ var title=document.createElement('h2');title.id='mdsPageTitle';title.className='no-print';head.after(title);
+ var btn=document.createElement('button');btn.type='button';btn.id='mdsMenuBtn';btn.setAttribute('aria-expanded','false');document.body.appendChild(btn);
+ function set(open){document.body.classList.toggle('mds-menu-open',open);btn.setAttribute('aria-expanded',open)}
+ function sync(){var a=nav.querySelector('.tab-btn.active')||nav.querySelector('[data-tab]');var t=a.textContent.trim();if(title.textContent!==t){title.textContent=t;btn.textContent='Menu'}if(!btn.textContent)btn.textContent='Menu'}
+ btn.addEventListener('click',function(){set(!document.body.classList.contains('mds-menu-open'))});
+ nav.addEventListener('click',function(e){if(e.target.closest('[data-tab]'))set(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+ new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+ sync();
+})();
+</script>
+<script id="mds-ikon-js">
+(function(){
+ var p={rank:'M4 20v-7M10 20V4M16 20v-10M22 20H2',divisi:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',divmtd:'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4',summtd:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-8 14-8 14 0M17 4a4 4 0 010 7M18 15c3 1 4 3 4 6',plan:'M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2',summary:'M12 3a9 9 0 109 9h-9z',database:'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',barcode:'M3 5v14M7 5v14M11 5v14M14 5v14M18 5v14M21 5v14',settings:'M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6'};
+ document.querySelectorAll('#app header nav [data-tab]').forEach(function(b){
+  var d=p[b.dataset.tab];if(d)b.insertAdjacentHTML('afterbegin','<svg class="mds-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>');
+ });
+})();
+</script>
 </body>
 </html>
