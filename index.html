@@ -828,7 +828,7 @@
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 text-[11px] font-bold uppercase">
                 <th class="py-2.5 px-3 w-16">DIV</th><th class="py-2.5 px-3 w-28">ID</th><th class="py-2.5 px-3">Nama</th>
-                <th class="py-2.5 px-3">Brand</th><th class="py-2.5 px-3 w-32">SPV</th><th class="py-2.5 px-3 text-right w-32">Target</th>
+                <th class="py-2.5 px-3">Brand</th><th class="py-2.5 px-3 w-32">SPV</th><th class="py-2.5 px-3 text-center w-24">Jam Kerja</th><th class="py-2.5 px-3 text-right w-32">Target</th>
                 <th class="py-2.5 px-3 text-right w-32">Sales</th><th class="py-2.5 px-3 text-right w-20">Qty</th>
                 <th class="py-2.5 px-3 text-right w-20">Struk</th><th class="py-2.5 px-3 text-right w-24">UPT</th>
                 <th class="py-2.5 px-3 text-center w-16 no-print">Hapus</th>
@@ -952,6 +952,13 @@
             <label class="block"><span class="text-slate-500 block mb-1">Periode</span><input id="setPeriod" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
           </div>
           <label class="block"><span class="text-slate-500 block mb-1">Target Harian Default</span><input id="setDefaultTarget" type="number" min="0" step="50000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
+          <label class="block">
+            <span class="text-slate-500 block mb-1">Target Keseluruhan 1 Bulan (Otomatis per Jam Kerja)</span>
+            <div class="flex gap-2">
+              <input id="setOverallTarget" type="number" min="0" step="100000" placeholder="Contoh: 2500000000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" />
+              <button id="btnApplyOverallTarget" type="button" class="px-3.5 py-2 rounded-xl font-bold bg-[#14213d] text-white shrink-0 cursor-pointer">Bagi</button>
+            </div>
+          </label>
         </section>
         <section class="clean-card p-4 space-y-3 text-xs">
           <h2 class="text-sm font-bold text-slate-900">Batas Salescore Level (%)</h2>
@@ -1076,6 +1083,10 @@
           <label class="block"><span class="text-slate-500 block mb-1">Brand / Job Title</span><input id="empNewBrand" required placeholder="CARDINAL / STORE - CASHIER" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 uppercase" /></label>
         </div>
         <label class="block"><span class="text-slate-500 block mb-1">SPV</span><input id="empNewSpv" placeholder="NAMA SPV" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 uppercase" /></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block"><span class="text-slate-500 block mb-1">Jam / Hari Kerja (Bobot Target)</span><input id="empNewWorkHours" type="number" min="1" step="0.5" placeholder="Kosongkan = otomatis (26/12/10/5)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200" /></label>
+          <label class="block"><span class="text-slate-500 block mb-1">Status Shift Default</span><select id="empNewShift" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200"><option value="">AUTO</option><option value="FULL_TIME">Full Time (26)</option><option value="ON_OFF">On/Off (15)</option><option value="PART_TIME">Part Time / Bazaar (12)</option><option value="KASIR">Kasir (10)</option><option value="MAGANG">Magang (5)</option></select></label>
+        </div>
         <label class="inline-flex items-center gap-2 cursor-pointer text-slate-700 font-medium">
           <input id="empAlsoCreateRecord" type="checkbox" checked class="rounded border-slate-300 text-emerald-600" />
           <span>Sekalian buat record awal di tanggal aktif (<span id="empActiveDateLabel" class="font-mono"></span>)</span>
@@ -1561,6 +1572,8 @@
               name: String(d.name || "").toUpperCase(),
               brand: String(d.brand || "KPI SUMMARY").toUpperCase(),
               spv: String(d.spv || "").toUpperCase(),
+              workHours: Number(d.workHours) || 0,
+              workType: String(d.workType || ""),
               target: Number(d.target) || 0
             });
           }
@@ -1602,6 +1615,91 @@
     const getCategory = ach => ach > state.settings.thresholds.diamond ? "Diamond" : ach >= state.settings.thresholds.gold ? "Gold" : ach >= state.settings.thresholds.silver ? "Silver" : "Stone";
     const getStatusColor = ach => ach > state.settings.thresholds.diamond ? "#059669" : ach >= state.settings.thresholds.gold ? "#d97706" : "#dc2626";
 
+    const WORK_HOUR_WEIGHTS = {
+      FULL_TIME: 26,
+      ON_OFF: 15,
+      PART_TIME: 12,
+      KASIR: 10,
+      MAGANG: 5
+    };
+
+    function getEmployeeWorkHoursWeight(empOrRec) {
+      const explicitHours = Number(empOrRec?.workHours ?? empOrRec?.jamKerja ?? empOrRec?.workDays ?? empOrRec?.hariKerja);
+      if (Number.isFinite(explicitHours) && explicitHours > 0) return explicitHours;
+
+      const preset = String(empOrRec?.workType || empOrRec?.shiftPreset || "").toUpperCase();
+      if (preset && WORK_HOUR_WEIGHTS[preset]) return WORK_HOUR_WEIGHTS[preset];
+
+      const brand = String(empOrRec?.brand || "").toUpperCase();
+      const name = String(empOrRec?.name || "").toUpperCase();
+      const id = normEmpId(empOrRec?.empId);
+
+      if (MAGANG_EMP_IDS.has(id) || brand.includes("OUTSOURCING") || name.includes("MAGANG")) {
+        return WORK_HOUR_WEIGHTS.MAGANG;
+      }
+      if (brand.includes("CASHIER") || brand.includes("KASIR") || name.includes("CASHIER")) {
+        return WORK_HOUR_WEIGHTS.KASIR;
+      }
+      if (brand.includes("ON/OFF") || brand.includes("ON-OFF") || name.includes("ON/OFF")) {
+        return WORK_HOUR_WEIGHTS.ON_OFF;
+      }
+      if (name.includes("BAZAAR") || brand.includes("BAZAAR") || brand.includes("PART TIME")) {
+        return WORK_HOUR_WEIGHTS.PART_TIME;
+      }
+      return WORK_HOUR_WEIGHTS.FULL_TIME;
+    }
+
+    function distributeOverallTargetToEmployees(overallTarget, employees = []) {
+      const total = Math.max(0, Number(overallTarget) || 0);
+      const weighted = employees.map((emp) => ({
+        emp,
+        weight: getEmployeeWorkHoursWeight(emp)
+      }));
+      const sumWeight = weighted.reduce((s, x) => s + x.weight, 0);
+      if (!total || !sumWeight) return [];
+
+      let allocated = 0;
+      return weighted.map(({ emp, weight }, idx) => {
+        const isLast = idx === weighted.length - 1;
+        const target = isLast
+          ? Math.max(0, total - allocated)
+          : Math.round((total * weight) / sumWeight);
+        allocated += target;
+        return { ...emp, workWeight: weight, target };
+      });
+    }
+
+    async function applyMonthlyOverallTargetByWorkHours(overallTarget) {
+      const total = Math.max(0, Number(overallTarget) || 0);
+      const masterList = getAllMasterEmployees();
+      const allocatedList = distributeOverallTargetToEmployees(total, masterList);
+      if (!allocatedList.length) {
+        return toast("Target keseluruhan atau master karyawan kosong", "error");
+      }
+
+      state.masterEmployees = allocatedList.map(({ workWeight, ...rest }) => rest);
+      state.settings.monthlyOverallTarget = total;
+      state.settings.dailyTargetMode = "weighted";
+      saveCache();
+
+      const CHUNK = 450;
+      for (let i = 0; i < state.masterEmployees.length; i += CHUNK) {
+        const batch = writeBatch(db);
+        state.masterEmployees.slice(i, i + CHUNK).forEach((emp, idx) => {
+          const docId = (emp.empId || `emp_${i}_${idx}`).replace(/[^a-zA-Z0-9_-]/g, "_");
+          batch.set(doc(masterEmpColRef, docId), { ...emp, updatedAt: serverTimestamp() }, { merge: true });
+        });
+        await batch.commit();
+      }
+
+      await saveSettingsToFirestore(state.settings);
+      renderAll();
+      toast(
+        `Target bulanan ${formatIDR(total)} dibagi ke ${state.masterEmployees.length} karyawan (mode Weighted aktif)`,
+        "success"
+      );
+    }
+
     function getAllMasterEmployees() {
       const custom = Array.isArray(state.masterEmployees) ? state.masterEmployees : [];
       const byKey = new Map();
@@ -1629,6 +1727,8 @@
         name: String(emp.name || "").trim().toUpperCase(),
         brand: String(emp.brand || "KPI SUMMARY").trim().toUpperCase(),
         spv: String(emp.spv || "").trim().toUpperCase(),
+        workHours: Math.max(0, Number(emp.workHours) || 0),
+        workType: String(emp.workType || "").trim().toUpperCase(),
         target: Math.max(0, Number(emp.target) || 0)
       };
       state.masterEmployees = Array.isArray(state.masterEmployees) ? state.masterEmployees : [];
@@ -2665,6 +2765,8 @@
           name: rec && rec.name ? rec.name : m.name,
           brand: rec && rec.brand && rec.brand !== "KPI SUMMARY" ? rec.brand : m.brand,
           spv: (rec && rec.spv) ? rec.spv : m.spv,
+          workHours: Number(m.workHours) || 0,
+          workType: String(m.workType || ""),
           target: rec && rec.target > 0 ? rec.target : m.target,
           total: rec ? rec.total : 0,
           qty: rec ? rec.qty : 0,
@@ -2688,6 +2790,7 @@
           <td class="py-1.5 px-3 font-semibold">${escapeHtml(r.name)}</td>
           <td class="py-1.5 px-3 text-slate-500">${escapeHtml(r.brand)}</td>
           <td class="py-1.5 px-3 text-slate-600">${escapeHtml(r.spv)}</td>
+          <td class="py-1.5 px-3"><input data-master-field="workHours" type="number" min="0" step="0.5" placeholder="${getEmployeeWorkHoursWeight(r)}" value="${r.workHours || ""}" class="w-full text-center px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 tabular-nums" /></td>
           <td class="py-1.5 px-3"><input data-field="target" type="number" value="${r.target}" class="w-full text-right px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 tabular-nums" /></td>
           <td class="py-1.5 px-3"><input data-field="total" type="number" value="${r.total}" class="w-full text-right px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 tabular-nums font-bold" /></td>
           <td class="py-1.5 px-3"><input data-field="qty" type="number" value="${r.qty}" class="w-full text-right px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 tabular-nums" /></td>
@@ -2697,6 +2800,19 @@
         </tr>
       `).join("");
 
+      document.querySelectorAll("[data-db-row] [data-master-field=\"workHours\"]").forEach(inp => inp.addEventListener("change", async () => {
+        const tr = inp.closest("[data-db-row]");
+        const empId = tr.dataset.empId;
+        const m = getMasterByEmpId(empId) || { div: 1, empId, name: "", brand: "KPI SUMMARY", spv: "", target: 0 };
+        const hours = Math.max(0, Number(inp.value) || 0);
+        await upsertMasterEmployee({ ...m, workHours: hours });
+        if (state.settings.monthlyOverallTarget > 0) {
+          await applyMonthlyOverallTargetByWorkHours(state.settings.monthlyOverallTarget);
+        } else {
+          renderAll();
+          toast("Jam kerja tersimpan. Klik Bagi di Pengaturan untuk rebalance target bulanan.", "success");
+        }
+      }));
       document.querySelectorAll("[data-db-row] [data-field]").forEach(inp => inp.addEventListener("change", async () => {
         const tr = inp.closest("[data-db-row]");
         const id = tr.dataset.dbRow;
@@ -2773,6 +2889,7 @@
         document.getElementById("setStoreCode").value = state.settings.storeCode;
         document.getElementById("setPeriod").value = state.settings.period;
         document.getElementById("setDefaultTarget").value = state.settings.defaultTarget;
+        if (document.getElementById("setOverallTarget")) document.getElementById("setOverallTarget").value = state.settings.monthlyOverallTarget || "";
         document.getElementById("setTierDiamond").value = state.settings.thresholds.diamond;
         document.getElementById("setTierGold").value = state.settings.thresholds.gold;
         document.getElementById("setTierSilver").value = state.settings.thresholds.silver;
@@ -2818,7 +2935,9 @@
         target: Number(document.getElementById("empNewTarget").value) || 0,
         name: document.getElementById("empNewName").value.trim().toUpperCase(),
         brand: document.getElementById("empNewBrand").value.trim().toUpperCase(),
-        spv: document.getElementById("empNewSpv").value.trim().toUpperCase()
+        spv: document.getElementById("empNewSpv").value.trim().toUpperCase(),
+        workHours: Math.max(0, Number(document.getElementById("empNewWorkHours")?.value) || 0),
+        workType: (document.getElementById("empNewShift")?.value || "").trim().toUpperCase()
       };
       if (!emp.empId || !emp.name) return toast("Employee ID dan Nama wajib diisi", "error");
       await upsertMasterEmployee(emp);
@@ -2874,6 +2993,11 @@
       });
       document.getElementById("recordModal").classList.add("hidden");
       toast("Data telah di-update & tersimpan ke Firestore", "success");
+    });
+
+    document.getElementById("btnApplyOverallTarget")?.addEventListener("click", () => {
+      const val = Number(document.getElementById("setOverallTarget")?.value) || 0;
+      applyMonthlyOverallTargetByWorkHours(val);
     });
 
     document.getElementById("btnSaveSettings").addEventListener("click", async () => {
