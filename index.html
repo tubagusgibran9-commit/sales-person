@@ -1406,7 +1406,7 @@ html body #app :is(input,select){transition:border-color .2s,outline-color .2s,b
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
         <div>
           <h3 class="text-sm font-bold text-slate-900">Edit Plan By Day (JSON per Bulan)</h3>
-          <p class="text-[11px] text-slate-500">Format: <code>[["YYYY-MM-DD", weightPct, planTarget], ...]</code></p>
+          <p class="text-[11px] text-slate-500">Mendukung <code>[["YYYY-MM-DD", weightPct, planTarget], ...]</code> maupun <code>[{"date":"YYYY-MM-DD","weightPct":8,"planTarget":1000000}]</code>. Otomatis disimpan sebagai array of objects.</p>
         </div>
         <button type="button" data-close="planJsonModal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
       </div>
@@ -2288,10 +2288,17 @@ html body #app :is(input,select){transition:border-color .2s,outline-color .2s,b
       const customMonth = state?.plansByMonth?.[prefix];
       if (Array.isArray(customMonth) && customMonth.length) {
         let cum = 0;
-        return customMonth.map((item) => {
-          const date = Array.isArray(item) ? item[0] : item.date;
-          const pct = Number(Array.isArray(item) ? item[1] : item.pct) || 0;
-          const planTarget = Number(Array.isArray(item) ? item[2] : item.planTarget) || 1000000;
+        return customMonth.map((item, idx) => {
+          const fallbackDate = `${prefix}-${String(idx + 1).padStart(2, "0")}`;
+          const date = Array.isArray(item) ? String(item[0] || fallbackDate) : String(item?.date || fallbackDate);
+          const rawPct = Array.isArray(item)
+            ? item[1]
+            : (item?.weightPct ?? item?.pct ?? item?.weight_pct ?? item?.weight ?? 0);
+          const rawTarget = Array.isArray(item)
+            ? item[2]
+            : (item?.planTarget ?? item?.plan_target ?? item?.target ?? 1000000);
+          const pct = Number(rawPct) || 0;
+          const planTarget = Number(rawTarget) || 0;
           cum = Number((cum + pct).toFixed(2));
           const dayName = new Date(date + "T00:00:00").toLocaleDateString("en-US", { weekday: "long" });
           const actualSales = (state.recordsByDate[date] || []).reduce((s, r) => s + (Number(r.total) || 0), 0);
@@ -3725,22 +3732,69 @@ html body #app :is(input,select){transition:border-color .2s,outline-color .2s,b
       toast(`${pendingJsonMaster.length} master karyawan tersimpan ke Firestore`, "success");
     });
 
-    async function saveMonthPlanToFirestore(monthKey, rows) {
+    function normalizePlanRows(input, monthKey) {
+      const parsed = typeof input === "string" ? JSON.parse(input) : input;
+      if (!Array.isArray(parsed) || !parsed.length) {
+        throw new Error("Format harus array non-kosong.");
+      }
+      return parsed.map((item, idx) => {
+        const fallbackDate = `${monthKey}-${String(idx + 1).padStart(2, "0")}`;
+        if (Array.isArray(item)) {
+          return {
+            date: String(item[0] || fallbackDate),
+            weightPct: Number(item[1]) || 0,
+            planTarget: Number(item[2]) || 0
+          };
+        }
+        if (item && typeof item === "object") {
+          const rawWeight = item.weightPct ?? item.pct ?? item.weight_pct ?? item.weight ?? 0;
+          const rawTarget = item.planTarget ?? item.plan_target ?? item.target ?? 0;
+          return {
+            date: String(item.date || fallbackDate),
+            weightPct: Number(rawWeight) || 0,
+            planTarget: Number(rawTarget) || 0
+          };
+        }
+        throw new Error(`Baris ke-${idx + 1} tidak valid.`);
+      });
+    }
+
+    async function saveMonthPlanToFirestore(monthKey, rawRows) {
+      const rows = normalizePlanRows(rawRows, monthKey);
+      const totalWeight = Number(rows.reduce((sum, r) => sum + r.weightPct, 0).toFixed(2));
       state.plansByMonth = state.plansByMonth || {};
       state.plansByMonth[monthKey] = rows;
       saveCache();
-      await setDoc(doc(plansColRef, monthKey), { month: monthKey, rows, updatedAt: serverTimestamp() }, { merge: true });
+      await setDoc(
+        doc(plansColRef, monthKey),
+        { month: monthKey, rows, totalWeight, updatedAt: serverTimestamp() },
+        { merge: true }
+      );
+      return rows;
     }
 
     document.getElementById("btnSavePlanFirestore")?.addEventListener("click", async () => {
-      const monthKey = String(state.activeDate || "2026-12-23").slice(0, 7);
-      const rows = getPlanByDayRows(state.activeDate).map(r => [r.date, r.pct, r.planTarget]);
-      await saveMonthPlanToFirestore(monthKey, rows);
-      toast(`Plan By Day ${monthKey} tersimpan ke Firestore`, "success");
+      try {
+        const monthKey = String(state.activeDate || "2027-01-01").slice(0, 7);
+        const rows = getPlanByDayRows(state.activeDate).map(r => ({
+          date: r.date,
+          weightPct: Number(r.pct) || 0,
+          planTarget: Number(r.planTarget) || 0
+        }));
+        await saveMonthPlanToFirestore(monthKey, rows);
+        renderAll();
+        toast(`Plan By Day ${monthKey} tersimpan ke Firestore`, "success");
+      } catch (err) {
+        toast("Gagal simpan Plan: " + err.message, "error");
+      }
     });
 
     document.getElementById("btnEditPlanJson")?.addEventListener("click", () => {
-      const rows = getPlanByDayRows(state.activeDate).map(r => [r.date, r.pct, r.planTarget]);
+      const rows = getPlanByDayRows(state.activeDate).map(r => ({
+        date: r.date,
+        weightPct: Number(r.pct) || 0,
+        planTarget: Number(r.planTarget) || 0
+      }));
       document.getElementById("planJsonTextarea").value = JSON.stringify(rows, null, 2);
       document.getElementById("planJsonModal").classList.remove("hidden");
     });
@@ -3749,7 +3803,8 @@ html body #app :is(input,select){transition:border-color .2s,outline-color .2s,b
       try {
         const parsed = JSON.parse(document.getElementById("planJsonTextarea").value);
         if (!Array.isArray(parsed) || !parsed.length) throw new Error("Format harus array non-kosong.");
-        const monthKey = String(parsed[0][0] || state.activeDate).slice(0, 7);
+        const firstDate = Array.isArray(parsed[0]) ? parsed[0][0] : parsed[0]?.date;
+        const monthKey = String(firstDate || state.activeDate).slice(0, 7);
         await saveMonthPlanToFirestore(monthKey, parsed);
         document.getElementById("planJsonModal").classList.add("hidden");
         renderAll();
